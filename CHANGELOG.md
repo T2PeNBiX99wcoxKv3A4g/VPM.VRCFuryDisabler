@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.1.2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/compare/0.1.1..0.1.2) - 2026-07-25
+
+### 🚜 Refactor
+
+- Add Cleanup override to VRCFuryBuilderPatch with conditional exception handling - ([021d4a2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/021d4a2e806afe0cb081f1b47071877c133b23c8))
+- Simplify TargetMethod initialization in VRCFuryBuilderPatch - ([55043bd](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/55043bdea335bfb9f90eac44328b93d9ca2ab048))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump VRCFury Disabler to v0.1.2 in package.json - ([f1623d7](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/f1623d7358d0d7af920581cabeb2f8c16a0560be))
+- Bump `io.github.ykysnk.utils` to v1.5.1 in vpm-manifest.json - ([0b3676b](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/0b3676b5489290d0c0bda352789d470f2216ca94))
+- Update `EditorBuildSettings.asset` - ([9f485d2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/9f485d2a2e28da8123b274b3d27515dd8384b523))
+- Remove `mcp.json` and `mcp.json.bak` configuration files - ([86fd0d3](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/86fd0d3dd8d63c97dfb0f3054620ce0f85abd566))
+- Update dependencies in packages-lock.json and vpm-manifest.json (Removed Yank Material Editor and related unused dependencies; reordered entries for consistency) - ([746fd66](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/746fd66059cdc29274f55f728cb08aeead554da4))
+- Update dependencies in packages-lock.json and vpm-manifest.json (Removed Cinemachine, InputSystem, VRChat Worlds; Added Av3Emulator, Gesture Manager, VRChat Avatars) - ([e6598f9](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/e6598f9bad6892ef42c9131923be9d5b19f9d17c))
+
+### Action
+
+- Update `CHANGELOG.md` - ([84b0737](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/84b07370ec20420e5209bc7e346bd4ba7810c9ed))
+
+
 ## [0.1.1](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/compare/0.1.0..0.1.1) - 2026-07-25
 
 ### ⚙️ Miscellaneous Tasks
