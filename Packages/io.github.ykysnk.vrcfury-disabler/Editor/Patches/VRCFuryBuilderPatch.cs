@@ -132,6 +132,15 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 #endif
             }
 
+            protected override Exception? Cleanup(Exception? exception, Harmony harmony, MethodInfo? original)
+            {
+#if VRCF_DISABLER_WORLDS
+                return exception;
+#else
+                return null;
+#endif
+            }
+
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
                 foreach (var code in instructions)
