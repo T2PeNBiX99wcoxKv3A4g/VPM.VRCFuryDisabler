@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.1.1](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/compare/0.1.0..0.1.1) - 2026-07-25
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump VRCFury Disabler to v0.1.1 and update VRCFury dependency to v1.1384.0 - ([d1312fa](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/d1312faf842fd4aa48a9e2d1fddc03dd1a79e5cd))
+
+### Action
+
+- Update `CHANGELOG.md` - ([fc20062](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/fc2006298409d3e468b981bbf76c8043a4d5b7da))
+
+
 ## [0.1.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/compare/0.0.8..0.1.0) - 2026-07-25
 
 ### ⛰️  Features
