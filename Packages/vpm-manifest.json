@@ -64,7 +64,7 @@
       "dependencies": {}
     },
     "com.vrcfury.vrcfury": {
-      "version": "1.1356.0",
+      "version": "1.1384.0",
       "dependencies": {}
     },
     "io.github.ykysnk.yky-toolkit": {
@@ -125,7 +125,7 @@
       "dependencies": {}
     },
     "com.ygdr.animator": {
-      "version": "1.0.5",
+      "version": "1.0.7",
       "dependencies": {
         "com.ygdr.mdv": "^1.0.0"
       }
