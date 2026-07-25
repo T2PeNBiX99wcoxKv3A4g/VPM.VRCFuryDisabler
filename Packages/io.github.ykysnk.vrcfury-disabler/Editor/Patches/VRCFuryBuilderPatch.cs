@@ -113,8 +113,8 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private class Process : PatchMethod<Process>
         {
-            public override MethodInfo? TargetMethod { get; } = ApplyVrcfuryHookType
-                .GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic).SelectMany(t =>
+            public override MethodInfo? TargetMethod => ApplyVrcfuryHookType.GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic)
+                .SelectMany(t =>
                     t.GetMethods(
                         BindingFlags.Public |
                         BindingFlags.NonPublic |
