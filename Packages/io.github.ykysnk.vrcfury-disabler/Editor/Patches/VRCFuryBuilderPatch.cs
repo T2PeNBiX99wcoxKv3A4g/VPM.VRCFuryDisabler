@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
@@ -114,7 +113,8 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private class Process : PatchMethod<Process>
         {
-            public override MethodInfo? TargetMethod { get; } = ReflectionUtils.GetNestedMethod(ApplyVrcfuryHookType, nameof(Process));
+            public override MethodInfo? TargetMethod { get; } =
+                ReflectionUtils.GetNestedMethod(ApplyVrcfuryHookType, nameof(Process));
 
             public override string TranspilerMethod => nameof(Transpiler);
 
