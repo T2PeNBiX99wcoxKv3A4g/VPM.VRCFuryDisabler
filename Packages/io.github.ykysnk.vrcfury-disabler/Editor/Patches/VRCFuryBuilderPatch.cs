@@ -6,6 +6,7 @@ using System.Reflection.Emit;
 using HarmonyLib;
 using io.github.ykysnk.utils;
 using io.github.ykysnk.utils.Editor.Patches;
+using io.github.ykysnk.utils.NonUdon;
 using JetBrains.Annotations;
 using UnityEditor;
 using UnityEngine;
@@ -113,13 +114,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private class Process : PatchMethod<Process>
         {
-            public override MethodInfo? TargetMethod => ApplyVrcfuryHookType.GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic)
-                .SelectMany(t =>
-                    t.GetMethods(
-                        BindingFlags.Public |
-                        BindingFlags.NonPublic |
-                        BindingFlags.Static |
-                        BindingFlags.Instance)).FirstOrDefault(m => m.Name.Contains($"<{nameof(Process)}>"));
+            public override MethodInfo? TargetMethod { get; } = ReflectionUtils.GetNestedMethod(ApplyVrcfuryHookType, nameof(Process));
 
             public override string TranspilerMethod => nameof(Transpiler);
 
