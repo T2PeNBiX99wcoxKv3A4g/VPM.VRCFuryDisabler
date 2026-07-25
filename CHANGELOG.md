@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.1.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/compare/0.0.8..0.1.0) - 2026-07-25
+
+### ⛰️  Features
+
+- Support world progress replace - ([9771b09](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/9771b09addfd7eb39b22c40fa9d60565ec38190f))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump VRCFury Disabler to v0.1.0 in package.json - ([eef518d](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/eef518d780038ac363520e2f138cfb7cd814333d))
+- Add `VRCF_DISABLER_WORLDS` define to Editor asmdef - ([2f35700](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/2f35700fb406a85c9a39e1a09d3758341dacc13c))
+- Remove `ProjectSettings.asset` from the repository - ([a1398bc](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/a1398bcb118dad1f544a6258ed1f5008e9e6111a))
+- Update dependencies in packages-lock.json and vpm-manifest.json (Added Cinemachine v2.9.7, InputSystem v1.7.0, VRChat Worlds; Removed Av3Emulator, Gesture Manager, and related packages) - ([2fcf46c](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/2fcf46c91411586f142647b835054722c0583540))
+- Add `mcp.json` and `mcp.json.bak` configuration files for MCP servers - ([ef99186](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/ef9918615dc0437ff88e1d1f4e6da3e54356b9df))
+- Bump dependencies in vpm-manifest.json (VRCFury to v1.1384.0, ygdr.animator to v1.0.7) - ([07d0e91](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/07d0e91f6192845f309806a9111be388d209e03f))
+
+### Action
+
+- Update `CHANGELOG.md` - ([a4f9008](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/a4f9008ee87075cf7412b94f837108a63ca8be71))
+
+
 ## [0.0.8](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/compare/0.0.7..0.0.8) - 2026-07-09
 
 ### 🚜 Refactor
