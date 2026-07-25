@@ -26,6 +26,11 @@
       "name": "com.vrchat.avatars",
       "expression": "",
       "define": "VRCF_DISABLER_AVATARS"
+    },
+    {
+      "name": "com.vrchat.worlds",
+      "expression": "",
+      "define": "VRCF_DISABLER_WORLDS"
     }
   ],
   "noEngineReferences": false
