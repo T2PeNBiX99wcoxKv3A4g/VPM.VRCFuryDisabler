@@ -24,11 +24,17 @@
     "com.yank.material-editor": {
       "version": "1.0.0"
     },
-    "com.vrchat.worlds": {
-      "version": "3.10.4"
-    },
     "jp.lilxyzw.liltoon": {
       "version": "2.3.4"
+    },
+    "com.vrchat.avatars": {
+      "version": "3.10.4"
+    },
+    "lyuma.av3emulator": {
+      "version": "3.4.13"
+    },
+    "vrchat.blackstartx.gesture-manager": {
+      "version": "3.9.8"
     }
   },
   "locked": {
@@ -93,15 +99,27 @@
       "version": "1.0.0",
       "dependencies": {}
     },
-    "com.vrchat.worlds": {
+    "jp.lilxyzw.liltoon": {
+      "version": "2.3.4",
+      "dependencies": {}
+    },
+    "com.vrchat.avatars": {
       "version": "3.10.4",
       "dependencies": {
         "com.vrchat.base": "3.10.4"
       }
     },
-    "jp.lilxyzw.liltoon": {
-      "version": "2.3.4",
-      "dependencies": {}
+    "lyuma.av3emulator": {
+      "version": "3.4.13",
+      "dependencies": {
+        "com.vrchat.avatars": "^3.1.0"
+      }
+    },
+    "vrchat.blackstartx.gesture-manager": {
+      "version": "3.9.8",
+      "dependencies": {
+        "com.vrchat.avatars": ">=3.5.2 <3.11.X"
+      }
     }
   }
 }

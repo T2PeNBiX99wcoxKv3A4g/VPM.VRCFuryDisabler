@@ -45,15 +45,6 @@
       },
       "url": "https://packages.unity.com"
     },
-    "com.unity.cinemachine": {
-      "version": "2.9.7",
-      "depth": 1,
-      "source": "registry",
-      "dependencies": {
-        "com.unity.test-framework": "1.1.31"
-      },
-      "url": "https://packages.unity.com"
-    },
     "com.unity.collections": {
       "version": "2.1.4",
       "depth": 1,
@@ -95,15 +86,6 @@
       "depth": 0,
       "source": "registry",
       "dependencies": {},
-      "url": "https://packages.unity.com"
-    },
-    "com.unity.inputsystem": {
-      "version": "1.7.0",
-      "depth": 1,
-      "source": "registry",
-      "dependencies": {
-        "com.unity.modules.uielements": "1.0.0"
-      },
       "url": "https://packages.unity.com"
     },
     "com.unity.mathematics": {
@@ -220,6 +202,12 @@
       "source": "embedded",
       "dependencies": {}
     },
+    "com.vrchat.avatars": {
+      "version": "file:com.vrchat.avatars",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
     "com.vrchat.base": {
       "version": "file:com.vrchat.base",
       "depth": 0,
@@ -250,17 +238,6 @@
       "source": "embedded",
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.0.2"
-      }
-    },
-    "com.vrchat.worlds": {
-      "version": "file:com.vrchat.worlds",
-      "depth": 0,
-      "source": "embedded",
-      "dependencies": {
-        "com.unity.cinemachine": "2.9.7",
-        "com.unity.textmeshpro": "3.0.6",
-        "com.unity.inputsystem": "1.2.0",
-        "com.unity.ai.navigation": "1.1.5"
       }
     },
     "com.yank.material-editor": {
@@ -305,6 +282,12 @@
       "source": "embedded",
       "dependencies": {}
     },
+    "lyuma.av3emulator": {
+      "version": "file:lyuma.av3emulator",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
     "net.nekobako.editor-patcher": {
       "version": "file:net.nekobako.editor-patcher",
       "depth": 0,
@@ -313,6 +296,12 @@
     },
     "net.nekobako.mask-texture-editor": {
       "version": "file:net.nekobako.mask-texture-editor",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
+    "vrchat.blackstartx.gesture-manager": {
+      "version": "file:vrchat.blackstartx.gesture-manager",
       "depth": 0,
       "source": "embedded",
       "dependencies": {}
