@@ -14,7 +14,6 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
     internal class VRCFuryBuilderPatch : Patch<VRCFuryBuilderPatch>
     {
-        private static readonly Type PatchType = ThisType;
         private static readonly Type VRCFuryBuilderType = AccessTools.TypeByName("VF.Builder.VRCFuryBuilder");
         private static readonly Type VRCFProgressWindowType = AccessTools.TypeByName("VF.VRCFProgressWindow");
         private static readonly Type ApplyVrcfuryHookType = AccessTools.TypeByName("VF.Hooks.ApplyVrcfuryHook");
@@ -22,9 +21,9 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 
         private static readonly MethodInfo CreateMethod = AccessTools.Method(VRCFProgressWindowType, "Create");
         private static readonly MethodInfo ProgressMethod = AccessTools.Method(VRCFProgressWindowType, "Progress");
-        private static readonly MethodInfo ProgressReplaceMethod = AccessTools.Method(PatchType, nameof(ProgressReplace));
+        private static readonly MethodInfo ProgressReplaceMethod = AccessTools.Method(ThisType, nameof(ProgressReplace));
         private static readonly MethodInfo CloseMethod = AccessTools.Method(EditorWindowType, nameof(EditorWindow.Close));
-        private static readonly MethodInfo CloseReplaceMethod = AccessTools.Method(PatchType, nameof(CloseReplace));
+        private static readonly MethodInfo CloseReplaceMethod = AccessTools.Method(ThisType, nameof(CloseReplace));
 
         protected override void Execute(Harmony harmony)
         {
