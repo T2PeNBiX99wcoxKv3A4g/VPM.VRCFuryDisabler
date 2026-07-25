@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.1.3](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/compare/0.1.2..0.1.3) - 2026-07-25
+
+### 🚜 Refactor
+
+- Replace `PatchType` with `ThisType` in VRCFuryBuilderPatch for consistency - ([681ff26](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/681ff262b29e24bdc30b78faa918aa4f87599b71))
+- Format TargetMethod initialization in VRCFuryBuilderPatch for readability - ([5c9c3bc](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/5c9c3bc92697d60729b1767c37d28ddf4975ff8d))
+- Simplify Process.TargetMethod using ReflectionUtils in VRCFuryBuilderPatch - ([adacb14](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/adacb142b6c9dd8e9db327b03f1163e444eceeb0))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump VRCFury Disabler to v0.1.3 and `io.github.ykysnk.utils` to v1.6.0 in package.json - ([cf77f28](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/cf77f28c681e3ebedbf6436757b1eb65e7b309b6))
+- Bump `io.github.ykysnk.utils` to v1.6.0 in vpm-manifest.json - ([1f6f0aa](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/1f6f0aa6205a48c4f0a6e31d7b26077814044879))
+
+### Action
+
+- Update `CHANGELOG.md` - ([6ec6cd1](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/6ec6cd16a32d7738bd1765b9bec4082680e834d5))
+
+
 ## [0.1.2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/compare/0.1.1..0.1.2) - 2026-07-25
 
 ### 🚜 Refactor
