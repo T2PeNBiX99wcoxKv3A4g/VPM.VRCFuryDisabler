@@ -13,7 +13,12 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 
         public override void Load(Harmony harmony)
         {
-            Run(VRCFuryBuilderPatch.Instance);
+            VRCFuryBuilderPatch.Initialize(harmony);
+        }
+
+        public override void Unload(Harmony harmony)
+        {
+            VRCFuryBuilderPatch.Shutdown();
         }
     }
 }

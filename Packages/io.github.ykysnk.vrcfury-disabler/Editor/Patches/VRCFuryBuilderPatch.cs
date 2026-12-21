@@ -25,6 +25,35 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         private static readonly MethodInfo CloseMethod = AccessTools.Method(EditorWindowType, nameof(EditorWindow.Close));
         private static readonly MethodInfo CloseReplaceMethod = AccessTools.Method(ThisType, nameof(CloseReplace));
 
+        private static Harmony? _harmony;
+
+        internal static void Initialize(Harmony harmony)
+        {
+            _harmony = harmony;
+            SyncWithSettings();
+        }
+
+        internal static void Shutdown()
+        {
+            _harmony = null;
+        }
+
+        internal static void SyncWithSettings()
+        {
+            if (_harmony == null) return;
+
+            try
+            {
+                _harmony.UnpatchAll(_harmony.Id);
+                if (!VRCFuryDisablerSettings.ProgressWindowRewriteEnabled) return;
+                ((IPatch)Instance).Run(_harmony);
+            }
+            catch (Exception e)
+            {
+                Utils.LogError(nameof(VRCFuryBuilderPatch), $"Failed to update patches: {e.Message}\n{e.StackTrace}");
+            }
+        }
+
         protected override void Execute(Harmony harmony)
         {
         }

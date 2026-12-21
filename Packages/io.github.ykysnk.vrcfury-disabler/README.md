@@ -1,4 +1,11 @@
 # VRCFury Disabler
 
-Disables hidden features you didn't ask for.  
-Currently, this only replaces custom editor progress windows with the default progress bar.
+Disables hidden features you didn't ask for.
+
+Open `Tools/VRCFury Disabler` to configure the switches. Every option is disabled by default, and
+the state is shared across projects through EditorPrefs.
+
+Currently available:
+
+- **Rewrite VRCFury progress window**: suppresses VRCFury's custom editor progress window during
+  avatar and world builds.
