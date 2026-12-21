@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using io.github.ykysnk.Localization.Editor;
@@ -65,7 +64,6 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
         private static void BuildToggles(VisualElement tree)
         {
             var toggles = new Dictionary<string, Toggle>();
-            var groupRefreshers = new List<Action>();
             var cards = tree.Q<VisualElement>("cards") ?? tree;
             foreach (var groupKey in VRCFuryDisablerSettings.GroupOrder)
             {
@@ -84,44 +82,28 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
                 title.AddToClassList("vrcf-disabler-group-title");
                 groupHeader.Add(title);
 
-                var selectAllButton = new Button();
+                var groupActions = new VisualElement();
+                groupActions.AddToClassList("vrcf-disabler-group-actions");
+
+                var selectAllButton = new Button { text = "label.vrcfury_disabler.select_all" };
                 selectAllButton.AddToClassList("vrcf-disabler-select-all");
-                groupHeader.Add(selectAllButton);
+                groupActions.Add(selectAllButton);
+
+                var deselectAllButton = new Button { text = "label.vrcfury_disabler.deselect_all" };
+                deselectAllButton.AddToClassList("vrcf-disabler-select-all");
+                groupActions.Add(deselectAllButton);
+                groupHeader.Add(groupActions);
                 card.Add(groupHeader);
 
                 var groupIds = new List<string>();
-                var selectAllText = "";
-                var deselectAllText = "";
-                void RefreshSelectAll()
-                {
-                    var allOn = groupIds.Count > 0 && groupIds.All(VRCFuryDisablerSettings.Get);
-                    selectAllButton.text = allOn ? deselectAllText : selectAllText;
-                }
-                var selectAllRegistration = UpdateHelper.Bind(
-                    "label.vrcfury_disabler.select_all",
-                    (text, _) =>
-                    {
-                        selectAllText = text;
-                        RefreshSelectAll();
-                    },
-                    selectAllButton);
-                var deselectAllRegistration = UpdateHelper.Bind(
-                    "label.vrcfury_disabler.deselect_all",
-                    (text, _) =>
-                    {
-                        deselectAllText = text;
-                        RefreshSelectAll();
-                    },
-                    selectAllButton);
-                selectAllButton.RegisterCallback<DetachFromPanelEvent>(_ =>
-                {
-                    selectAllRegistration.Dispose();
-                    deselectAllRegistration.Dispose();
-                });
                 selectAllButton.clicked += () =>
                 {
-                    var selectAll = !groupIds.All(VRCFuryDisablerSettings.Get);
-                    VRCFuryDisablerSettings.SetMany(groupIds, selectAll);
+                    VRCFuryDisablerSettings.SetMany(groupIds, true);
+                    Loader.SyncWithSettings();
+                };
+                deselectAllButton.clicked += () =>
+                {
+                    VRCFuryDisablerSettings.SetMany(groupIds, false);
                     Loader.SyncWithSettings();
                 };
 
@@ -160,8 +142,6 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
                     card.Add(item);
                 }
 
-                RefreshSelectAll();
-                groupRefreshers.Add(RefreshSelectAll);
                 cards.Add(card);
             }
 
@@ -170,7 +150,6 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
             {
                 if (toggles.TryGetValue(id, out var toggle) && toggle.value != value)
                     toggle.SetValueWithoutNotify(value);
-                foreach (var refresh in groupRefreshers) refresh();
             }
             void Subscribe()
             {
@@ -182,7 +161,6 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
                     var value = VRCFuryDisablerSettings.Get(pair.Key);
                     if (pair.Value.value != value) pair.Value.SetValueWithoutNotify(value);
                 }
-                foreach (var refresh in groupRefreshers) refresh();
             }
             void Unsubscribe()
             {

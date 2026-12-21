@@ -61,8 +61,15 @@
     color: rgb(120, 165, 255);
 }
 
+.vrcf-disabler-group-actions {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    margin-left: 8px;
+}
+
 .vrcf-disabler-select-all {
-    margin: 0;
+    margin: 0 0 0 4px;
     padding: 2px 8px;
     font-size: 11px;
     flex-shrink: 0;
