@@ -1,17 +1,15 @@
 using System;
-using System.Reflection;
 using HarmonyLib;
 using io.github.ykysnk.utils;
 using io.github.ykysnk.utils.Editor.Patches;
-using io.github.ykysnk.utils.NonUdon;
 
 namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
     /// <summary>
-    ///     Loads every patch group of the package. Each group is a <see cref="Patch{T}" /> nested in this loader and
-    ///     exposes its switches through its own <see cref="Patch{T}.Enabled" /> property.
+    ///     Loads every patch group of the package. Each group is a <see cref="Patch{T}" /> in its own file and
+    ///     exposes its switch through its own <see cref="Patch{T}.Enabled" /> property.
     /// </summary>
-    internal sealed partial class Loader : PatchLoader<Loader>
+    internal sealed class Loader : PatchLoader<Loader>
     {
         private static Loader? _active;
 
@@ -61,8 +59,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         private void RunAll()
         {
             Run(ProgressWindowRewritePatch.Instance);
-            Run(GestureFxLayerMovePatch.Instance);
-            Run(MaskBaseFixPatch.Instance);
+            Run(FixMasksServicePatch.Instance);
             Run(AnimationSafeRenamePatch.Instance);
             Run(PrefabOverrideRevertPatch.Instance);
             Run(RemoveExtraDescriptorsPatch.Instance);
@@ -75,7 +72,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
             Run(CleanupEmptyLayersPatch.Instance);
             Run(FixWriteDefaultsPatch.Instance);
             Run(FixBadControllerParamsPatch.Instance);
-            Run(UniqueControllerNamesPatch.Instance);
+
             Run(UnsyncAapParametersPatch.Instance);
             Run(UnsyncVrcGlobalsPatch.Instance);
             Run(LocalSyncedDriversPatch.Instance);
@@ -107,26 +104,12 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
             Run(SaneUnitySettingsPatch.Instance);
             Run(PlaymodeSettingsPatch.Instance);
             Run(KeepEditorOnlyLongerPatch.Instance);
-            Run(OptimizeControllerNameDedupPatch.Instance);
+            Run(MakeControllerNamesUniqueServicePatch.Instance);
             Run(DisableAnimationBindingReportPatch.Instance);
             Run(OptimizeProgressUpdatesPatch.Instance);
             Run(OptimizeGetComponentPatch.Instance);
             Run(OptimizeShaderPropertyCachePatch.Instance);
             Run(OptimizePreSaveVerifierPatch.Instance);
-        }
-
-        private static class SkipOriginal
-        {
-            internal static bool Prefix() => false;
-        }
-
-        private static class SkipTarget
-        {
-            internal static MethodInfo? Prefix =>
-                ReflectionUtils.FindMethod(typeof(SkipOriginal), nameof(SkipOriginal.Prefix));
-
-            internal static MethodInfo? Resolve(string typeName, string methodName) =>
-                ReflectionUtils.FindMethod(ReflectionUtils.FindType(typeName), methodName);
         }
     }
 }
