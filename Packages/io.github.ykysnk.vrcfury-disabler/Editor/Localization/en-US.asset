@@ -31,7 +31,7 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.progress_window_rewrite
-    translate: Rewrite VRCFury progress window
+    translate: "Disable VRCFury progress window"
     tooltip: Suppress VRCFury's custom editor progress window during uploads and
       builds.
     useTooltip: 1
@@ -69,217 +69,217 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.gesture_fx_layer_move
-    translate: Move Gesture/FX layers
+    translate: "Disable Gesture/FX layer moving"
     tooltip: Skip VRCFury's automatic Gesture/FX conflict fix that moves or copies layers between Gesture and FX controllers.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.mask_base_fix
-    translate: Auto-fix masks and base layers
+    translate: "Disable mask and base layer auto-fix"
     tooltip: Skip VRCFury's automatic mask cleanup and base-layer insertion on controllers.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.animation_safe_rename
-    translate: Rename unsafe object names
+    translate: "Disable automatic object renaming"
     tooltip: Skip VRCFury's automatic renaming of objects with slashes or duplicate names.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.prefab_override_revert
-    translate: Revert prefab overrides
+    translate: "Disable prefab override reverting"
     tooltip: Skip VRCFury reverting property overrides on VRCFury components before avatar builds and play mode.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.remove_extra_descriptors
-    translate: Remove extra avatars
+    translate: "Disable extra avatar removal"
     tooltip: Skip deleting extra VRCAvatarDescriptor components from the avatar.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.fix_invalid_animator
-    translate: Add/fix Animator
+    translate: "Disable Animator auto-fix"
     tooltip: Skip adding an Animator or generic avatar when the avatar's Animator is missing or invalid.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.remove_default_controllers
-    translate: Remove default Additive
+    translate: "Disable default Additive removal"
     tooltip: Skip removing the default Additive controller from the avatar.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.fix_humanoid_hips
-    translate: Fix humanoid hips
+    translate: "Disable humanoid hips fix"
     tooltip: Skip automatically replacing the Animator avatar with a corrected hips mapping.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.fix_invalid_layers
-    translate: Fix invalid layer arrays
+    translate: "Disable invalid layer array fix"
     tooltip: Skip fixing null animation layer arrays and duplicate FX layers on the avatar descriptor.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.fill_unset_playable_layers
-    translate: Fill unset playable layers
+    translate: "Disable unset playable layer filling"
     tooltip: Skip creating controllers for custom playable layers that are set to None.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.cleanup_empty_layers
-    translate: Clean empty animations
+    translate: "Disable empty animation cleanup"
     tooltip: Skip removing invalid animation bindings, empty layers, and empty sub-animators.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.fix_write_defaults
-    translate: Skip Write Defaults repair
+    translate: "Disable Write Defaults repair"
     tooltip: Skip VRCFury's automatic Write Defaults detection and prompt, and never change unmanaged layers' Write Defaults.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.fix_bad_controller_params
-    translate: Fix controller parameters
+    translate: "Disable controller parameter fix"
     tooltip: Skip upgrading or removing invalid controller parameter types and references.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.unique_controller_names
-    translate: Make controller names unique
+    translate: "Disable duplicate controller renaming"
     tooltip: Skip renaming duplicate layer and state names across controllers.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.unsync_aap_parameters
-    translate: Unsync AAP parameters
+    translate: "Disable AAP parameter unsyncing"
     tooltip: Skip automatically disabling network sync on parameters animated by FX blend trees.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.unsync_vrc_globals
-    translate: Unsync VRChat globals
+    translate: "Disable VRChat global unsyncing"
     tooltip: Skip automatically unsyncing VRChat built-in global parameters in expression parameters.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.local_synced_drivers
-    translate: Local-only synced drivers
+    translate: "Disable local-only driver splitting"
     tooltip: Skip splitting synced parameter drivers into local-only drivers on VRCFury layers.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.flatten_trees
-    translate: Flatten animation trees
+    translate: "Disable animation tree flattening"
     tooltip: Skip folding constant checks and merging blend tree children and clips.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.layer_to_tree
-    translate: Layer to Direct Blend Tree
+    translate: "Disable Layer to Tree optimizing"
     tooltip: Skip the automatic Layer to Tree optimizer for managed FX layers.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.fix_partially_weighted_aaps
-    translate: Protect weighted AAPs
+    translate: "Disable weighted AAP protection"
     tooltip: Skip adding zero-weight AAP protection clips to blend trees.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.fix_tree_length
-    translate: Fix blend tree length
+    translate: "Disable blend tree length fix"
     tooltip: Skip wrapping blend trees with length-fixing clips and extreme time scales.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.fix_empty_motion
-    translate: Fill empty motions
+    translate: "Disable empty motion filling"
     tooltip: Skip inserting a noop clip into empty FX states with Write Defaults off.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.separate_descriptor_blendshapes
-    translate: Separate descriptor blendshapes
+    translate: "Disable descriptor blendshape separation"
     tooltip: Skip cloning meshes and creating VF_Animated_* blendshapes for animated descriptor shapes.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.fix_animated_physbones
-    translate: Enable PhysBone animation
+    translate: "Disable PhysBone animation enabling"
     tooltip: Skip setting isAnimated on PhysBones rooted on humanoid bones or the avatar root.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.fix_particle_systems
-    translate: Fix particle systems
+    translate: "Disable particle system fix"
     tooltip: Skip changing ParticleSystem stop actions and disabling TrailRenderer autodestruct.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.fix_audio
-    translate: Fix avatar audio
+    translate: "Disable avatar audio fix"
     tooltip: Skip cloning audio clips for background loading and removing unsupported audio on mobile.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.action_conflict_resolver
-    translate: Resolve Action conflicts
+    translate: "Disable Action conflict resolver"
     tooltip: Skip rewriting Action PlayableLayerControl behaviours into per-layer controls.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.tracking_conflict_resolver
-    translate: Resolve tracking conflicts
+    translate: "Disable tracking conflict resolver"
     tooltip: Skip merging TrackingControl behaviours into a generated tracking layer.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.finalize_menu
-    translate: Auto-sort and clean menus
+    translate: "Disable menu sorting and cleanup"
     tooltip: Skip sorting, splitting, and cleaning invalid controls or parameters in the avatar menu.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.fix_menu_icon_textures
-    translate: Optimize menu icons
+    translate: "Disable menu icon optimization"
     tooltip: Skip resizing, compressing, cloning, or removing invalid menu icon textures.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.fix_mipmap_streaming
-    translate: Fix mipmap streaming
+    translate: "Disable mipmap streaming fix"
     tooltip: Skip cloning textures and materials to enable mipmap streaming across the avatar.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.add_debug_parameter
-    translate: Add debug parameters
+    translate: "Disable debug parameter adding"
     tooltip: Skip adding VRCFury's unsynced VF debug parameters to expression parameters.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.hide_annoying_gizmos
-    translate: Hide added gizmos
+    translate: "Disable added gizmo hiding"
     tooltip: Skip adding VRCFuryHideGizmoUnlessSelected to newly added contacts, lights, and PhysBones.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.parameter_compressor
-    translate: Disable parameter compressor
+    translate: "Disable parameter compressor"
     tooltip: Skip VRCFury's automatic parameter compression, desktop sync data, and mobile parameter alignment.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.upgrade_to_vrc_constraints
-    translate: Upgrade constraints
+    translate: "Disable VRCConstraint upgrade"
     tooltip: Skip VRCFury's automatic conversion of Unity constraints to VRCConstraints.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.auto_upgrade_sps
-    translate: Upgrade SPS haptics
+    translate: "Disable SPS haptics upgrade"
     tooltip: Skip VRCFury's automatic DPS/SPS upgrade and legacy socket light removal.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.bounding_box_fix
-    translate: Fix bounding boxes
+    translate: "Disable bounding box fix"
     tooltip: Skip VRCFury's automatic SkinnedMeshRenderer bounding box adjustment.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.original_contacts_fix
-    translate: Fix descriptor colliders
+    translate: "Disable descriptor collider fix"
     tooltip: Skip VRCFury's automatic VRCAvatarDescriptor collider transform and mirror correction.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.avatar_preprocess_cleanup
-    translate: Clean temp build files
+    translate: "Disable temp build cleanup"
     tooltip: Skip cleaning old VRCFury build outputs and SPS shader caches before upload.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.suppress_sdk_warnings
-    translate: Suppress SDK warnings
+    translate: "Disable SDK warning suppression"
     tooltip: Skip VRCFury hiding VRCSDK parameter and Write Defaults validation messages.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.sane_unity_settings
-    translate: Change Unity settings
+    translate: "Disable Unity settings changes"
     tooltip: Skip VRCFury changing console pause, script compilation during play, and mesh optimization settings on editor startup (requires script reload).
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.playmode_settings
-    translate: Disable domain reload
+    translate: "Disable play mode setting changes"
     tooltip: Skip VRCFury automatically disabling domain and scene reload for play mode (requires script reload).
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.keep_editoronly_longer
-    translate: Defer EditorOnly removal
+    translate: "Disable EditorOnly removal deferral"
     tooltip: Skip VRCFury replacing the SDK's EditorOnly removal callback with its own deferred pass (requires script reload).
     useTooltip: 1
     tooltipSuffix: :tooltip

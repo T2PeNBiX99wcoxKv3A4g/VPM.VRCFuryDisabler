@@ -41,8 +41,24 @@
     color: rgb(120, 165, 255);
 }
 
-.vrcf-disabler-toggle {
+.vrcf-disabler-toggle.unity-base-field {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
     margin: 2px 0;
+}
+
+.vrcf-disabler-toggle .unity-base-field__label {
+    flex-grow: 0;
+    flex-shrink: 1;
+    margin: 0 0 0 5px;
+    white-space: normal;
+}
+
+.vrcf-disabler-toggle .unity-base-field__input {
+    flex-grow: 0;
+    flex-shrink: 0;
+    margin: 0;
 }
 
 .vrcf-disabler-title {
