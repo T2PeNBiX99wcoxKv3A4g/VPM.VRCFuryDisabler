@@ -20,19 +20,27 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         /// </summary>
         private static class NameDedupOptimizer
         {
-            private static readonly ConditionalWeakTable<IList<string>, NameSet> Caches = new();
+            private static readonly ConditionalWeakTable<List<string>, NameSet> Caches = new();
 
             internal static string MakeUnique(string name, IEnumerable<string> existing, int? maxLength = null)
             {
-                if (existing is IList<string> list)
+                if (existing is List<string> list)
                 {
                     var state = Caches.GetValue(list, static _ => new NameSet());
-                    if (state.SyncedCount > list.Count)
+                    if (state.SyncedCount > list.Count
+                        || (state.SyncedCount > 0
+                            && !string.Equals(
+                                list[state.SyncedCount - 1], state.LastSyncedName, StringComparison.Ordinal)))
                     {
                         state.Names.Clear();
                         state.SyncedCount = 0;
+                        state.LastSyncedName = null;
                     }
-                    for (var i = state.SyncedCount; i < list.Count; i++) state.Names.Add(list[i]);
+                    for (var i = state.SyncedCount; i < list.Count; i++)
+                    {
+                        state.Names.Add(list[i]);
+                        state.LastSyncedName = list[i];
+                    }
                     state.SyncedCount = list.Count;
                     return MakeUniqueCore(name, state.Names.Contains, maxLength);
                 }
@@ -50,13 +58,25 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
                     if (replacement != null
                         && code.opcode == OpCodes.Call
                         && code.operand is MethodInfo method
-                        && method.DeclaringType?.FullName == "VF.Utils.StringExtensions"
-                        && method.Name == "MakeUnique")
+                        && IsExpectedMakeUnique(method))
                     {
                         code.operand = replacement;
                     }
                     yield return code;
                 }
+            }
+
+            private static bool IsExpectedMakeUnique(MethodInfo method)
+            {
+                if (method.Name != "MakeUnique"
+                    || method.DeclaringType?.FullName != "VF.Utils.StringExtensions"
+                    || method.ReturnType != typeof(string))
+                    return false;
+                var parameters = method.GetParameters();
+                return parameters.Length == 3
+                       && parameters[0].ParameterType == typeof(string)
+                       && parameters[1].ParameterType == typeof(IEnumerable<string>)
+                       && parameters[2].ParameterType == typeof(int?);
             }
 
             private static string MakeUniqueCore(string name, Func<string, bool> isUsed, int? maxLength)
@@ -77,6 +97,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
             {
                 internal readonly HashSet<string> Names = new();
                 internal int SyncedCount;
+                internal string? LastSyncedName;
             }
         }
 

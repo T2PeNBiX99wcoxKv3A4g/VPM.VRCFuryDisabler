@@ -368,7 +368,8 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         {
             public override bool Enabled => VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdParameterCompressor);
 
-            public override MethodInfo? TargetMethod => SkipTarget.Resolve("VF.Hooks.ParameterCompressorHook", "Process");
+            public override MethodInfo? TargetMethod =>
+                SkipTarget.Resolve("VF.Service.Compressor.ParameterCompressorService", "Apply");
 
             public override MethodInfo? TargetPrefix => SkipTarget.Prefix;
         }
@@ -418,7 +419,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         {
             public override bool Enabled => VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdAvatarPreprocessCleanup);
 
-            public override MethodInfo? TargetMethod => SkipTarget.Resolve("VF.Hooks.AvatarPreprocessStartHook", "Process");
+            public override MethodInfo? TargetMethod => SkipTarget.Resolve("VF.Service.CleanTmpDirService", "Cleanup");
 
             public override MethodInfo? TargetPrefix => SkipTarget.Prefix;
         }
@@ -484,6 +485,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
             {
                 try
                 {
+                    if (HasExplicitWriteDefaultsStrategy(__instance)) return true;
                     ForceDisabledStrategy(__instance);
                     return false;
                 }
@@ -493,6 +495,25 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
                         $"Failed to skip automatic Write Defaults repair: {e.Message}");
                     return true;
                 }
+            }
+
+            private static bool HasExplicitWriteDefaultsStrategy(object service)
+            {
+                var type = service.GetType();
+                var globals = type.GetField("globals", InstanceFlags)?.GetValue(service);
+                if (globals == null) return false;
+                var builders = globals.GetType().GetField("allBuildersInRun", InstanceFlags)?.GetValue(globals)
+                    as System.Collections.IEnumerable;
+                if (builders == null) return false;
+                foreach (var builder in builders)
+                {
+                    if (builder == null) continue;
+                    var typeName = builder.GetType().FullName;
+                    if (typeName == "VF.Feature.MmdCompatibilityBuilder"
+                        || typeName == "VF.Feature.FixWriteDefaultsBuilder")
+                        return true;
+                }
+                return false;
             }
 
             private static void ForceDisabledStrategy(object service)
