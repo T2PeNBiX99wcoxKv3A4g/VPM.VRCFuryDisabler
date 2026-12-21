@@ -78,7 +78,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
                     toggle.RegisterValueChangedCallback(evt =>
                     {
                         VRCFuryDisablerSettings.Set(id, evt.newValue);
-                        VRCFuryBuilderPatch.SyncWithSettings();
+                        Loader.SyncWithSettings();
                     });
 
                     var description = new VisualElement();
