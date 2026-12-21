@@ -273,17 +273,17 @@ MonoBehaviour:
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.sane_unity_settings
     translate: "\u7981\u7528\u53d8\u66f4 Unity \u8bbe\u7f6e\u903b\u8f91"
-    tooltip: "\u9ed8\u8ba4\uff1aVRCFury \u4f1a\u5728\u7f16\u8f91\u5668\u542f\u52a8\u65f6\u53d8\u66f4\u4e0e\u4e3b\u63a7\u53f0\u6682\u505c\u3001\u64ad\u653e\u65f6\u811a\u672c\u7f16\u8bd1\u53ca\u7f51\u683c\u4f18\u5316\u76f8\u5173\u7684 Unity \u8bbe\u5b9a\uff0c\u4ee5\u907f\u514d\u5e38\u89c1\u7684\u7f16\u8f91\u5668\uff0f\u6784\u5efa\u95ee\u9898\u3002\n\u52fe\u9009\u540e\uff1a\u8df3\u8fc7\u8fd9\u4e9b\u542f\u52a8\u8bbe\u5b9a\u53d8\u66f4\uff0c\u4fdd\u7559\u4f60\u76ee\u524d\u7684 Unity \u8bbe\u5b9a\uff08\u9700\u8981\u91cd\u65b0\u8f7d\u5165\u811a\u672c\uff09\u3002\n\u5f71\u54cd\uff1a\u5982\u679c\u4f60\u7684 Unity \u8bbe\u5b9a\u6bd4\u8f83\u7279\u6b8a\uff0c\u6784\u5efa\u6216\u64ad\u653e\u6a21\u5f0f\u884c\u4e3a\u53ef\u80fd\u4e0d\u540c\uff0cVRCFury \u4e5f\u53ef\u80fd\u63d0\u51fa\u8b66\u544a\uff1b\u5982\u679c\u4f60\u5df2\u7ecf\u7167\u81ea\u5df1\u7684\u4e60\u60ef\u8bbe\u5b9a\u597d Unity\uff0c\u901a\u5e38\u505c\u7528\u65e0\u59a8\u3002"
+    tooltip: "默认：VRCFury 会在编辑器启动时变更与主控台暂停、播放时脚本编译及网格优化相关的 Unity 设定，以避免常见的编辑器／构建问题。\n勾选后：跳过这些启动设定变更，保留你目前的 Unity 设定。\n影响：如果你的 Unity 设定比较特殊，构建或播放模式行为可能不同，VRCFury 也可能提出警告；如果你已经照自己的习惯设定好 Unity，通常停用无妨。"
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.playmode_settings
     translate: "\u7981\u7528\u53d8\u66f4\u64ad\u653e\u6a21\u5f0f\u8bbe\u7f6e\u903b\u8f91"
-    tooltip: "\u9ed8\u8ba4\uff1aVRCFury \u4f1a\u5728\u8fdb\u5165\u64ad\u653e\u6a21\u5f0f\u65f6\u81ea\u52a8\u5173\u95ed\u7f51\u57df\u91cd\u8f7d\u4e0e\u573a\u666f\u91cd\u8f7d\uff0c\u8ba9 VRCFury \u7684\u64ad\u653e\u6a21\u5f0f\u6d4b\u8bd5\u542f\u52a8\u66f4\u5feb\u3002\n\u52fe\u9009\u540e\uff1a\u64ad\u653e\u6a21\u5f0f\u8bbe\u5b9a\u4f1a\u4fdd\u7559\u4f60\u76ee\u524d\u7684\u503c\uff08\u9700\u8981\u91cd\u65b0\u8f7d\u5165\u811a\u672c\uff09\u3002\n\u5f71\u54cd\uff1aUnity \u4f1a\u7167\u5e38\u91cd\u65b0\u8f7d\u5165\u811a\u672c\u4e0e\u573a\u666f\uff0c\u8fdb\u5165\u64ad\u653e\u6a21\u5f0f\u53ef\u80fd\u53d8\u6162\uff1b\u4f60\u539f\u672c\u7684\u64ad\u653e\u6a21\u5f0f\u8bbe\u5b9a\u4e0d\u4f1a\u518d\u88ab VRCFury \u8986\u76d6\u3002"
+    tooltip: "默认：VRCFury 会在进入播放模式时自动关闭网域重载与场景重载，让 VRCFury 的播放模式测试启动更快。\n勾选后：播放模式设定会保留你目前的值。\n影响：Unity 会照常重新载入脚本与场景，进入播放模式可能变慢；你原本的播放模式设定不会再被 VRCFury 覆盖。"
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.keep_editoronly_longer
     translate: "\u7981\u7528\u5ef6\u540e\u79fb\u9664 EditorOnly \u903b\u8f91"
-    tooltip: "\u9ed8\u8ba4\uff1aVRCFury \u4f1a\u628a VRCSDK \u7684 EditorOnly \u7269\u4ef6\u79fb\u9664\u56de\u8c03\u66ff\u6362\u6210\u81ea\u5df1\u7684\u5ef6\u540e\u6d41\u7a0b\uff0c\u8ba9 EditorOnly \u7269\u4ef6\u5728 Avatar \u9884\u5904\u7406\u671f\u95f4\u4fdd\u7559\u66f4\u4e45\u3002\n\u52fe\u9009\u540e\uff1a\u4fdd\u7559 SDK \u539f\u59cb\u7684\u79fb\u9664\u56de\u8c03\uff08\u9700\u8981\u91cd\u65b0\u8f7d\u5165\u811a\u672c\uff09\u3002\n\u5f71\u54cd\uff1aEditorOnly \u7269\u4ef6\u53ef\u80fd\u6bd4 VRCFury \u9884\u671f\u66f4\u65e9\u88ab\u5220\u9664\uff0c\u5bfc\u81f4 VRCFury \u5728\u9884\u5904\u7406\u9636\u6bb5\u9700\u8981\u53c2\u7167\u8fd9\u4e9b\u4e34\u65f6\u7269\u4ef6\u7684\u529f\u80fd\u5931\u8d25\uff1b\u4e00\u822c\u6ca1\u6709\u8fd9\u7c7b\u53c2\u7167\u7684 Avatar \u901a\u5e38\u4ecd\u53ef\u6b63\u5e38\u6784\u5efa\u3002"
+    tooltip: "默认：VRCFury 会把 VRCSDK 的 EditorOnly 物件移除回调替换成自己的延后流程，让 EditorOnly 物件在 Avatar 预处理期间保留更久。\n勾选后：保留 SDK 原始的移除回调。\n影响：EditorOnly 物件可能比 VRCFury 预期更早被删除，导致 VRCFury 在预处理阶段需要参照这些临时物件的功能失败；一般没有这类参照的 Avatar 通常仍可正常构建。"
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.group.optimize
@@ -364,6 +364,51 @@ MonoBehaviour:
   - key: label.vrcfury_disabler.optimize_blendshape_names
     translate: "\u4f18\u5316 BlendShape \u540d\u79f0\u5217\u8868"
     tooltip: "\u9ed8\u8ba4\uff1aRendererExtensions.GetBlendshapeNames \u6bcf\u6b21\u67e5\u8be2\u6e32\u67d3\u5668\u7684 BlendShape \u65f6\uff0c\u90fd\u4f1a\u901a\u8fc7 Enumerable.Range\u3001Select \u548c ToImmutableHashSet \u6784\u5efa ImmutableHashSet\uff0c\u5206\u914d LINQ \u8fed\u4ee3\u5668\u548c\u4e0d\u53ef\u53d8\u96c6\u5408\u3002\n\u52fe\u9009\u540e\uff1a\u76f4\u63a5\u4ece\u7f51\u683c\u7684 BlendShape \u7d22\u5f15\u586b\u5145\u9884\u5206\u914d\u5927\u5c0f\u7684 HashSet\uff0c\u6ca1\u6709\u7f51\u683c\u65f6\u8fd4\u56de\u7a7a\u96c6\u5408\u3002\n\u5f71\u54cd\uff1aBlendShape \u8f83\u591a\u7684\u7f51\u683c\u5728\u8fdb\u884c\u94fe\u63a5\u3001\u63cf\u8ff0\u7b26\u5206\u79bb\u548c\u9762\u90e8\u8ffd\u8e2a\u626b\u63cf\u65f6\u66f4\u5feb\uff1b\u8fd4\u56de\u7684\u540d\u79f0\u4e0e\u67e5\u8be2\u7ed3\u679c\u5b8c\u5168\u76f8\u540c\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.requires_reload
+    translate: "需要重新载入脚本后才会生效。"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hooks_av3_gesture
+    translate: "禁用 Av3Emulator 与 Gesture Manager 钩子"
+    tooltip: "默认：VRCFury 会给 Av3Emulator 与 Gesture Manager 打补丁，将进阶接触输出连接到它们的参数桥接，把 Av3Emulator 的同步时间设为游戏使用的 0.1 秒，阻止 Gesture Manager 覆盖 SDK 玩家 ID，并转发旧版进阶接触绑定。\n勾选后：重新载入脚本时不会安装这些 Av3Emulator 与 Gesture Manager 兼容补丁。\n影响：使用旧版 Av3Emulator 或 Gesture Manager 时，播放模式中的进阶接触、同步时间或玩家 ID 可能与 VRChat 不同；已原生支持的新版本或未使用这些工具的项目不受影响。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hooks_other_packages
+    translate: "禁用其他套件钩子"
+    tooltip: "默认：VRCFury 会让 AudioLink 在播放模式构建后刷新，防止 Thry 自动锚点与 VRCFury 锚点覆盖修正冲突，为 Wholesome SPS Configurator 添加警告提示和窗口留白，把 CommonTXL 玩家上限提高到 200，并在非上传测试构建中阻止 Poiyomi/Liltoon/UdonSharp 的上传回调。\n勾选后：重新载入脚本时不会应用这些第三方套件兼容补丁、TXL 源码修改与上传回调阻止。\n影响：播放模式中 AudioLink 可能漏掉新生成的渲染器，Thry 自动锚点可能与 VRCFury 锚点覆盖冲突，SPS Configurator 失去警告提示，TXL 脚本仍保留 100 人上限，材质锁定或 UdonSharp 编译回调可能在测试构建时运行。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hooks_sdk_ui
+    translate: "禁用 VRChat SDK UI 钩子"
+    tooltip: "默认：VRCFury 会给 VRChat SDK 面板与检视器打补丁，使其在播放模式可用、默认切到 Builder 分页、隐藏 Unity 2022/XR 提示、保留 Expression Parameter 与检视器编辑保存、避免图层遮罩撤销记录噪音、处理已销毁 Avatar 条目、测试缩略图错误、接触接收器界面刷新、失效编辑器、TMP Essentials 提示、Blueprint 警告、平台验证错误、未拥有 Avatar 面板崩溃与缺少 Animator 的拦截，并注册上传完成回调。\n勾选后：重新载入脚本时不会应用这些 SDK UI 与面板事件补丁。\n影响：SDK 面板可能无法在播放模式使用、显示额外提示或警告、丢失未保存的检视器编辑、产生撤销噪音或触发 SDK UI 错误；正常编辑与构建仍可运作。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hooks_unity_ui
+    translate: "禁用 Unity 编辑器 UI 钩子"
+    tooltip: "默认：VRCFury 会给 Unity 编辑器 UI 打补丁，添加并整理 VRCFury 组件菜单、隐藏用不到的 UI 组件、缩短折叠的检视器标题栏、缓存 BlendTree 图表范围与标签、阻止 Animator 图层列表滚动与 BlendTree 同步开销、在 Ping 时显示 Project 窗口、抑制验证刷新时的错误、在 Animation 窗口打开子资源动画片段、在 live link 中阻止拖拽状态、清理已释放的列表绑定、隐藏 SPS 选中描边，并修复重复或播放模式下的 Animator 预览窗口。\n勾选后：重新载入脚本时不会应用这些 Unity 编辑器 UI 补丁与菜单钩子。\n影响：Unity 恢复未修改的 UI 行为，VRCFury 的动态组件／菜单项目与 UI 修正会消失；编辑、动画预览与构建仍可运作，但会恢复原生毛病且 BlendTree 图表较慢。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hooks_sdk_avatar_fixes
+    translate: "禁用 VRChat SDK Avatar 修正钩子"
+    tooltip: "默认：VRCFury 会给 VRChat SDK Avatar 运行时与导入路径打补丁，自动转换 VRCFury 物件的 Unity 约束、缓存 Dynamics 参数、修正碰撞器镜像与播放模式碰撞器更新、避免接触竞争与性能统计泄漏、分配材质接触玩家 ID、修正 Dynamics／接触警告与崩溃、把 VRCFury 编辑器组件加入白名单、处理非英文语言环境与 XR／对话框保存、并行纹理导入，并抑制 Amplitude 错误刷屏。\n勾选后：重新载入脚本时不会应用这些 VRChat SDK Avatar 修正补丁。\n影响：VRCFury Avatar 可能遇到接触失效、材质重复、碰撞器镜像错误、额外警告或验证失败等 SDK 问题，并行导入与保存也可能异常；未使用 VRCFury Avatar 功能的项目不受影响。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hooks_sdk_world_fixes
+    translate: "禁用 VRChat SDK 世界与 Udon 钩子"
+    tooltip: "默认：VRCFury 会给 VRChat SDK 世界、ClientSim 与 UdonSharp 路径打补丁，在播放模式后恢复 Udon 材质、修正 ClientSim 的 EditorOnly 清理与持久化保存、避免退出时触发 UdonBehaviour OnDisable、保留世界构建标志、批量处理 UdonSharp 更新、抑制 Udon／ClientSim 日志刷屏、修正 U# 脚本创建与检视器重绘，并跳过 null Udon 序列化崩溃。\n勾选后：重新载入脚本时不会应用这些世界、ClientSim、UdonSharp 与 Udon 材质钩子。\n影响：世界项目可能遇到 ClientSim 崩溃或 EditorOnly 过早删除、Udon 日志刷屏、U# 更新较慢、U# 脚本／检视器错误、播放模式后材质改动丢失或构建标志错误；纯 Avatar 项目大多不受影响。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hooks_unity_fixes
+    translate: "禁用 Unity 通用钩子"
+    tooltip: "默认：VRCFury 会给 Unity 打补丁，为含 VRCFury 组件的预制体实例禁用 Auto-Save、拦截冲突的 SDK 或 Poiyomi 导入、保护内置字型图集、修复损坏的 VRCFury 脚本、避免 null transform-access 警告、修正唤醒异常，并在 VRCFury 自行写入资源时抑制资源后处理器。\n勾选后：重新载入脚本时不会应用这些 Unity 通用钩子。\n影响：编辑含 VRCFury 组件的预制体可能因 Auto-Save 卡顿、导入重复 SDK／Poiyomi 套件不再被拦截、缺少脚本修复被跳过，VRCFury 写入资源时可能触发其他资源后处理器；正常构建仍可运作。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hooks_internal_build
+    translate: "禁用 VRCFury 构建辅助钩子"
+    tooltip: "默认：VRCFury 会把 VRCSDK 的 EditorOnly 物件移除回调替换成自己的延后流程，让 EditorOnly 物件在 Avatar 预处理期间保留更久。\n勾选后：保留 SDK 原始的移除回调。\n影响：EditorOnly 物件可能比 VRCFury 预期更早被删除，导致 VRCFury 在预处理阶段需要参照这些临时物件的功能失败；一般没有这类参照的 Avatar 通常仍可正常构建。"
     useTooltip: 1
     tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: f237d07dacd8444498ca1fb438608e3b, type: 3}

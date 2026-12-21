@@ -273,17 +273,17 @@ MonoBehaviour:
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.sane_unity_settings
     translate: "Unity \u8a2d\u5b9a\u306e\u81ea\u52d5\u5909\u66f4\u3092\u7121\u52b9\u306b\u3059\u308b"
-    tooltip: "\u901a\u5e38\uff1a\u30a8\u30c7\u30a3\u30bf\u30fc\u8d77\u52d5\u6642\u306b\u3001\u4e00\u822c\u7684\u306a\u7de8\u96c6\uff0f\u30d3\u30eb\u30c9\u554f\u984c\u3092\u907f\u3051\u308b\u305f\u3081\u3001VRCFury \u306f\u30b3\u30f3\u30bd\u30fc\u30eb\u4e00\u6642\u505c\u6b62\u3001\u518d\u751f\u4e2d\u306e\u30b9\u30af\u30ea\u30d7\u30c8\u30b3\u30f3\u30d1\u30a4\u30eb\u3001\u30e1\u30c3\u30b7\u30e5\u6700\u9069\u5316\u306b\u95a2\u3059\u308b Unity \u8a2d\u5b9a\u3092\u5909\u66f4\u3057\u307e\u3059\u3002\n\u6709\u52b9\u6642\uff1a\u8d77\u52d5\u6642\u306e\u8a2d\u5b9a\u5909\u66f4\u3092\u30b9\u30ad\u30c3\u30d7\u3057\u3001\u73fe\u5728\u306e Unity \u8a2d\u5b9a\u3092\u305d\u306e\u307e\u307e\u7dad\u6301\u3057\u307e\u3059\uff08\u30b9\u30af\u30ea\u30d7\u30c8\u30ea\u30ed\u30fc\u30c9\u304c\u5fc5\u8981\uff09\u3002\n\u5f71\u97ff\uff1aUnity \u8a2d\u5b9a\u304c\u7279\u6b8a\u306a\u5834\u5408\u3001\u30d3\u30eb\u30c9\u3084\u518d\u751f\u30e2\u30fc\u30c9\u306e\u6319\u52d5\u304c\u5909\u308f\u3063\u305f\u308a VRCFury \u304c\u8b66\u544a\u3092\u51fa\u3057\u305f\u308a\u3059\u308b\u3053\u3068\u304c\u3042\u308a\u307e\u3059\u3002\u65e2\u306b\u81ea\u5206\u3067 Unity \u3092\u8a2d\u5b9a\u3057\u3066\u3044\u308b\u306a\u3089\u901a\u5e38\u306f\u7121\u52b9\u3067\u3082\u554f\u984c\u3042\u308a\u307e\u305b\u3093\u3002"
+    tooltip: "通常：エディター起動時に、一般的な編集／ビルド問題を避けるため、VRCFury はコンソール一時停止、再生中のスクリプトコンパイル、メッシュ最適化に関する Unity 設定を変更します。\n有効時：起動時の設定変更をスキップし、現在の Unity 設定をそのまま維持します。\n影響：Unity 設定が特殊な場合、ビルドや再生モードの挙動が変わったり VRCFury が警告を出したりすることがあります。既に自分で Unity を設定しているなら通常は無効でも問題ありません。"
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.playmode_settings
     translate: "\u30d7\u30ec\u30a4\u30e2\u30fc\u30c9\u8a2d\u5b9a\u306e\u81ea\u52d5\u5909\u66f4\u3092\u7121\u52b9\u306b\u3059\u308b"
-    tooltip: "\u901a\u5e38\uff1aVRCFury \u306f\u518d\u751f\u30e2\u30fc\u30c9\u306b\u5165\u308b\u3068\u304d\u306b\u30c9\u30e1\u30a4\u30f3\u30ea\u30ed\u30fc\u30c9\u3068\u30b7\u30fc\u30f3\u30ea\u30ed\u30fc\u30c9\u3092\u81ea\u52d5\u3067\u7121\u52b9\u306b\u3057\u3001VRCFury \u306e\u518d\u751f\u30e2\u30fc\u30c9\u30c6\u30b9\u30c8\u3092\u7d20\u65e9\u304f\u958b\u59cb\u3057\u307e\u3059\u3002\n\u6709\u52b9\u6642\uff1a\u518d\u751f\u30e2\u30fc\u30c9\u8a2d\u5b9a\u3092\u73fe\u5728\u306e\u5024\u306e\u307e\u307e\u6b8b\u3057\u307e\u3059\uff08\u30b9\u30af\u30ea\u30d7\u30c8\u30ea\u30ed\u30fc\u30c9\u304c\u5fc5\u8981\uff09\u3002\n\u5f71\u97ff\uff1aUnity \u304c\u901a\u5e38\u3069\u304a\u308a\u30b9\u30af\u30ea\u30d7\u30c8\u3084\u30b7\u30fc\u30f3\u3092\u518d\u8aad\u307f\u8fbc\u307f\u3059\u308b\u305f\u3081\u3001\u518d\u751f\u30e2\u30fc\u30c9\u958b\u59cb\u306b\u6642\u9593\u304c\u304b\u304b\u308b\u3053\u3068\u304c\u3042\u308a\u307e\u3059\u3002\u81ea\u5206\u306e\u518d\u751f\u30e2\u30fc\u30c9\u8a2d\u5b9a\u304c VRCFury \u306b\u4e0a\u66f8\u304d\u3055\u308c\u308b\u3053\u3068\u306f\u306a\u304f\u306a\u308a\u307e\u3059\u3002"
+    tooltip: "通常：VRCFury は再生モードに入るときにドメインリロードとシーンリロードを自動で無効にし、VRCFury の再生モードテストを素早く開始します。\n有効時：再生モード設定を現在の値のまま残します。\n影響：Unity が通常どおりスクリプトやシーンを再読み込みするため、再生モード開始に時間がかかることがあります。自分の再生モード設定が VRCFury に上書きされることはなくなります。"
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.keep_editoronly_longer
     translate: "EditorOnly \u524a\u9664\u306e\u9045\u5ef6\u3092\u7121\u52b9\u306b\u3059\u308b"
-    tooltip: "\u901a\u5e38\uff1aVRCFury \u306f VRCSDK \u306e EditorOnly \u30aa\u30d6\u30b8\u30a7\u30af\u30c8\u524a\u9664\u30b3\u30fc\u30eb\u30d0\u30c3\u30af\u3092\u72ec\u81ea\u306e\u9045\u5ef6\u51e6\u7406\u306b\u7f6e\u304d\u63db\u3048\u3001\u30a2\u30d0\u30bf\u30fc\u306e\u524d\u51e6\u7406\u4e2d\u306b EditorOnly \u30aa\u30d6\u30b8\u30a7\u30af\u30c8\u3092\u9577\u304f\u6b8b\u3057\u307e\u3059\u3002\n\u6709\u52b9\u6642\uff1aSDK \u672c\u6765\u306e\u524a\u9664\u30b3\u30fc\u30eb\u30d0\u30c3\u30af\u3092\u305d\u306e\u307e\u307e\u4f7f\u3044\u307e\u3059\uff08\u30b9\u30af\u30ea\u30d7\u30c8\u30ea\u30ed\u30fc\u30c9\u304c\u5fc5\u8981\uff09\u3002\n\u5f71\u97ff\uff1aEditorOnly \u30aa\u30d6\u30b8\u30a7\u30af\u30c8\u304c VRCFury \u306e\u60f3\u5b9a\u3088\u308a\u65e9\u304f\u524a\u9664\u3055\u308c\u3001\u524d\u51e6\u7406\u4e2d\u306b\u305d\u308c\u3089\u3092\u53c2\u7167\u3059\u308b VRCFury \u6a5f\u80fd\u304c\u5931\u6557\u3059\u308b\u3053\u3068\u304c\u3042\u308a\u307e\u3059\u3002\u305d\u306e\u3088\u3046\u306a\u53c2\u7167\u304c\u306a\u3044\u901a\u5e38\u306e\u30a2\u30d0\u30bf\u30fc\u306f\u5927\u62b5\u52d5\u304d\u307e\u3059\u3002"
+    tooltip: "通常：VRCFury は VRCSDK の EditorOnly オブジェクト削除コールバックを独自の遅延処理に置き換え、アバターの前処理中に EditorOnly オブジェクトを長く残します。\n有効時：SDK 本来の削除コールバックをそのまま使います。\n影響：EditorOnly オブジェクトが VRCFury の想定より早く削除され、前処理中にそれらを参照する VRCFury 機能が失敗することがあります。そのような参照がない通常のアバターは大抵動きます。"
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.group.optimize
@@ -364,6 +364,51 @@ MonoBehaviour:
   - key: label.vrcfury_disabler.optimize_blendshape_names
     translate: "BlendShape \u540d\u4e00\u89a7\u3092\u6700\u9069\u5316"
     tooltip: "\u30cd\u30a4\u30c6\u30a3\u30d6\uff1aRendererExtensions.GetBlendshapeNames \u306f\u30ec\u30f3\u30c0\u30e9\u30fc\u306e BlendShape \u3092\u53c2\u7167\u3059\u308b\u305f\u3073\u306b Enumerable.Range\u3001Select\u3001ToImmutableHashSet \u3067 ImmutableHashSet \u3092\u69cb\u7bc9\u3057\u3001LINQ \u30a4\u30c6\u30ec\u30fc\u30bf\u3068\u4e0d\u5909\u30bb\u30c3\u30c8\u3092\u5272\u308a\u5f53\u3066\u307e\u3059\u3002\n\u30c1\u30a7\u30c3\u30af\u6642\uff1a\u30e1\u30c3\u30b7\u30e5\u306e BlendShape \u30a4\u30f3\u30c7\u30c3\u30af\u30b9\u304b\u3089\u4e8b\u524d\u30b5\u30a4\u30ba\u6307\u5b9a\u306e HashSet \u306b\u76f4\u63a5\u8ffd\u52a0\u3057\u3001\u30e1\u30c3\u30b7\u30e5\u304c\u672a\u8a2d\u5b9a\u306a\u3089\u7a7a\u306e\u30bb\u30c3\u30c8\u3092\u8fd4\u3057\u307e\u3059\u3002\n\u5f71\u97ff\uff1aBlendShape \u304c\u591a\u3044\u30e1\u30c3\u30b7\u30e5\u306e\u30ea\u30f3\u30af\u3001\u30c7\u30a3\u30b9\u30af\u30ea\u30d7\u30bf\u5206\u96e2\u3001\u30d5\u30a7\u30a4\u30b9\u30c8\u30e9\u30c3\u30ad\u30f3\u30b0\u8d70\u67fb\u304c\u901f\u304f\u306a\u308a\u307e\u3059\u3002\u8fd4\u3055\u308c\u308b\u540d\u524d\u3068\u691c\u7d22\u7d50\u679c\u306f\u540c\u4e00\u3067\u3059\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.requires_reload
+    translate: "反映するにはスクリプトリロードが必要です。"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hooks_av3_gesture
+    translate: "Av3Emulator と Gesture Manager のフックを無効化"
+    tooltip: "通常：VRCFury は Av3Emulator と Gesture Manager にパッチを当て、拡張コンタクト出力をパラメータブリッジへ接続し、Av3Emulator の同期時間をゲームと同じ 0.1 秒にし、Gesture Manager が SDK のプレイヤー ID を上書きしないようにし、古い拡張コンタクトのバインドを経由させます。\n有効時：これらの Av3Emulator／Gesture Manager 互換パッチはスクリプトリロード時にインストールされません。\n影響：古い Av3Emulator や Gesture Manager では、再生モードでの拡張コンタクト、同期タイミング、プレイヤー ID が VRChat と異なる場合があります。ネイティブ対応の新しいビルドやこれらのツールを使わないプロジェクトには影響しません。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hooks_other_packages
+    translate: "その他のパッケージ向けフックを無効化"
+    tooltip: "通常：VRCFury は AudioLink を再生モードビルド後に更新し、Thry の自動アンカーが VRCFury のアンカー上書き修正と競合しないようにし、Wholesome SPS Configurator に警告メモとウィンドウ余白を追加し、CommonTXL のプレイヤー上限を 200 に引き上げ、アップロード以外のテストビルドでは Poiyomi／Liltoon／UdonSharp のアップロードコールバックを抑止します。\n有効時：これらの第三者パッケージ互換パッチ、TXL ソース編集、アップロードコールバック抑止はスクリプトリロード時に適用されません。\n影響：再生モードで AudioLink が新しいレンダラーを認識しない、Thry の自動アンカーが VRCFury のアンカー上書きと競合する、SPS Configurator の警告メモが消える、TXL スクリプトの上限が 100 のままになる、テストビルド中にマテリアルロックや UdonSharp コンパイルのコールバックが走る可能性があります。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hooks_sdk_ui
+    translate: "VRChat SDK の UI フックを無効化"
+    tooltip: "通常：VRCFury は VRChat SDK のパネルとインスペクターにパッチを当て、再生モードでの動作、ビルダータブの既定選択、Unity 2022／XR の案内非表示、Expression Parameter とインスペクター編集の保存、レイヤーマスクの undo ノイズ防止、壊れた Avatar 項目の処理、テストサムネイルエラー、コンタクトレシーバー表示更新、死んだエディター、TMP Essentials プロンプト、Blueprint 警告、プラットフォーム検証、未所有 Avatar のパネルクラッシュ、Animator 不足ブロックの回避を修正し、アップロード完了コールバックを登録します。\n有効時：これらの SDK UI とパネルイベントのパッチはスクリプトリロード時に適用されません。\n影響：SDK パネルが再生モードで動かない、余計なプロンプトや警告が出る、インスペクターの未保存編集が失われる、undo 履歴が増える、SDK UI の不具合に当たる可能性があります。通常の編集とビルドは引き続き動作します。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hooks_unity_ui
+    translate: "Unity エディター UI フックを無効化"
+    tooltip: "通常：VRCFury は Unity エディター UI にパッチを当て、VRCFury コンポーネント用メニューの追加と整理、未使用 UI コンポーネントの非表示、折りたたみインスペクターヘッダーの短縮、BlendTree グラフの範囲とラベルキャッシュ、Animator レイヤー一覧のスクロールや BlendTree 同期処理の停止、Ping 時の Project 表示、検証更新中のエラー抑止、サブアセットクリップを Animation ウィンドウで開く動作、ライブリンク中のステートドラッグ防止、破棄済みリストバインドの掃除、SPS 選択アウトラインの非表示、再生モードや重複 Animator プレビューウィンドウの修正を行います。\n有効時：これらの Unity エディター UI パッチとメニューフックはスクリプトリロード時に適用されません。\n影響：Unity は元の UI 動作に戻り、VRCFury の動的コンポーネント／メニュー項目や UI 修正は失われます。編集やアニメーションプレビュー、ビルドは動作しますが、元の癖が戻り BlendTree グラフは遅くなります。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hooks_sdk_avatar_fixes
+    translate: "VRChat SDK の Avatar 修正フックを無効化"
+    tooltip: "通常：VRCFury は VRChat SDK の Avatar ランタイムとインポート経路にパッチを当て、VRCFury オブジェクトの Unity 制約自動変換、Dynamics パラメーターのキャッシュ、コライダーミラーリングと再生モード更新の修正、コンタクト競合やパフォーマンス統計漏れの防止、マテリアルコンタクトのプレイヤー ID 割り当て、Dynamics／コンタクト警告とクラッシュの修正、VRCFury エディターコンポーネントのホワイトリスト登録、非英語ロケールや XR／ダイアログ保存、並列テクスチャインポート、Amplitude エラー連発の抑止を行います。\n有効時：これらの VRChat SDK Avatar 修正パッチはスクリプトリロード時に適用されません。\n影響：VRCFury Avatar でコンタクト不具合、マテリアル重複、コライダーミラーリング、余計な警告、検証失敗などの SDK 不具合が起きる可能性があり、並列インポートや保存も正しく動かない場合があります。VRCFury の Avatar 機能を使わないプロジェクトには影響しません。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hooks_sdk_world_fixes
+    translate: "VRChat SDK のワールド／Udon フックを無効化"
+    tooltip: "通常：VRCFury は VRChat SDK のワールド、ClientSim、UdonSharp 経路にパッチを当て、再生モード後の Udon マテリアル復元、ClientSim の EditorOnly 掃除と永続化保存の修正、終了処理中の UdonBehaviour OnDisable 回避、ワールドビルドフラグの保持、UdonSharp 更新のバッチ化、Udon／ClientSim ログ連発の抑止、U# スクリプト作成とインスペクター再描画の修正、null Udon シリアライズクラッシュの回避を行います。\n有効時：これらのワールド、ClientSim、UdonSharp、Udon マテリアルのフックはスクリプトリロード時に適用されません。\n影響：ワールドプロジェクトで ClientSim のクラッシュや EditorOnly の早期削除、Udon コンソールの連発、U# 更新の遅さ、U# スクリプト／インスペクターのエラー、再生モード後のマテリアル変更消失、ビルドフラグ不具合が起きる可能性があります。Avatar 専用プロジェクトにはほぼ影響しません。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hooks_unity_fixes
+    translate: "Unity の一般的なフックを無効化"
+    tooltip: "通常：VRCFury は Unity にパッチを当て、VRCFury コンポーネントを含むプレハブインスタンスの Auto-Save を無効化し、競合する SDK／Poiyomi インポートをブロックし、組み込みフォントアトラスを保護し、壊れた VRCFury スクリプトを修復し、null transform-access 警告を回避し、起動時例外を修正し、VRCFury 自身のアセット書き込み中のアセットポストプロセッサを抑止します。\n有効時：これらの Unity 一般フックはスクリプトリロード時に適用されません。\n影響：VRCFury コンポーネントを含むプレハブ編集で Auto-Save による遅延が起きる、重複 SDK／Poiyomi パッケージのインポートがブロックされない、Missing Script 修復が行われない、VRCFury のアセット書き込みで他のポストプロセッサが動く可能性があります。通常のビルドは動作します。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hooks_internal_build
+    translate: "VRCFury ビルド補助フックを無効化"
+    tooltip: "通常：VRCFury は VRCSDK の EditorOnly オブジェクト削除コールバックを独自の遅延処理に置き換え、アバターの前処理中に EditorOnly オブジェクトを長く残します。\n有効時：SDK 本来の削除コールバックをそのまま使います。\n影響：EditorOnly オブジェクトが VRCFury の想定より早く削除され、前処理中にそれらを参照する VRCFury 機能が失敗することがあります。そのような参照がない通常のアバターは大抵動きます。"
     useTooltip: 1
     tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: f7ef59c30ecc34d4b981fa056c89d734, type: 3}

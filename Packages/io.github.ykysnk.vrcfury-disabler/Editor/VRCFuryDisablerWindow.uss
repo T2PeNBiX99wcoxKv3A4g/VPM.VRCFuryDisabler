@@ -96,6 +96,13 @@
     white-space: normal;
 }
 
+.vrcf-disabler-toggle-reload {
+    margin: 2px 0 0 0;
+    font-size: 12px;
+    color: rgb(255, 105, 105);
+    white-space: normal;
+}
+
 .vrcf-disabler-title {
     margin: 0;
     padding: 0;

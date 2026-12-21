@@ -292,19 +292,19 @@ msgid "label.vrcfury_disabler.sane_unity_settings"
 msgstr "Unity 設定の自動変更を無効にする"
 
 msgid "label.vrcfury_disabler.sane_unity_settings:tooltip"
-msgstr "通常：エディター起動時に、一般的な編集／ビルド問題を避けるため、VRCFury はコンソール一時停止、再生中のスクリプトコンパイル、メッシュ最適化に関する Unity 設定を変更します。\n有効時：起動時の設定変更をスキップし、現在の Unity 設定をそのまま維持します（スクリプトリロードが必要）。\n影響：Unity 設定が特殊な場合、ビルドや再生モードの挙動が変わったり VRCFury が警告を出したりすることがあります。既に自分で Unity を設定しているなら通常は無効でも問題ありません。"
+msgstr "通常：エディター起動時に、一般的な編集／ビルド問題を避けるため、VRCFury はコンソール一時停止、再生中のスクリプトコンパイル、メッシュ最適化に関する Unity 設定を変更します。\n有効時：起動時の設定変更をスキップし、現在の Unity 設定をそのまま維持します。\n影響：Unity 設定が特殊な場合、ビルドや再生モードの挙動が変わったり VRCFury が警告を出したりすることがあります。既に自分で Unity を設定しているなら通常は無効でも問題ありません。"
 
 msgid "label.vrcfury_disabler.playmode_settings"
 msgstr "プレイモード設定の自動変更を無効にする"
 
 msgid "label.vrcfury_disabler.playmode_settings:tooltip"
-msgstr "通常：VRCFury は再生モードに入るときにドメインリロードとシーンリロードを自動で無効にし、VRCFury の再生モードテストを素早く開始します。\n有効時：再生モード設定を現在の値のまま残します（スクリプトリロードが必要）。\n影響：Unity が通常どおりスクリプトやシーンを再読み込みするため、再生モード開始に時間がかかることがあります。自分の再生モード設定が VRCFury に上書きされることはなくなります。"
+msgstr "通常：VRCFury は再生モードに入るときにドメインリロードとシーンリロードを自動で無効にし、VRCFury の再生モードテストを素早く開始します。\n有効時：再生モード設定を現在の値のまま残します。\n影響：Unity が通常どおりスクリプトやシーンを再読み込みするため、再生モード開始に時間がかかることがあります。自分の再生モード設定が VRCFury に上書きされることはなくなります。"
 
 msgid "label.vrcfury_disabler.keep_editoronly_longer"
 msgstr "EditorOnly 削除の遅延を無効にする"
 
 msgid "label.vrcfury_disabler.keep_editoronly_longer:tooltip"
-msgstr "通常：VRCFury は VRCSDK の EditorOnly オブジェクト削除コールバックを独自の遅延処理に置き換え、アバターの前処理中に EditorOnly オブジェクトを長く残します。\n有効時：SDK 本来の削除コールバックをそのまま使います（スクリプトリロードが必要）。\n影響：EditorOnly オブジェクトが VRCFury の想定より早く削除され、前処理中にそれらを参照する VRCFury 機能が失敗することがあります。そのような参照がない通常のアバターは大抵動きます。"
+msgstr "通常：VRCFury は VRCSDK の EditorOnly オブジェクト削除コールバックを独自の遅延処理に置き換え、アバターの前処理中に EditorOnly オブジェクトを長く残します。\n有効時：SDK 本来の削除コールバックをそのまま使います。\n影響：EditorOnly オブジェクトが VRCFury の想定より早く削除され、前処理中にそれらを参照する VRCFury 機能が失敗することがあります。そのような参照がない通常のアバターは大抵動きます。"
 
 msgid "label.vrcfury_disabler.group.optimize"
 msgstr "最適化"
@@ -395,3 +395,54 @@ msgstr "BlendShape 名一覧を最適化"
 
 msgid "label.vrcfury_disabler.optimize_blendshape_names:tooltip"
 msgstr "ネイティブ：RendererExtensions.GetBlendshapeNames はレンダラーの BlendShape を参照するたびに Enumerable.Range、Select、ToImmutableHashSet で ImmutableHashSet を構築し、LINQ イテレータと不変セットを割り当てます。\nチェック時：メッシュの BlendShape インデックスから事前サイズ指定の HashSet に直接追加し、メッシュが未設定なら空のセットを返します。\n影響：BlendShape が多いメッシュのリンク、ディスクリプタ分離、フェイストラッキング走査が速くなります。返される名前と検索結果は同一です。"
+
+msgid "label.vrcfury_disabler.requires_reload"
+msgstr "反映するにはスクリプトリロードが必要です。"
+
+msgid "label.vrcfury_disabler.hooks_av3_gesture"
+msgstr "Av3Emulator と Gesture Manager のフックを無効化"
+
+msgid "label.vrcfury_disabler.hooks_av3_gesture:tooltip"
+msgstr "通常：VRCFury は Av3Emulator と Gesture Manager にパッチを当て、拡張コンタクト出力をパラメータブリッジへ接続し、Av3Emulator の同期時間をゲームと同じ 0.1 秒にし、Gesture Manager が SDK のプレイヤー ID を上書きしないようにし、古い拡張コンタクトのバインドを経由させます。\n有効時：これらの Av3Emulator／Gesture Manager 互換パッチはスクリプトリロード時にインストールされません。\n影響：古い Av3Emulator や Gesture Manager では、再生モードでの拡張コンタクト、同期タイミング、プレイヤー ID が VRChat と異なる場合があります。ネイティブ対応の新しいビルドやこれらのツールを使わないプロジェクトには影響しません。"
+
+msgid "label.vrcfury_disabler.hooks_other_packages"
+msgstr "その他のパッケージ向けフックを無効化"
+
+msgid "label.vrcfury_disabler.hooks_other_packages:tooltip"
+msgstr "通常：VRCFury は AudioLink を再生モードビルド後に更新し、Thry の自動アンカーが VRCFury のアンカー上書き修正と競合しないようにし、Wholesome SPS Configurator に警告メモとウィンドウ余白を追加し、CommonTXL のプレイヤー上限を 200 に引き上げ、アップロード以外のテストビルドでは Poiyomi／Liltoon／UdonSharp のアップロードコールバックを抑止します。\n有効時：これらの第三者パッケージ互換パッチ、TXL ソース編集、アップロードコールバック抑止はスクリプトリロード時に適用されません。\n影響：再生モードで AudioLink が新しいレンダラーを認識しない、Thry の自動アンカーが VRCFury のアンカー上書きと競合する、SPS Configurator の警告メモが消える、TXL スクリプトの上限が 100 のままになる、テストビルド中にマテリアルロックや UdonSharp コンパイルのコールバックが走る可能性があります。"
+
+msgid "label.vrcfury_disabler.hooks_sdk_ui"
+msgstr "VRChat SDK の UI フックを無効化"
+
+msgid "label.vrcfury_disabler.hooks_sdk_ui:tooltip"
+msgstr "通常：VRCFury は VRChat SDK のパネルとインスペクターにパッチを当て、再生モードでの動作、ビルダータブの既定選択、Unity 2022／XR の案内非表示、Expression Parameter とインスペクター編集の保存、レイヤーマスクの undo ノイズ防止、壊れた Avatar 項目の処理、テストサムネイルエラー、コンタクトレシーバー表示更新、死んだエディター、TMP Essentials プロンプト、Blueprint 警告、プラットフォーム検証、未所有 Avatar のパネルクラッシュ、Animator 不足ブロックの回避を修正し、アップロード完了コールバックを登録します。\n有効時：これらの SDK UI とパネルイベントのパッチはスクリプトリロード時に適用されません。\n影響：SDK パネルが再生モードで動かない、余計なプロンプトや警告が出る、インスペクターの未保存編集が失われる、undo 履歴が増える、SDK UI の不具合に当たる可能性があります。通常の編集とビルドは引き続き動作します。"
+
+msgid "label.vrcfury_disabler.hooks_unity_ui"
+msgstr "Unity エディター UI フックを無効化"
+
+msgid "label.vrcfury_disabler.hooks_unity_ui:tooltip"
+msgstr "通常：VRCFury は Unity エディター UI にパッチを当て、VRCFury コンポーネント用メニューの追加と整理、未使用 UI コンポーネントの非表示、折りたたみインスペクターヘッダーの短縮、BlendTree グラフの範囲とラベルキャッシュ、Animator レイヤー一覧のスクロールや BlendTree 同期処理の停止、Ping 時の Project 表示、検証更新中のエラー抑止、サブアセットクリップを Animation ウィンドウで開く動作、ライブリンク中のステートドラッグ防止、破棄済みリストバインドの掃除、SPS 選択アウトラインの非表示、再生モードや重複 Animator プレビューウィンドウの修正を行います。\n有効時：これらの Unity エディター UI パッチとメニューフックはスクリプトリロード時に適用されません。\n影響：Unity は元の UI 動作に戻り、VRCFury の動的コンポーネント／メニュー項目や UI 修正は失われます。編集やアニメーションプレビュー、ビルドは動作しますが、元の癖が戻り BlendTree グラフは遅くなります。"
+
+msgid "label.vrcfury_disabler.hooks_sdk_avatar_fixes"
+msgstr "VRChat SDK の Avatar 修正フックを無効化"
+
+msgid "label.vrcfury_disabler.hooks_sdk_avatar_fixes:tooltip"
+msgstr "通常：VRCFury は VRChat SDK の Avatar ランタイムとインポート経路にパッチを当て、VRCFury オブジェクトの Unity 制約自動変換、Dynamics パラメーターのキャッシュ、コライダーミラーリングと再生モード更新の修正、コンタクト競合やパフォーマンス統計漏れの防止、マテリアルコンタクトのプレイヤー ID 割り当て、Dynamics／コンタクト警告とクラッシュの修正、VRCFury エディターコンポーネントのホワイトリスト登録、非英語ロケールや XR／ダイアログ保存、並列テクスチャインポート、Amplitude エラー連発の抑止を行います。\n有効時：これらの VRChat SDK Avatar 修正パッチはスクリプトリロード時に適用されません。\n影響：VRCFury Avatar でコンタクト不具合、マテリアル重複、コライダーミラーリング、余計な警告、検証失敗などの SDK 不具合が起きる可能性があり、並列インポートや保存も正しく動かない場合があります。VRCFury の Avatar 機能を使わないプロジェクトには影響しません。"
+
+msgid "label.vrcfury_disabler.hooks_sdk_world_fixes"
+msgstr "VRChat SDK のワールド／Udon フックを無効化"
+
+msgid "label.vrcfury_disabler.hooks_sdk_world_fixes:tooltip"
+msgstr "通常：VRCFury は VRChat SDK のワールド、ClientSim、UdonSharp 経路にパッチを当て、再生モード後の Udon マテリアル復元、ClientSim の EditorOnly 掃除と永続化保存の修正、終了処理中の UdonBehaviour OnDisable 回避、ワールドビルドフラグの保持、UdonSharp 更新のバッチ化、Udon／ClientSim ログ連発の抑止、U# スクリプト作成とインスペクター再描画の修正、null Udon シリアライズクラッシュの回避を行います。\n有効時：これらのワールド、ClientSim、UdonSharp、Udon マテリアルのフックはスクリプトリロード時に適用されません。\n影響：ワールドプロジェクトで ClientSim のクラッシュや EditorOnly の早期削除、Udon コンソールの連発、U# 更新の遅さ、U# スクリプト／インスペクターのエラー、再生モード後のマテリアル変更消失、ビルドフラグ不具合が起きる可能性があります。Avatar 専用プロジェクトにはほぼ影響しません。"
+
+msgid "label.vrcfury_disabler.hooks_unity_fixes"
+msgstr "Unity の一般的なフックを無効化"
+
+msgid "label.vrcfury_disabler.hooks_unity_fixes:tooltip"
+msgstr "通常：VRCFury は Unity にパッチを当て、VRCFury コンポーネントを含むプレハブインスタンスの Auto-Save を無効化し、競合する SDK／Poiyomi インポートをブロックし、組み込みフォントアトラスを保護し、壊れた VRCFury スクリプトを修復し、null transform-access 警告を回避し、起動時例外を修正し、VRCFury 自身のアセット書き込み中のアセットポストプロセッサを抑止します。\n有効時：これらの Unity 一般フックはスクリプトリロード時に適用されません。\n影響：VRCFury コンポーネントを含むプレハブ編集で Auto-Save による遅延が起きる、重複 SDK／Poiyomi パッケージのインポートがブロックされない、Missing Script 修復が行われない、VRCFury のアセット書き込みで他のポストプロセッサが動く可能性があります。通常のビルドは動作します。"
+
+msgid "label.vrcfury_disabler.hooks_internal_build"
+msgstr "VRCFury ビルド補助フックを無効化"
+
+msgid "label.vrcfury_disabler.hooks_internal_build:tooltip"
+msgstr "通常：VRCFury は SDK の Avatar ビルドとプレハブ作成にフックし、プレハブ修正ツールの実行、プリプロセッサの重複実行防止、前処理中のデバッグコンポーネント削除防止、有効時のプリプロセッサ計測ログ出力、アップロード完了時のコールバッククリアを行います。\n有効時：これらの VRCFury ビルド補助フックはスクリプトリロード時にインストールされません。\n影響：VRCFury コンポーネントを含むプレハブインスタンスが複製前に修正されない、再生モード前処理が複数回動く、計測ログが減る、デバッグ補助コンポーネントが早く削除される、アップロード間で古いコールバックが残る可能性があります。"

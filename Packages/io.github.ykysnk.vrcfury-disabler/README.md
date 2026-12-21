@@ -13,6 +13,11 @@ Currently available:
 - Fine-grained switches for VRCFury's automatic avatar upload fixes, controller/menu rewrites,
   auto-upgrades, startup hooks, and SPS menu movement. Each switch is implemented as a Harmony
   patch and restores VRCFury's native behavior when turned off.
+- Grouped switches for VRCFury's self-installed hooks (all default off): Av3Emulator and Gesture
+  Manager compatibility, other package hooks (AudioLink, Thry, Wholesome SPS Configurator,
+  CommonTXL, plugin upload guards), VRChat SDK UI/avatar/world fixes, Unity editor UI/general
+  fixes, and VRCFury build helper hooks. Hook switches apply after a script reload, which the
+  UI shows as a separate red hint line.
 - Logic fixes for duplicate avatar debug hashes, literal `.dup.` menu folder names, Gesture
   layers that depend on parameters declared in the Gesture controller, and moving SPS menus
   only on avatars that actually use SPS.

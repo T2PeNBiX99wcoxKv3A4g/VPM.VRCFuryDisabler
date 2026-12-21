@@ -9,12 +9,14 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
         internal readonly string GroupKey;
         internal readonly string Id;
         internal readonly string LabelKey;
+        internal readonly bool RequiresReload;
 
-        internal VRCFuryDisablerToggle(string id, string labelKey, string groupKey)
+        internal VRCFuryDisablerToggle(string id, string labelKey, string groupKey, bool requiresReload = false)
         {
             Id = id;
             LabelKey = labelKey;
             GroupKey = groupKey;
+            RequiresReload = requiresReload;
         }
     }
 
@@ -93,6 +95,26 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
         internal const string IdOptimizeAssetFilename = "optimize_asset_filename";
         internal const string IdOptimizeGizmoSelection = "optimize_gizmo_selection";
         internal const string IdOptimizeBlendshapeNames = "optimize_blendshape_names";
+        internal const string IdHooksAv3Gesture = "hooks_av3_gesture";
+        internal const string IdHooksOtherPackages = "hooks_other_packages";
+        internal const string IdHooksSdkUi = "hooks_sdk_ui";
+        internal const string IdHooksUnityUi = "hooks_unity_ui";
+        internal const string IdHooksSdkAvatarFixes = "hooks_sdk_avatar_fixes";
+        internal const string IdHooksSdkWorldFixes = "hooks_sdk_world_fixes";
+        internal const string IdHooksUnityFixes = "hooks_unity_fixes";
+        internal const string IdHooksInternalBuild = "hooks_internal_build";
+
+        internal static readonly string[] HookGroupIds =
+        {
+            IdHooksAv3Gesture,
+            IdHooksOtherPackages,
+            IdHooksSdkUi,
+            IdHooksUnityUi,
+            IdHooksSdkAvatarFixes,
+            IdHooksSdkWorldFixes,
+            IdHooksUnityFixes,
+            IdHooksInternalBuild,
+        };
 
         internal static readonly string[] GroupOrder =
         {
@@ -148,9 +170,26 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
             new(IdOriginalContactsFix, "label.vrcfury_disabler.original_contacts_fix", GroupHooks),
             new(IdAvatarPreprocessCleanup, "label.vrcfury_disabler.avatar_preprocess_cleanup", GroupHooks),
             new(IdSuppressSdkWarnings, "label.vrcfury_disabler.suppress_sdk_warnings", GroupHooks),
-            new(IdSaneUnitySettings, "label.vrcfury_disabler.sane_unity_settings", GroupHooks),
-            new(IdPlaymodeSettings, "label.vrcfury_disabler.playmode_settings", GroupHooks),
-            new(IdKeepEditorOnlyLonger, "label.vrcfury_disabler.keep_editoronly_longer", GroupHooks), new(
+            new(IdSaneUnitySettings, "label.vrcfury_disabler.sane_unity_settings", GroupHooks,
+                requiresReload: true),
+            new(IdPlaymodeSettings, "label.vrcfury_disabler.playmode_settings", GroupHooks,
+                requiresReload: true),
+            new(IdKeepEditorOnlyLonger, "label.vrcfury_disabler.keep_editoronly_longer", GroupHooks,
+                requiresReload: true),
+            new(IdHooksAv3Gesture, "label.vrcfury_disabler.hooks_av3_gesture", GroupHooks,
+                requiresReload: true),
+            new(IdHooksOtherPackages, "label.vrcfury_disabler.hooks_other_packages", GroupHooks,
+                requiresReload: true),
+            new(IdHooksSdkUi, "label.vrcfury_disabler.hooks_sdk_ui", GroupHooks, requiresReload: true),
+            new(IdHooksUnityUi, "label.vrcfury_disabler.hooks_unity_ui", GroupHooks, requiresReload: true),
+            new(IdHooksSdkAvatarFixes, "label.vrcfury_disabler.hooks_sdk_avatar_fixes", GroupHooks,
+                requiresReload: true),
+            new(IdHooksSdkWorldFixes, "label.vrcfury_disabler.hooks_sdk_world_fixes", GroupHooks,
+                requiresReload: true),
+            new(IdHooksUnityFixes, "label.vrcfury_disabler.hooks_unity_fixes", GroupHooks,
+                requiresReload: true),
+            new(IdHooksInternalBuild, "label.vrcfury_disabler.hooks_internal_build", GroupHooks,
+                requiresReload: true), new(
                 IdOptimizeControllerNameDedup,
                 "label.vrcfury_disabler.optimize_controller_name_dedup", GroupOptimize),
             new(IdDisableAnimationBindingReport,

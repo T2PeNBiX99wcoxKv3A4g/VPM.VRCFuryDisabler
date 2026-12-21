@@ -107,6 +107,9 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
             Run(SaneUnitySettingsPatch.Instance);
             Run(PlaymodeSettingsPatch.Instance);
             Run(KeepEditorOnlyLongerPatch.Instance);
+            Run(VFInitFilterPatch.Instance);
+            Run(AudioLinkPlayModeRefreshPatch.Instance);
+            Run(FixParallelImportSettingsPatch.Instance);
             Run(MakeControllerNamesUniqueServicePatch.Instance);
             Run(AnimationBindingReportServicePatch.Instance);
             Run(AvatarBindingStateServicePatch.Instance);

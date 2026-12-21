@@ -97,6 +97,15 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
 
                     item.Add(toggle);
                     item.Add(description);
+                    if (definition.RequiresReload)
+                    {
+                        var reloadHint = new Label();
+                        reloadHint.AddToClassList("vrcf-disabler-toggle-reload");
+                        var reloadRegistration = UpdateHelper.Bind("label.vrcfury_disabler.requires_reload",
+                            (text, _) => reloadHint.text = text, reloadHint);
+                        reloadHint.RegisterCallback<DetachFromPanelEvent>(_ => reloadRegistration.Dispose());
+                        item.Add(reloadHint);
+                    }
                     card.Add(item);
                     addedAny = true;
                 }
