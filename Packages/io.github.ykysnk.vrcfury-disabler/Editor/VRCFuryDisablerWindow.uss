@@ -47,11 +47,52 @@
     border-radius: 6px;
 }
 
-.vrcf-disabler-group-title {
+.vrcf-disabler-group-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
     margin: 0 0 8px 0;
+}
+
+.vrcf-disabler-group-title {
+    margin: 0;
     font-size: 12px;
     -unity-font-style: bold;
     color: rgb(120, 165, 255);
+}
+
+.vrcf-disabler-select-all {
+    margin: 0;
+    padding: 2px 8px;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+.vrcf-disabler-reload-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    margin: 0 0 10px 0;
+    padding: 8px 10px;
+    background-color: rgba(180, 40, 40, 0.15);
+    border-width: 1px;
+    border-color: rgba(255, 105, 105, 0.55);
+    border-radius: 5px;
+}
+
+.vrcf-disabler-reload-notice {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin: 0;
+    font-size: 12px;
+    color: rgb(255, 145, 145);
+    white-space: normal;
+}
+
+.vrcf-disabler-reload-button {
+    flex-shrink: 0;
+    margin: 0 0 0 10px;
 }
 
 .vrcf-disabler-toggle-item {

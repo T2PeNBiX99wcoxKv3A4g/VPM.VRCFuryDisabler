@@ -289,5 +289,9 @@
   "label.vrcfury_disabler.hook_prevent_component_deletion": "停用 Prevent debug component deletion",
   "label.vrcfury_disabler.hook_prevent_component_deletion:tooltip": "預設：在預處理期間防止 VRCFury 除錯元件被刪除。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：預製體修正、預處理器重複保護、耗時日誌或上傳完成回呼清理可能失效。",
   "label.vrcfury_disabler.hook_when_blueprint_id_ready": "停用 Upload-finish callback cleanup",
-  "label.vrcfury_disabler.hook_when_blueprint_id_ready:tooltip": "預設：註冊 SDK 面板上傳完成回呼，並在上傳之間清理回呼。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：預製體修正、預處理器重複保護、耗時日誌或上傳完成回呼清理可能失效。"
+  "label.vrcfury_disabler.hook_when_blueprint_id_ready:tooltip": "預設：註冊 SDK 面板上傳完成回呼，並在上傳之間清理回呼。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：預製體修正、預處理器重複保護、耗時日誌或上傳完成回呼清理可能失效。",
+  "label.vrcfury_disabler.select_all": "全選",
+  "label.vrcfury_disabler.deselect_all": "全不選",
+  "label.vrcfury_disabler.reload_pending": "有需要重新載入腳本才能套用的變更。",
+  "label.vrcfury_disabler.reload_scripts": "重新載入腳本"
 }

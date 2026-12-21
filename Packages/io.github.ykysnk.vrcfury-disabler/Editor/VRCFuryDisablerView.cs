@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using io.github.ykysnk.Localization.Editor;
 using io.github.ykysnk.VRCFuryDisabler.Editor.Patches;
 using UnityEditor;
@@ -48,6 +50,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
             }
 
             BuildToggles(tree);
+            BindReloadBar(tree);
 
             root.UILocalize(false);
             var languageSlot = root.Q<VisualElement>("languageSlot");
@@ -62,21 +65,68 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
         private static void BuildToggles(VisualElement tree)
         {
             var toggles = new Dictionary<string, Toggle>();
+            var groupRefreshers = new List<Action>();
             var cards = tree.Q<VisualElement>("cards") ?? tree;
             foreach (var groupKey in VRCFuryDisablerSettings.GroupOrder)
             {
+                var groupDefinitions = VRCFuryDisablerSettings.Toggles
+                    .Where(definition => definition.GroupKey == groupKey)
+                    .ToArray();
+                if (groupDefinitions.Length == 0) continue;
+
                 var card = new VisualElement();
                 card.AddToClassList("vrcf-disabler-card");
 
+                var groupHeader = new VisualElement();
+                groupHeader.AddToClassList("vrcf-disabler-group-header");
+
                 var title = new Label(VRCFuryDisablerSettings.GroupLabelKey(groupKey));
                 title.AddToClassList("vrcf-disabler-group-title");
-                card.Add(title);
+                groupHeader.Add(title);
 
-                var addedAny = false;
-                foreach (var definition in VRCFuryDisablerSettings.Toggles)
+                var selectAllButton = new Button();
+                selectAllButton.AddToClassList("vrcf-disabler-select-all");
+                groupHeader.Add(selectAllButton);
+                card.Add(groupHeader);
+
+                var groupIds = new List<string>();
+                var selectAllText = "";
+                var deselectAllText = "";
+                void RefreshSelectAll()
                 {
-                    if (definition.GroupKey != groupKey) continue;
+                    var allOn = groupIds.Count > 0 && groupIds.All(VRCFuryDisablerSettings.Get);
+                    selectAllButton.text = allOn ? deselectAllText : selectAllText;
+                }
+                var selectAllRegistration = UpdateHelper.Bind(
+                    "label.vrcfury_disabler.select_all",
+                    (text, _) =>
+                    {
+                        selectAllText = text;
+                        RefreshSelectAll();
+                    },
+                    selectAllButton);
+                var deselectAllRegistration = UpdateHelper.Bind(
+                    "label.vrcfury_disabler.deselect_all",
+                    (text, _) =>
+                    {
+                        deselectAllText = text;
+                        RefreshSelectAll();
+                    },
+                    selectAllButton);
+                selectAllButton.RegisterCallback<DetachFromPanelEvent>(_ =>
+                {
+                    selectAllRegistration.Dispose();
+                    deselectAllRegistration.Dispose();
+                });
+                selectAllButton.clicked += () =>
+                {
+                    var selectAll = !groupIds.All(VRCFuryDisablerSettings.Get);
+                    VRCFuryDisablerSettings.SetMany(groupIds, selectAll);
+                    Loader.SyncWithSettings();
+                };
 
+                foreach (var definition in groupDefinitions)
+                {
                     var id = definition.Id;
                     var item = new VisualElement();
                     item.AddToClassList("vrcf-disabler-toggle-item");
@@ -90,6 +140,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
                         Loader.SyncWithSettings();
                     });
                     toggles[id] = toggle;
+                    groupIds.Add(id);
 
                     var description = new VisualElement();
                     description.AddToClassList("vrcf-disabler-toggle-description");
@@ -107,17 +158,19 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
                         item.Add(reloadHint);
                     }
                     card.Add(item);
-                    addedAny = true;
                 }
 
-                if (addedAny) cards.Add(card);
+                RefreshSelectAll();
+                groupRefreshers.Add(RefreshSelectAll);
+                cards.Add(card);
             }
 
             var subscribed = true;
             void Sync(string id, bool value)
             {
-                if (!toggles.TryGetValue(id, out var toggle) || toggle.value == value) return;
-                toggle.SetValueWithoutNotify(value);
+                if (toggles.TryGetValue(id, out var toggle) && toggle.value != value)
+                    toggle.SetValueWithoutNotify(value);
+                foreach (var refresh in groupRefreshers) refresh();
             }
             void Subscribe()
             {
@@ -129,6 +182,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
                     var value = VRCFuryDisablerSettings.Get(pair.Key);
                     if (pair.Value.value != value) pair.Value.SetValueWithoutNotify(value);
                 }
+                foreach (var refresh in groupRefreshers) refresh();
             }
             void Unsubscribe()
             {
@@ -139,6 +193,43 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
             VRCFuryDisablerSettings.Changed += Sync;
             tree.RegisterCallback<DetachFromPanelEvent>(_ => Unsubscribe());
             tree.RegisterCallback<AttachToPanelEvent>(_ => Subscribe());
+        }
+
+        private static void BindReloadBar(VisualElement tree)
+        {
+            var reloadBar = tree.Q<VisualElement>("reloadBar");
+            var reloadButton = tree.Q<Button>("reloadButton");
+            if (reloadBar == null || reloadButton == null) return;
+
+            void Refresh()
+            {
+                reloadBar.style.display = VRCFuryDisablerSettings.HasPendingReload
+                    ? DisplayStyle.Flex
+                    : DisplayStyle.None;
+            }
+
+            void OnPendingChanged(bool _) => Refresh();
+
+            var subscribed = true;
+            void Subscribe()
+            {
+                if (subscribed) return;
+                subscribed = true;
+                VRCFuryDisablerSettings.PendingReloadChanged += OnPendingChanged;
+                Refresh();
+            }
+            void Unsubscribe()
+            {
+                if (!subscribed) return;
+                subscribed = false;
+                VRCFuryDisablerSettings.PendingReloadChanged -= OnPendingChanged;
+            }
+
+            VRCFuryDisablerSettings.PendingReloadChanged += OnPendingChanged;
+            reloadButton.clicked += () => EditorUtility.RequestScriptReload();
+            tree.RegisterCallback<DetachFromPanelEvent>(_ => Unsubscribe());
+            tree.RegisterCallback<AttachToPanelEvent>(_ => Subscribe());
+            Refresh();
         }
 
         private static void BuildDescription(VisualElement container, string textKey)

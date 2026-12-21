@@ -878,3 +878,15 @@ msgstr "禁用 Upload-finish callback cleanup"
 
 msgid "label.vrcfury_disabler.hook_when_blueprint_id_ready:tooltip"
 msgstr "默认：注册 SDK 面板上传完成回调，并在上传之间清理回调。\n勾选后：重新载入脚本时不会初始化这个 VRCFury Hook。\n影响：预制体修正、预处理器重复保护、耗时日志或上传完成回调清理可能失效。"
+
+msgid "label.vrcfury_disabler.select_all"
+msgstr "全选"
+
+msgid "label.vrcfury_disabler.deselect_all"
+msgstr "全不选"
+
+msgid "label.vrcfury_disabler.reload_pending"
+msgstr "有需要重新载入脚本才能应用的变更。"
+
+msgid "label.vrcfury_disabler.reload_scripts"
+msgstr "重新载入脚本"

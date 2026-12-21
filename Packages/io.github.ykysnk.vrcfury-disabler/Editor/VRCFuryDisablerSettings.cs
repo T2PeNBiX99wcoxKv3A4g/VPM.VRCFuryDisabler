@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 
@@ -341,13 +342,57 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
         }
 
         internal static event Action<string, bool>? Changed;
+        internal static event Action<bool>? PendingReloadChanged;
+
+        private static Dictionary<string, bool>? _reloadBaseline;
+        private static bool _hasPendingReload;
+
+        internal static bool HasPendingReload
+        {
+            get
+            {
+                EnsureReloadBaseline();
+                return _hasPendingReload;
+            }
+        }
 
         internal static bool Get(string id) => EditorPrefs.GetBool(Prefix + id, false);
 
         internal static void Set(string id, bool value)
         {
+            EnsureReloadBaseline();
             EditorPrefs.SetBool(Prefix + id, value);
             Changed?.Invoke(id, value);
+            UpdatePendingReload();
+        }
+
+        internal static void SetMany(IEnumerable<string> ids, bool value)
+        {
+            EnsureReloadBaseline();
+            var list = ids.ToList();
+            if (list.Count == 0) return;
+            foreach (var id in list) EditorPrefs.SetBool(Prefix + id, value);
+            foreach (var id in list) Changed?.Invoke(id, value);
+            UpdatePendingReload();
+        }
+
+        private static void EnsureReloadBaseline()
+        {
+            if (_reloadBaseline != null) return;
+            _reloadBaseline = new Dictionary<string, bool>(StringComparer.Ordinal);
+            foreach (var toggle in Toggles.Where(toggle => toggle.RequiresReload))
+                _reloadBaseline[toggle.Id] = EditorPrefs.GetBool(Prefix + toggle.Id, false);
+            _hasPendingReload = false;
+        }
+
+        private static void UpdatePendingReload()
+        {
+            EnsureReloadBaseline();
+            if (_reloadBaseline == null) return;
+            var pending = _reloadBaseline.Any(pair => EditorPrefs.GetBool(Prefix + pair.Key, false) != pair.Value);
+            if (_hasPendingReload == pending) return;
+            _hasPendingReload = pending;
+            PendingReloadChanged?.Invoke(pending);
         }
 
         internal static string GroupLabelKey(string groupKey) => "label.vrcfury_disabler.group." + groupKey;

@@ -9,6 +9,11 @@
             <ui:VisualElement name="languageSlot" class="vrcf-disabler-language"/>
         </ui:VisualElement>
 
+        <ui:VisualElement name="reloadBar" class="vrcf-disabler-reload-bar">
+            <ui:Label text="label.vrcfury_disabler.reload_pending" class="vrcf-disabler-reload-notice"/>
+            <ui:Button name="reloadButton" text="label.vrcfury_disabler.reload_scripts" class="vrcf-disabler-reload-button"/>
+        </ui:VisualElement>
+
         <ui:ScrollView name="scroll" class="vrcf-disabler-scroll">
             <ui:VisualElement name="cards" class="vrcf-disabler-cards"/>
         </ui:ScrollView>

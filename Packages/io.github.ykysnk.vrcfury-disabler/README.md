@@ -18,6 +18,9 @@ Currently available:
   CommonTXL, plugin upload guards), VRChat SDK UI/avatar/world fixes, Unity editor UI/general
   fixes, and VRCFury build helper hooks. Each switch targets one hook; hook switches apply after
   a script reload, which the UI shows as a separate red hint line.
+- Every category header has a Select all / Deselect all button for its switches. When a
+  reload-required switch differs from its value at script load, a banner appears with a Reload
+  Scripts button that requests Unity to reload scripts.
 - Logic fixes for duplicate avatar debug hashes, literal `.dup.` menu folder names, Gesture
   layers that depend on parameters declared in the Gesture controller, and moving SPS menus
   only on avatars that actually use SPS.

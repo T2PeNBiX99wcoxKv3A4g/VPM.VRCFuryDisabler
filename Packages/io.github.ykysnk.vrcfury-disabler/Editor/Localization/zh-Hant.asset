@@ -771,6 +771,26 @@ MonoBehaviour:
     tooltip: "預設：註冊 SDK 面板上傳完成回呼，並在上傳之間清理回呼。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：預製體修正、預處理器重複保護、耗時日誌或上傳完成回呼清理可能失效。"
     useTooltip: 1
     tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.select_all
+    translate: "全選"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.deselect_all
+    translate: "全不選"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.reload_pending
+    translate: "有需要重新載入腳本才能套用的變更。"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.reload_scripts
+    translate: "重新載入腳本"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
 
   jsonFile: {fileID: 4900000, guid: 26bad90f0799a57459a0fc774eaec622, type: 3}
   poFile: {fileID: 9010515335742159986, guid: ab37e1a7ab476c9499b3edf4479d5419, type: 3}

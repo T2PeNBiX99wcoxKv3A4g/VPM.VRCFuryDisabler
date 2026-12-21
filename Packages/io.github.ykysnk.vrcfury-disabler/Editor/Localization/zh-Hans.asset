@@ -771,6 +771,26 @@ MonoBehaviour:
     tooltip: "默认：注册 SDK 面板上传完成回调，并在上传之间清理回调。\n勾选后：重新载入脚本时不会初始化这个 VRCFury Hook。\n影响：预制体修正、预处理器重复保护、耗时日志或上传完成回调清理可能失效。"
     useTooltip: 1
     tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.select_all
+    translate: "全选"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.deselect_all
+    translate: "全不选"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.reload_pending
+    translate: "有需要重新载入脚本才能应用的变更。"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.reload_scripts
+    translate: "重新载入脚本"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
 
   jsonFile: {fileID: 4900000, guid: f237d07dacd8444498ca1fb438608e3b, type: 3}
   poFile: {fileID: 9010515335742159986, guid: 0ec1801627e020f438e73cee98cbdde2, type: 3}

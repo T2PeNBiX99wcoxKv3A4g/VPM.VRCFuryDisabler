@@ -289,5 +289,9 @@
   "label.vrcfury_disabler.hook_prevent_component_deletion": "Disable Prevent debug component deletion",
   "label.vrcfury_disabler.hook_prevent_component_deletion:tooltip": "Native: keeps VRCFury debug components from being destroyed during preprocessing.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: prefab fixing, duplicate-preprocessor protection, timing logs, or upload callback cleanup may stop working.",
   "label.vrcfury_disabler.hook_when_blueprint_id_ready": "Disable Upload-finish callback cleanup",
-  "label.vrcfury_disabler.hook_when_blueprint_id_ready:tooltip": "Native: registers SDK panel upload-finish callbacks and clears them between uploads.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: prefab fixing, duplicate-preprocessor protection, timing logs, or upload callback cleanup may stop working."
+  "label.vrcfury_disabler.hook_when_blueprint_id_ready:tooltip": "Native: registers SDK panel upload-finish callbacks and clears them between uploads.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: prefab fixing, duplicate-preprocessor protection, timing logs, or upload callback cleanup may stop working.",
+  "label.vrcfury_disabler.select_all": "Select all",
+  "label.vrcfury_disabler.deselect_all": "Deselect all",
+  "label.vrcfury_disabler.reload_pending": "Changes require a script reload to take effect.",
+  "label.vrcfury_disabler.reload_scripts": "Reload Scripts"
 }

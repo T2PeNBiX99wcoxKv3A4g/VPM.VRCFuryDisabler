@@ -878,3 +878,15 @@ msgstr "Upload-finish callback cleanup を無効化"
 
 msgid "label.vrcfury_disabler.hook_when_blueprint_id_ready:tooltip"
 msgstr "通常：SDK パネルのアップロード完了コールバックを登録し、アップロード間でクリアします。\n有効時：スクリプトリロード時にこの VRCFury フックは初期化されません。\n影響：プレハブ修正、プリプロセッサ重複防止、計測ログ、アップロード完了時のコールバック整理が動作しなくなる場合があります。"
+
+msgid "label.vrcfury_disabler.select_all"
+msgstr "すべて選択"
+
+msgid "label.vrcfury_disabler.deselect_all"
+msgstr "すべて解除"
+
+msgid "label.vrcfury_disabler.reload_pending"
+msgstr "変更を反映するにはスクリプトのリロードが必要です。"
+
+msgid "label.vrcfury_disabler.reload_scripts"
+msgstr "スクリプトをリロード"

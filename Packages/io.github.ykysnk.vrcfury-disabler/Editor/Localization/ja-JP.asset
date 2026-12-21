@@ -771,6 +771,26 @@ MonoBehaviour:
     tooltip: "通常：SDK パネルのアップロード完了コールバックを登録し、アップロード間でクリアします。\n有効時：スクリプトリロード時にこの VRCFury フックは初期化されません。\n影響：プレハブ修正、プリプロセッサ重複防止、計測ログ、アップロード完了時のコールバック整理が動作しなくなる場合があります。"
     useTooltip: 1
     tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.select_all
+    translate: "すべて選択"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.deselect_all
+    translate: "すべて解除"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.reload_pending
+    translate: "変更を反映するにはスクリプトのリロードが必要です。"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.reload_scripts
+    translate: "スクリプトをリロード"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
 
   jsonFile: {fileID: 4900000, guid: f7ef59c30ecc34d4b981fa056c89d734, type: 3}
   poFile: {fileID: 9010515335742159986, guid: 95e55d7889d36a445af70d45d9f9a642, type: 3}
