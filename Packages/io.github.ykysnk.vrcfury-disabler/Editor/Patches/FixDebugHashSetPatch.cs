@@ -29,6 +29,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         {
             public override MethodInfo? TargetMethod => RebuildDebugHashesMethod;
 
+            [UsedImplicitly]
             private static bool Prefix(object __0)
             {
                 try
@@ -43,6 +44,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
                 return true;
             }
 
+            [UsedImplicitly]
             private static void Postfix(object __0)
             {
                 try

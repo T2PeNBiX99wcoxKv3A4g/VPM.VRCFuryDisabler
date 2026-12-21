@@ -53,7 +53,8 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         {
             private static readonly ConditionalWeakTable<List<string>, NameSet> Caches = new();
 
-            internal static string MakeUnique(string name, IEnumerable<string> existing, int? maxLength = null)
+            [UsedImplicitly]
+            internal static string MakeUnique(string? name, IEnumerable<string> existing, int? maxLength = null)
             {
                 if (existing is List<string> list)
                 {
@@ -110,7 +111,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
                        && parameters[2].ParameterType == typeof(int?);
             }
 
-            private static string MakeUniqueCore(string name, Func<string, bool> isUsed, int? maxLength)
+            private static string MakeUniqueCore(string? name, Func<string, bool> isUsed, int? maxLength)
             {
                 if (maxLength < 1) throw new ArgumentOutOfRangeException(nameof(maxLength));
                 name ??= "";
@@ -140,6 +141,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 
             public override MethodInfo? TargetMethod => ApplyMethod;
 
+            [UsedImplicitly]
             private static bool Prefix() => false;
         }
 
@@ -151,6 +153,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 
             public override MethodInfo? TargetMethod => LayerNameDedupMethod;
 
+            [UsedImplicitly]
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) =>
                 NameDedupOptimizer.Transpiler(instructions);
         }
@@ -163,6 +166,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 
             public override MethodInfo? TargetMethod => StateNameDedupMethod;
 
+            [UsedImplicitly]
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) =>
                 NameDedupOptimizer.Transpiler(instructions);
         }

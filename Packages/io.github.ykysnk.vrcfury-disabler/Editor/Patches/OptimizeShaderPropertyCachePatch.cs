@@ -38,6 +38,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         {
             public override MethodInfo? TargetMethod => OnPostprocessAllAssetsMethod;
 
+            [UsedImplicitly]
             private static bool Prefix(
                 string[] importedAssets,
                 string[] deletedAssets,
@@ -61,7 +62,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
                 return true;
             }
 
-            private static bool HasShaderChange(params string[][] pathGroups)
+            private static bool HasShaderChange(params string[]?[] pathGroups)
             {
                 foreach (var paths in pathGroups)
                 {

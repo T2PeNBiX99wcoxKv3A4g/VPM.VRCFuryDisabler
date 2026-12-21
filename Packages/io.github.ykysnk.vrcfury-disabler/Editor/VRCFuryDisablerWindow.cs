@@ -1,5 +1,6 @@
 using io.github.ykysnk.Localization.Editor;
 using io.github.ykysnk.utils.Editor;
+using JetBrains.Annotations;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -11,11 +12,13 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
     /// </summary>
     internal sealed class VRCFuryDisablerWindow : EditorWindow
     {
+        [UsedImplicitly]
         private void OnEnable()
         {
             LocalizationHelper.For(typeof(VRCFuryDisablerWindow)).OnLocalizationChanged += UpdateTitle;
         }
 
+        [UsedImplicitly]
         private void OnDisable()
         {
             LocalizationHelper.For(typeof(VRCFuryDisablerWindow)).OnLocalizationChanged -= UpdateTitle;
@@ -29,6 +32,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
             window.minSize = new Vector2(460, 360);
         }
 
+        [UsedImplicitly]
         private void CreateGUI()
         {
             var tree = VRCFuryDisablerView.Create(false);

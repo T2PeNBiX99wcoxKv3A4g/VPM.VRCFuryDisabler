@@ -42,6 +42,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         {
             public override MethodInfo? TargetMethod => ProcessMethod;
 
+            [UsedImplicitly]
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
                 foreach (var code in instructions)

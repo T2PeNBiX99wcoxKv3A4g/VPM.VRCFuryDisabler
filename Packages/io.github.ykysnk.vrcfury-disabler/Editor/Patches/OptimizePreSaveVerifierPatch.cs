@@ -33,7 +33,8 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 
             public override MethodInfo? TargetMethod => OnWillSaveAssetsMethod;
 
-            private static void Prefix(ref string[] paths)
+            [UsedImplicitly]
+            private static void Prefix(ref string[]? paths)
             {
                 if (paths == null || paths.Length == 0) return;
                 var filtered = new List<string>(paths.Length);
@@ -46,8 +47,8 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 
             private static bool IsTempBuildPath(string? path)
             {
-                if (string.IsNullOrEmpty(path)) return false;
-                var normalized = path!.Replace('\\', '/');
+                if (path == null || path.Length == 0) return false;
+                var normalized = path.Replace('\\', '/');
                 return normalized.StartsWith(TempPrefix, StringComparison.OrdinalIgnoreCase)
                        || normalized.Equals(TempPrefix.TrimEnd('/'), StringComparison.OrdinalIgnoreCase);
             }

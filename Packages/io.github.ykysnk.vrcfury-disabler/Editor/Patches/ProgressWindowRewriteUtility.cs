@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using io.github.ykysnk.utils;
 using io.github.ykysnk.utils.NonUdon;
+using JetBrains.Annotations;
 using UnityEditor;
 using UnityEngine;
 
@@ -31,7 +32,8 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         internal static readonly MethodInfo? CloseReplaceMethod =
             ReflectionUtils.FindMethod(typeof(ProgressWindowRewriteUtility), nameof(CloseReplace));
 
-        internal static void ProgressReplace(object _, float current, string info)
+        [UsedImplicitly]
+        internal static void ProgressReplace(object? _, float current, string info)
         {
             if (Application.isBatchMode) return;
             var progressValue = Mathf.Clamp01(current);
@@ -44,7 +46,8 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
             EditorUtility.DisplayProgressBar($"VRCFury Building... {percent}%", info, progressValue);
         }
 
-        internal static void CloseReplace(object _)
+        [UsedImplicitly]
+        internal static void CloseReplace(object? _)
         {
             EditorUtility.ClearProgressBar();
         }

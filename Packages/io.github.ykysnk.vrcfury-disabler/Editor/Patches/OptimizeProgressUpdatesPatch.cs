@@ -29,6 +29,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         {
             public override MethodInfo? TargetMethod => ProgressMethod;
 
+            [UsedImplicitly]
             private static bool Prefix(object __instance, float current)
             {
                 return !ProgressThrottle.ShouldSkip(__instance, current);

@@ -37,6 +37,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 
             public override MethodInfo? TargetMethod => FixGestureFxConflictMethod;
 
+            [UsedImplicitly]
             private static bool Prefix() => false;
         }
 
@@ -48,6 +49,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 
             public override MethodInfo? TargetMethod => FixMasksMethod;
 
+            [UsedImplicitly]
             private static bool Prefix() => false;
         }
     }

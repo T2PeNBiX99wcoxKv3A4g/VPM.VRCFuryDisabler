@@ -36,6 +36,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         {
             public override MethodInfo? TargetMethod => AddAnimationSourcesMethod;
 
+            [UsedImplicitly]
             private static bool Prefix() => false;
         }
 
@@ -44,6 +45,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         {
             public override MethodInfo? TargetMethod => AddChangeMethod;
 
+            [UsedImplicitly]
             private static bool Prefix() => false;
         }
 
@@ -52,6 +54,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         {
             public override MethodInfo? TargetMethod => WriteToMethod;
 
+            [UsedImplicitly]
             private static bool Prefix() => false;
         }
     }

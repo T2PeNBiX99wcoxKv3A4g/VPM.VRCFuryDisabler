@@ -29,6 +29,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         {
             public override MethodInfo? TargetMethod => RecordChangesGetter;
 
+            [UsedImplicitly]
             private static bool Prefix(ref bool __result)
             {
                 __result = false;

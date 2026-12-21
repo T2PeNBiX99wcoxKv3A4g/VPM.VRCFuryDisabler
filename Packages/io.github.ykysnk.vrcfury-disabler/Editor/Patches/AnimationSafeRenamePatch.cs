@@ -24,6 +24,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         {
             public override MethodInfo? TargetMethod => TargetMethodInfo;
 
+            [UsedImplicitly]
             private static bool Prefix() => false;
         }
     }

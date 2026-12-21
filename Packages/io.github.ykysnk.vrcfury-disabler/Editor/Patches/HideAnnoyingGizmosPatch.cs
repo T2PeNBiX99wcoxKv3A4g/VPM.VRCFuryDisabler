@@ -29,6 +29,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         {
             public override MethodInfo? TargetMethod => CollectExistingComponentsMethod;
 
+            [UsedImplicitly]
             private static bool Prefix() => false;
         }
 
@@ -37,6 +38,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         {
             public override MethodInfo? TargetMethod => HideAddedComponentsMethod;
 
+            [UsedImplicitly]
             private static bool Prefix() => false;
         }
     }

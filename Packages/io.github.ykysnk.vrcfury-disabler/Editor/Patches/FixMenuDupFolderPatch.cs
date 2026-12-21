@@ -42,6 +42,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         {
             public override MethodInfo? TargetMethod => GetSubmenuMethod;
 
+            [UsedImplicitly]
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
                 var replacement = ReflectionUtils.FindMethod(typeof(MenuDupFix), nameof(MenuDupFix.FindDupIndex));
@@ -68,9 +69,10 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 
             private static class MenuDupFix
             {
-                internal static int FindDupIndex(string folderName, string marker)
+                [UsedImplicitly]
+                internal static int FindDupIndex(string? folderName, string? marker)
                 {
-                    if (string.IsNullOrEmpty(folderName) || marker != ".dup.") return -1;
+                    if (folderName == null || folderName.Length == 0 || marker != ".dup.") return -1;
                     var dupIndex = folderName.IndexOf(marker, StringComparison.Ordinal);
                     if (dupIndex < 0) return -1;
                     var suffix = folderName.Substring(dupIndex + marker.Length);
