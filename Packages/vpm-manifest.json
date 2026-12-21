@@ -111,7 +111,7 @@
       }
     },
     "io.github.ykysnk.yky-toolkit": {
-      "version": "1.5.4",
+      "version": "1.6.1",
       "dependencies": {
         "io.github.ykysnk.localization": ">=1.1.0",
         "io.github.ykysnk.utils": ">=1.11.1"
