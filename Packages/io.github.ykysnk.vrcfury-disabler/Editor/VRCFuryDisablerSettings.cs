@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using UnityEditor;
 
@@ -168,9 +169,15 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
             set => Set(IdProgressWindowRewrite, value);
         }
 
+        internal static event Action<string, bool>? Changed;
+
         internal static bool Get(string id) => EditorPrefs.GetBool(Prefix + id, false);
 
-        internal static void Set(string id, bool value) => EditorPrefs.SetBool(Prefix + id, value);
+        internal static void Set(string id, bool value)
+        {
+            EditorPrefs.SetBool(Prefix + id, value);
+            Changed?.Invoke(id, value);
+        }
 
         internal static string GroupLabelKey(string groupKey) => "label.vrcfury_disabler.group." + groupKey;
     }

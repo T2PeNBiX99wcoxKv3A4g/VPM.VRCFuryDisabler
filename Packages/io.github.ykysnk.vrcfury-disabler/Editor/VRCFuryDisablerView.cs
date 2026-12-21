@@ -61,6 +61,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
 
         private static void BuildToggles(VisualElement tree)
         {
+            var toggles = new Dictionary<string, Toggle>();
             var cards = tree.Q<VisualElement>("cards") ?? tree;
             foreach (var groupKey in VRCFuryDisablerSettings.GroupOrder)
             {
@@ -88,6 +89,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
                         VRCFuryDisablerSettings.Set(id, evt.newValue);
                         Loader.SyncWithSettings();
                     });
+                    toggles[id] = toggle;
 
                     var description = new VisualElement();
                     description.AddToClassList("vrcf-disabler-toggle-description");
@@ -101,6 +103,33 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
 
                 if (addedAny) cards.Add(card);
             }
+
+            var subscribed = true;
+            void Sync(string id, bool value)
+            {
+                if (!toggles.TryGetValue(id, out var toggle) || toggle.value == value) return;
+                toggle.SetValueWithoutNotify(value);
+            }
+            void Subscribe()
+            {
+                if (subscribed) return;
+                subscribed = true;
+                VRCFuryDisablerSettings.Changed += Sync;
+                foreach (var pair in toggles)
+                {
+                    var value = VRCFuryDisablerSettings.Get(pair.Key);
+                    if (pair.Value.value != value) pair.Value.SetValueWithoutNotify(value);
+                }
+            }
+            void Unsubscribe()
+            {
+                if (!subscribed) return;
+                subscribed = false;
+                VRCFuryDisablerSettings.Changed -= Sync;
+            }
+            VRCFuryDisablerSettings.Changed += Sync;
+            tree.RegisterCallback<DetachFromPanelEvent>(_ => Unsubscribe());
+            tree.RegisterCallback<AttachToPanelEvent>(_ => Subscribe());
         }
 
         private static void BuildDescription(VisualElement container, string textKey)
