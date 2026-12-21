@@ -1,12 +1,13 @@
+using System.Linq;
 using UnityEditor;
 
 namespace io.github.ykysnk.VRCFuryDisabler.Editor
 {
     internal sealed class VRCFuryDisablerToggle
     {
+        internal readonly string GroupKey;
         internal readonly string Id;
         internal readonly string LabelKey;
-        internal readonly string GroupKey;
 
         internal VRCFuryDisablerToggle(string id, string labelKey, string groupKey)
         {
@@ -93,7 +94,6 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
         internal static readonly VRCFuryDisablerToggle[] Toggles =
         {
             new(IdProgressWindowRewrite, "label.vrcfury_disabler.progress_window_rewrite", GroupWindow),
-
             new(IdGestureFxLayerMove, "label.vrcfury_disabler.gesture_fx_layer_move", GroupAvatar),
             new(IdMaskBaseFix, "label.vrcfury_disabler.mask_base_fix", GroupAvatar),
             new(IdAnimationSafeRename, "label.vrcfury_disabler.animation_safe_rename", GroupAvatar),
@@ -109,7 +109,6 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
             new(IdFixWriteDefaults, "label.vrcfury_disabler.fix_write_defaults", GroupAvatar),
             new(IdFixBadControllerParams, "label.vrcfury_disabler.fix_bad_controller_params", GroupAvatar),
             new(IdUniqueControllerNames, "label.vrcfury_disabler.unique_controller_names", GroupAvatar),
-
             new(IdUnsyncAapParameters, "label.vrcfury_disabler.unsync_aap_parameters", GroupControllers),
             new(IdUnsyncVrcGlobals, "label.vrcfury_disabler.unsync_vrc_globals", GroupControllers),
             new(IdLocalSyncedDrivers, "label.vrcfury_disabler.local_synced_drivers", GroupControllers),
@@ -117,13 +116,12 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
             new(IdLayerToTree, "label.vrcfury_disabler.layer_to_tree", GroupControllers),
             new(IdFixPartiallyWeightedAaps, "label.vrcfury_disabler.fix_partially_weighted_aaps", GroupControllers),
             new(IdFixTreeLength, "label.vrcfury_disabler.fix_tree_length", GroupControllers),
-            new(IdFixEmptyMotion, "label.vrcfury_disabler.fix_empty_motion", GroupControllers),
-            new(IdSeparateDescriptorBlendshapes,
+            new(IdFixEmptyMotion, "label.vrcfury_disabler.fix_empty_motion", GroupControllers), new(
+                IdSeparateDescriptorBlendshapes,
                 "label.vrcfury_disabler.separate_descriptor_blendshapes", GroupControllers),
             new(IdActionConflictResolver, "label.vrcfury_disabler.action_conflict_resolver", GroupControllers),
             new(IdTrackingConflictResolver, "label.vrcfury_disabler.tracking_conflict_resolver", GroupControllers),
             new(IdFinalizeMenu, "label.vrcfury_disabler.finalize_menu", GroupControllers),
-
             new(IdFixAnimatedPhysbones, "label.vrcfury_disabler.fix_animated_physbones", GroupAssets),
             new(IdFixParticleSystems, "label.vrcfury_disabler.fix_particle_systems", GroupAssets),
             new(IdFixAudio, "label.vrcfury_disabler.fix_audio", GroupAssets),
@@ -133,7 +131,6 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
             new(IdAddDebugParameter, "label.vrcfury_disabler.add_debug_parameter", GroupAssets),
             new(IdHideAnnoyingGizmos, "label.vrcfury_disabler.hide_annoying_gizmos", GroupAssets),
             new(IdSpsMenuMove, "label.vrcfury_disabler.sps_menu_move", GroupAssets),
-
             new(IdParameterCompressor, "label.vrcfury_disabler.parameter_compressor", GroupHooks),
             new(IdUpgradeToVrcConstraints, "label.vrcfury_disabler.upgrade_to_vrc_constraints", GroupHooks),
             new(IdAutoUpgradeSps, "label.vrcfury_disabler.auto_upgrade_sps", GroupHooks),
@@ -143,39 +140,29 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
             new(IdSuppressSdkWarnings, "label.vrcfury_disabler.suppress_sdk_warnings", GroupHooks),
             new(IdSaneUnitySettings, "label.vrcfury_disabler.sane_unity_settings", GroupHooks),
             new(IdPlaymodeSettings, "label.vrcfury_disabler.playmode_settings", GroupHooks),
-            new(IdKeepEditorOnlyLonger, "label.vrcfury_disabler.keep_editoronly_longer", GroupHooks),
-
-            new(IdOptimizeControllerNameDedup,
+            new(IdKeepEditorOnlyLonger, "label.vrcfury_disabler.keep_editoronly_longer", GroupHooks), new(
+                IdOptimizeControllerNameDedup,
                 "label.vrcfury_disabler.optimize_controller_name_dedup", GroupOptimize),
             new(IdDisableAnimationBindingReport,
                 "label.vrcfury_disabler.disable_animation_binding_report", GroupOptimize),
             new(IdOptimizeProgressUpdates, "label.vrcfury_disabler.optimize_progress_updates", GroupOptimize),
-            new(IdOptimizeGetComponent, "label.vrcfury_disabler.optimize_get_component", GroupOptimize),
-            new(IdOptimizeShaderPropertyCache, "label.vrcfury_disabler.optimize_shader_property_cache",
+            new(IdOptimizeGetComponent, "label.vrcfury_disabler.optimize_get_component", GroupOptimize), new(
+                IdOptimizeShaderPropertyCache, "label.vrcfury_disabler.optimize_shader_property_cache",
                 GroupOptimize),
             new(IdOptimizePreSaveVerifier, "label.vrcfury_disabler.optimize_presave_verifier", GroupOptimize),
         };
 
-        internal static bool Get(string id) => EditorPrefs.GetBool(Prefix + id, false);
-
-        internal static void Set(string id, bool value) => EditorPrefs.SetBool(Prefix + id, value);
-
-        internal static bool AnyEnabled
-        {
-            get
-            {
-                foreach (var toggle in Toggles)
-                    if (Get(toggle.Id))
-                        return true;
-                return false;
-            }
-        }
+        internal static bool AnyEnabled => Toggles.Any(toggle => Get(toggle.Id));
 
         internal static bool ProgressWindowRewriteEnabled
         {
             get => Get(IdProgressWindowRewrite);
             set => Set(IdProgressWindowRewrite, value);
         }
+
+        internal static bool Get(string id) => EditorPrefs.GetBool(Prefix + id, false);
+
+        internal static void Set(string id, bool value) => EditorPrefs.SetBool(Prefix + id, value);
 
         internal static string GroupLabelKey(string groupKey) => "label.vrcfury_disabler.group." + groupKey;
     }
