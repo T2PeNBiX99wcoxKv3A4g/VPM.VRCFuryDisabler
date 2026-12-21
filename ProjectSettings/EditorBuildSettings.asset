@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes: []
   m_configObjects:
-    Unity.XR.Oculus.Settings: {fileID: 11400000, guid: c4daef9a13afd8246bce30ebf093ec7a,
+    Unity.XR.Oculus.Settings: {fileID: 11400000, guid: 6c22e59c768cb8d428ba7f6b0841d63e,
       type: 2}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 755686ddee221aa409637e3292edec0d,
       type: 2}
