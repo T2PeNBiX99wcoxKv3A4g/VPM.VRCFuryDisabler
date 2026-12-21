@@ -399,50 +399,482 @@ msgstr "Native: RendererExtensions.GetBlendshapeNames builds an ImmutableHashSet
 msgid "label.vrcfury_disabler.requires_reload"
 msgstr "Requires a script reload to take effect."
 
-msgid "label.vrcfury_disabler.hooks_av3_gesture"
-msgstr "Disable Av3Emulator and Gesture Manager hooks"
+msgid "label.vrcfury_disabler.hook_av_3_emu_advanced_contacts_fix"
+msgstr "Disable Av3Emu advanced contacts fix"
 
-msgid "label.vrcfury_disabler.hooks_av3_gesture:tooltip"
-msgstr "Native: VRCFury patches Av3Emulator and Gesture Manager to connect advanced contact outputs to their parameter bridges, set Av3Emulator's sync time to the game's 0.1 s, stop Gesture Manager from overwriting SDK player IDs, and route older advanced-contact bindings.\nChecked: those Av3Emulator and Gesture Manager compatibility patches are not installed when scripts reload.\nImpact: with older Av3Emulator or Gesture Manager builds, advanced contacts, sync timing, or player IDs in Play Mode may differ from VRChat; newer builds with native support and projects without those tools are unaffected."
+msgid "label.vrcfury_disabler.hook_av_3_emu_advanced_contacts_fix:tooltip"
+msgstr "Native: connects advanced contact outputs to Av3Emulator's parameter bridge on older builds.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: older Av3Emulator or Gesture Manager builds may show wrong advanced contacts, sync time, or player IDs in Play Mode."
 
-msgid "label.vrcfury_disabler.hooks_other_packages"
-msgstr "Disable other package hooks"
+msgid "label.vrcfury_disabler.hook_av_3_emu_sync_time_fix"
+msgstr "Disable Av3Emu sync time fix"
 
-msgid "label.vrcfury_disabler.hooks_other_packages:tooltip"
-msgstr "Native: VRCFury patches AudioLink to refresh after play-mode builds, prevents Thry auto-anchor from conflicting with VRCFury anchor override fixes, adds Wholesome SPS Configurator's warning note and window padding, raises CommonTXL player limits to 200, and suppresses Poiyomi/Liltoon/UdonSharp upload callbacks during non-upload tests.\nChecked: those third-party compatibility patches, TXL source edits, and upload-callback blocks are not applied when scripts reload.\nImpact: AudioLink may miss newly built renderers in Play Mode, Thry auto-anchor may conflict with VRCFury anchor overrides, SPS Configurator loses its warning note, TXL scripts keep the 100-player limit, and material lockdown or UdonSharp compile callbacks may run during test builds."
+msgid "label.vrcfury_disabler.hook_av_3_emu_sync_time_fix:tooltip"
+msgstr "Native: sets Av3Emulator's sync time to the game's 0.1 s for parameter compressor.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: older Av3Emulator or Gesture Manager builds may show wrong advanced contacts, sync time, or player IDs in Play Mode."
 
-msgid "label.vrcfury_disabler.hooks_sdk_ui"
-msgstr "Disable VRChat SDK UI hooks"
+msgid "label.vrcfury_disabler.hook_disable_gesture_manager_player_id"
+msgstr "Disable Gesture Manager player ID override fix"
 
-msgid "label.vrcfury_disabler.hooks_sdk_ui:tooltip"
-msgstr "Native: VRCFury patches the VRChat SDK panel and inspectors to work in Play Mode, default to the Builder tab, hide Unity 2022/XR prompts, preserve expression parameter and inspector edits, avoid layer mask undo noise, handle destroyed avatar entries, test thumbnail errors, contact receiver refreshes, dead editors, TMP Essentials prompts, blueprint warnings, wrong-platform validation, unowned avatar panel crashes, and missing-animator blocks, plus register upload-finish callbacks.\nChecked: those SDK UI and panel event patches are not applied when scripts reload.\nImpact: the SDK panel may stop working in Play Mode, show extra prompts or warnings, lose unsaved inspector edits, create undo noise, or hit SDK UI bugs; normal editing and builds still work."
+msgid "label.vrcfury_disabler.hook_disable_gesture_manager_player_id:tooltip"
+msgstr "Native: stops older Gesture Manager builds from overwriting SDK player IDs on some dynamics components.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: older Av3Emulator or Gesture Manager builds may show wrong advanced contacts, sync time, or player IDs in Play Mode."
 
-msgid "label.vrcfury_disabler.hooks_unity_ui"
-msgstr "Disable Unity editor UI hooks"
+msgid "label.vrcfury_disabler.hook_fix_gesture_manager_advanced_contacts"
+msgstr "Disable Gesture Manager advanced contacts fix"
 
-msgid "label.vrcfury_disabler.hooks_unity_ui:tooltip"
-msgstr "Native: VRCFury patches Unity's editor UI to add and clean up VRCFury component menus, hide unused UI components, shorten collapsed inspector headers, cache blend tree graph ranges and labels, stop animator layer list scrolling and blend tree sync work, reveal Project on pings, suppress validation refresh errors, open sub-asset clips in the Animation window, block state dragging in live link, clean up disposed list bindings, hide SPS selection outlines, and fix duplicate or play-mode animator preview windows.\nChecked: those Unity editor UI patches and menu hooks are not applied when scripts reload.\nImpact: Unity returns to its unmodified UI behavior and VRCFury's dynamic component/menu entries and UI fixes disappear; editing, animation previews, and builds still work with more native quirks and slower blend tree graphs."
+msgid "label.vrcfury_disabler.hook_fix_gesture_manager_advanced_contacts:tooltip"
+msgstr "Native: routes advanced contact outputs through Gesture Manager on builds without native bindings.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: older Av3Emulator or Gesture Manager builds may show wrong advanced contacts, sync time, or player IDs in Play Mode."
 
-msgid "label.vrcfury_disabler.hooks_sdk_avatar_fixes"
-msgstr "Disable VRChat SDK avatar fixes"
+msgid "label.vrcfury_disabler.hook_thry_auto_anchor"
+msgstr "Disable Thry auto-anchor guard"
 
-msgid "label.vrcfury_disabler.hooks_sdk_avatar_fixes:tooltip"
-msgstr "Native: VRCFury patches the VRChat SDK avatar runtime and import paths to auto-convert Unity constraints for VRCFury objects, cache dynamics parameters, fix collider mirroring and play-mode collider updates, prevent contact races and contact performance-stat leaks, assign material-contact player IDs, fix dynamics/contact warnings and crashes, whitelist VRCFury editor components, handle non-English locale and XR/dialog saves, parallel texture import, and Amplitude error spam.\nChecked: those VRChat SDK avatar fixes are not applied when scripts reload.\nImpact: VRCFury avatars may hit SDK bugs such as broken contacts, duplicate materials, collider mirroring, extra warnings or failed validation, and parallel imports or saves may misbehave; projects that do not use VRCFury avatar features are unaffected."
+msgid "label.vrcfury_disabler.hook_thry_auto_anchor:tooltip"
+msgstr "Native: stops Thry auto-anchor from running on avatars using VRCFury anchor override fixes.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: third-party tools may miss refresh/fix behavior and test builds may run extra upload callbacks."
 
-msgid "label.vrcfury_disabler.hooks_sdk_world_fixes"
-msgstr "Disable VRChat SDK world and Udon hooks"
+msgid "label.vrcfury_disabler.hook_wholesome_sps_configurator"
+msgstr "Disable Wholesome SPS Configurator UI fix"
 
-msgid "label.vrcfury_disabler.hooks_sdk_world_fixes:tooltip"
-msgstr "Native: VRCFury patches the VRChat SDK world, ClientSim, and UdonSharp paths to restore Udon materials after Play Mode, fix ClientSim EditorOnly cleanup and persistence saves, avoid UdonBehaviour OnDisable during teardown, preserve world build flags, batch UdonSharp upgrades, suppress Udon/ClientSim log spam, fix U# script creation and inspector redraws, and skip null Udon serialization crashes.\nChecked: those world, ClientSim, UdonSharp, and Udon material hooks are not applied when scripts reload.\nImpact: world projects may see ClientSim crashes or premature EditorOnly deletion, Udon console spam, slower U# updates, U# script/inspector errors, material changes lost after Play Mode, or build-flag bugs; avatar-only projects are mostly unaffected."
+msgid "label.vrcfury_disabler.hook_wholesome_sps_configurator:tooltip"
+msgstr "Native: adds a warning note and extra window padding to Wholesome SPS Configurator.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: third-party tools may miss refresh/fix behavior and test builds may run extra upload callbacks."
 
-msgid "label.vrcfury_disabler.hooks_unity_fixes"
-msgstr "Disable Unity general hooks"
+msgid "label.vrcfury_disabler.hook_fix_txl_player_limit"
+msgstr "Disable CommonTXL player limit fix"
 
-msgid "label.vrcfury_disabler.hooks_unity_fixes:tooltip"
-msgstr "Native: VRCFury patches Unity to disable prefab Auto-Save for prefab instances with VRCFury components, block conflicting SDK or Poiyomi imports, guard built-in font atlases, repair broken VRCFury scripts, avoid null transform-access warnings, fix wake-up exceptions, and suppress asset postprocessors during VRCFury's own asset writes.\nChecked: those Unity general hooks are not applied when scripts reload.\nImpact: editing prefabs with VRCFury components may lag from Auto-Save, importing duplicate SDK/Poiyomi packages is not blocked, missing-script repair is skipped, and VRCFury asset writes may trigger other asset postprocessors; normal builds still work."
+msgid "label.vrcfury_disabler.hook_fix_txl_player_limit:tooltip"
+msgstr "Native: rewrites CommonTXL scripts' 100-player arrays to 200 players.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: third-party tools may miss refresh/fix behavior and test builds may run extra upload callbacks."
 
-msgid "label.vrcfury_disabler.hooks_internal_build"
-msgstr "Disable VRCFury build helper hooks"
+msgid "label.vrcfury_disabler.hook_disable_plugins_when_not_uploading"
+msgstr "Disable Block upload callbacks during test builds"
 
-msgid "label.vrcfury_disabler.hooks_internal_build:tooltip"
-msgstr "Native: VRCFury hooks the SDK avatar build and prefab creation to run its prefab fixer, prevent duplicate preprocessor runs, keep debug components from being deleted during preprocessing, log preprocessor timings when enabled, and clear upload callbacks on upload finish.\nChecked: those VRCFury build helper hooks are not installed when scripts reload.\nImpact: prefab instances with VRCFury components may not be fixed before cloning, play-mode preprocessing may run multiple times or log fewer timings, debug helper components may be removed earlier, and stale upload callbacks may survive between uploads."
+msgid "label.vrcfury_disabler.hook_disable_plugins_when_not_uploading:tooltip"
+msgstr "Native: blocks Poiyomi, Liltoon, UdonSharp, and SDK upload callbacks during non-upload tests.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: third-party tools may miss refresh/fix behavior and test builds may run extra upload callbacks."
+
+msgid "label.vrcfury_disabler.hook_audio_link_play_mode_refresh"
+msgstr "Disable AudioLink Play Mode refresh"
+
+msgid "label.vrcfury_disabler.hook_audio_link_play_mode_refresh:tooltip"
+msgstr "Native: restarts active AudioLink objects after play-mode builds so new renderers attach.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: third-party tools may miss refresh/fix behavior and test builds may run extra upload callbacks."
+
+msgid "label.vrcfury_disabler.hook_allow_sdk_control_panel_in_play_mode"
+msgstr "Disable SDK control panel in Play Mode"
+
+msgid "label.vrcfury_disabler.hook_allow_sdk_control_panel_in_play_mode:tooltip"
+msgstr "Native: makes the VRChat SDK control panel work during Play Mode.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: SDK panels may show extra prompts/warnings, lose edits, or hit UI bugs in Play Mode."
+
+msgid "label.vrcfury_disabler.hook_default_to_builder_tab"
+msgstr "Disable SDK builder tab default"
+
+msgid "label.vrcfury_disabler.hook_default_to_builder_tab:tooltip"
+msgstr "Native: switches the SDK control panel to the Builder tab when it opens.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: SDK panels may show extra prompts/warnings, lose edits, or hit UI bugs in Play Mode."
+
+msgid "label.vrcfury_disabler.hook_hide_unity_2022_recommendation"
+msgstr "Disable Hide Unity 2022 recommendation"
+
+msgid "label.vrcfury_disabler.hook_hide_unity_2022_recommendation:tooltip"
+msgstr "Native: hides the SDK warning recommending Unity 2022.3.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: SDK panels may show extra prompts/warnings, lose edits, or hit UI bugs in Play Mode."
+
+msgid "label.vrcfury_disabler.hook_hide_xr_settings"
+msgstr "Disable Hide generated XR settings"
+
+msgid "label.vrcfury_disabler.hook_hide_xr_settings:tooltip"
+msgstr "Native: moves a generated Assets/XR folder into VRCFury's temp package.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: SDK panels may show extra prompts/warnings, lose edits, or hit UI bugs in Play Mode."
+
+msgid "label.vrcfury_disabler.hook_fix_expression_parameter_inspector"
+msgstr "Disable Expression parameter inspector fix"
+
+msgid "label.vrcfury_disabler.hook_fix_expression_parameter_inspector:tooltip"
+msgstr "Native: stops Unity 6 from resetting expression parameter width/signedness on inspector bind.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: SDK panels may show extra prompts/warnings, lose edits, or hit UI bugs in Play Mode."
+
+msgid "label.vrcfury_disabler.hook_fix_inspector_saving"
+msgstr "Disable SDK inspector saving fix"
+
+msgid "label.vrcfury_disabler.hook_fix_inspector_saving:tooltip"
+msgstr "Native: marks SDK inspector field edits dirty so Unity saves them.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: SDK panels may show extra prompts/warnings, lose edits, or hit UI bugs in Play Mode."
+
+msgid "label.vrcfury_disabler.hook_fix_layer_mask_undo"
+msgstr "Disable Layer mask undo fix"
+
+msgid "label.vrcfury_disabler.hook_fix_layer_mask_undo:tooltip"
+msgstr "Native: stops SDK layer-mask syncing from creating undo entries.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: SDK panels may show extra prompts/warnings, lose edits, or hit UI bugs in Play Mode."
+
+msgid "label.vrcfury_disabler.hook_fix_destroyed_avatar_selector_entries"
+msgstr "Disable Destroyed avatar selector fix"
+
+msgid "label.vrcfury_disabler.hook_fix_destroyed_avatar_selector_entries:tooltip"
+msgstr "Native: ignores destroyed avatar descriptors when formatting the SDK avatar dropdown.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: SDK panels may show extra prompts/warnings, lose edits, or hit UI bugs in Play Mode."
+
+msgid "label.vrcfury_disabler.hook_fix_test_upload_thumbnail_error"
+msgstr "Disable Test upload thumbnail error fix"
+
+msgid "label.vrcfury_disabler.hook_fix_test_upload_thumbnail_error:tooltip"
+msgstr "Native: prevents the SDK exception when testing an upload without a thumbnail.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: SDK panels may show extra prompts/warnings, lose edits, or hit UI bugs in Play Mode."
+
+msgid "label.vrcfury_disabler.hook_refresh_contact_receiver_inspector"
+msgstr "Disable Contact receiver inspector refresh"
+
+msgid "label.vrcfury_disabler.hook_refresh_contact_receiver_inspector:tooltip"
+msgstr "Native: refreshes contact receiver inspector fields live in Play Mode.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: SDK panels may show extra prompts/warnings, lose edits, or hit UI bugs in Play Mode."
+
+msgid "label.vrcfury_disabler.hook_remove_dead_editors"
+msgstr "Disable Remove dead SDK editors"
+
+msgid "label.vrcfury_disabler.hook_remove_dead_editors:tooltip"
+msgstr "Native: prevents dead SDK AnimatorPlayAudio editors from throwing on enable.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: SDK panels may show extra prompts/warnings, lose edits, or hit UI bugs in Play Mode."
+
+msgid "label.vrcfury_disabler.hook_skip_tmp_essentials_prompt"
+msgstr "Disable Skip TMP Essentials prompt"
+
+msgid "label.vrcfury_disabler.hook_skip_tmp_essentials_prompt:tooltip"
+msgstr "Native: skips the TMP Essentials import prompt during SDK setup.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: SDK panels may show extra prompts/warnings, lose edits, or hit UI bugs in Play Mode."
+
+msgid "label.vrcfury_disabler.hook_suppress_blueprint_warning"
+msgstr "Disable Suppress blueprint warning"
+
+msgid "label.vrcfury_disabler.hook_suppress_blueprint_warning:tooltip"
+msgstr "Native: hides the SDK warning about loading an unowned blueprint after test builds.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: SDK panels may show extra prompts/warnings, lose edits, or hit UI bugs in Play Mode."
+
+msgid "label.vrcfury_disabler.hook_fix_vrcsdk_validator_wrong_platform"
+msgstr "Disable SDK validator platform fix"
+
+msgid "label.vrcfury_disabler.hook_fix_vrcsdk_validator_wrong_platform:tooltip"
+msgstr "Native: syncs the SDK build target group with Unity's active build target.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: SDK panels may show extra prompts/warnings, lose edits, or hit UI bugs in Play Mode."
+
+msgid "label.vrcfury_disabler.hook_abort_after_clearing_unowned_avatar"
+msgstr "Disable Unowned avatar clear crash fix"
+
+msgid "label.vrcfury_disabler.hook_abort_after_clearing_unowned_avatar:tooltip"
+msgstr "Native: fixes the SDK panel crash after clearing an unowned avatar's data.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: SDK panels may show extra prompts/warnings, lose edits, or hit UI bugs in Play Mode."
+
+msgid "label.vrcfury_disabler.hook_allow_missing_animator"
+msgstr "Disable Allow missing Animator error fix"
+
+msgid "label.vrcfury_disabler.hook_allow_missing_animator:tooltip"
+msgstr "Native: hides the SDK missing-Animator error when VRCFury will add the Animator.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: SDK panels may show extra prompts/warnings, lose edits, or hit UI bugs in Play Mode."
+
+msgid "label.vrcfury_disabler.hook_editor_menu"
+msgstr "Disable VRCFury editor menus"
+
+msgid "label.vrcfury_disabler.hook_editor_menu:tooltip"
+msgstr "Native: registers VRCFury's dynamic component and tool menu entries in Unity's menu.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity editor menus/UI return to native behavior, so VRCFury UI conveniences and fixes disappear."
+
+msgid "label.vrcfury_disabler.hook_avatar_component_menu"
+msgstr "Disable Avatar Add Component menu cleanup"
+
+msgid "label.vrcfury_disabler.hook_avatar_component_menu:tooltip"
+msgstr "Native: adds VRCFury avatar features under Add Component and removes unused Unity UI component entries.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity editor menus/UI return to native behavior, so VRCFury UI conveniences and fixes disappear."
+
+msgid "label.vrcfury_disabler.hook_compact_collapsed_inspector_headers"
+msgstr "Disable Compact collapsed inspector headers"
+
+msgid "label.vrcfury_disabler.hook_compact_collapsed_inspector_headers:tooltip"
+msgstr "Native: shortens collapsed Unity inspector component headers by one point.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity editor menus/UI return to native behavior, so VRCFury UI conveniences and fixes disappear."
+
+msgid "label.vrcfury_disabler.hook_cache_blend_tree_editor_parameter_ranges"
+msgstr "Disable Cache BlendTree editor ranges"
+
+msgid "label.vrcfury_disabler.hook_cache_blend_tree_editor_parameter_ranges:tooltip"
+msgstr "Native: caches BlendTree graph parameter ranges and shortened labels for performance.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity editor menus/UI return to native behavior, so VRCFury UI conveniences and fixes disappear."
+
+msgid "label.vrcfury_disabler.hook_fix_animator_layer_scroll"
+msgstr "Disable Animator layer scroll fix"
+
+msgid "label.vrcfury_disabler.hook_fix_animator_layer_scroll:tooltip"
+msgstr "Native: stops Unity from scrolling the Animator layer list to the top on reorder/delete.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity editor menus/UI return to native behavior, so VRCFury UI conveniences and fixes disappear."
+
+msgid "label.vrcfury_disabler.hook_fix_blend_tree_parameter_sync"
+msgstr "Disable BlendTree parameter sync optimization"
+
+msgid "label.vrcfury_disabler.hook_fix_blend_tree_parameter_sync:tooltip"
+msgstr "Native: skips redundant BlendTree graph parameter copies when values are unchanged.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity editor menus/UI return to native behavior, so VRCFury UI conveniences and fixes disappear."
+
+msgid "label.vrcfury_disabler.hook_focus_project_on_asset_ping"
+msgstr "Disable Focus Project on asset ping"
+
+msgid "label.vrcfury_disabler.hook_focus_project_on_asset_ping:tooltip"
+msgstr "Native: reveals a hidden Project window when an asset is pinged, except from Console.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity editor menus/UI return to native behavior, so VRCFury UI conveniences and fixes disappear."
+
+msgid "label.vrcfury_disabler.hook_input_field_on_validate_during_refresh"
+msgstr "Disable InputField validate during refresh fix"
+
+msgid "label.vrcfury_disabler.hook_input_field_on_validate_during_refresh:tooltip"
+msgstr "Native: blocks InputField.OnValidate during AssetDatabase refresh to avoid internal warnings.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity editor menus/UI return to native behavior, so VRCFury UI conveniences and fixes disappear."
+
+msgid "label.vrcfury_disabler.hook_open_animation_clip"
+msgstr "Disable Open sub-asset clip in Animation window"
+
+msgid "label.vrcfury_disabler.hook_open_animation_clip:tooltip"
+msgstr "Native: opens the exact sub-asset clip in Unity's Animation window when double-clicked.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity editor menus/UI return to native behavior, so VRCFury UI conveniences and fixes disappear."
+
+msgid "label.vrcfury_disabler.hook_prevent_state_drag_in_live_link"
+msgstr "Disable Prevent state drag in live link"
+
+msgid "label.vrcfury_disabler.hook_prevent_state_drag_in_live_link:tooltip"
+msgstr "Native: prevents dragging Animator states during live link in Play Mode.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity editor menus/UI return to native behavior, so VRCFury UI conveniences and fixes disappear."
+
+msgid "label.vrcfury_disabler.hook_release_disposed_list_binding"
+msgstr "Disable Release disposed list binding fix"
+
+msgid "label.vrcfury_disabler.hook_release_disposed_list_binding:tooltip"
+msgstr "Native: backports Unity's cleanup for ListView bindings after SerializedObject disposal.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity editor menus/UI return to native behavior, so VRCFury UI conveniences and fixes disappear."
+
+msgid "label.vrcfury_disabler.hook_sps_selection_outline"
+msgstr "Disable SPS selection outline filter"
+
+msgid "label.vrcfury_disabler.hook_sps_selection_outline:tooltip"
+msgstr "Native: hides SPS gizmo selection outlines unless the object is directly selected.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity editor menus/UI return to native behavior, so VRCFury UI conveniences and fixes disappear."
+
+msgid "label.vrcfury_disabler.hook_fix_animator_preview_breaking_in_play_mode"
+msgstr "Disable Animator preview in Play Mode fix"
+
+msgid "label.vrcfury_disabler.hook_fix_animator_preview_breaking_in_play_mode:tooltip"
+msgstr "Native: routes Animator preview queries through the correct playable layer in Play Mode.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity editor menus/UI return to native behavior, so VRCFury UI conveniences and fixes disappear."
+
+msgid "label.vrcfury_disabler.hook_fix_dup_animator_window"
+msgstr "Disable Duplicate Animator window fix"
+
+msgid "label.vrcfury_disabler.hook_fix_dup_animator_window:tooltip"
+msgstr "Native: looks up the previewed controller without opening broken duplicate Animator windows.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity editor menus/UI return to native behavior, so VRCFury UI conveniences and fixes disappear."
+
+msgid "label.vrcfury_disabler.hook_constraint_upgrade"
+msgstr "Disable Unity constraint auto-conversion"
+
+msgid "label.vrcfury_disabler.hook_constraint_upgrade:tooltip"
+msgstr "Native: adds the VRCFury Unity-constraint auto-conversion dialog and conversion setup.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: VRCFury avatars may hit the original SDK avatar bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_cache_dynamics_parameter_lookup"
+msgstr "Disable Cache dynamics parameter lookup"
+
+msgid "label.vrcfury_disabler.hook_cache_dynamics_parameter_lookup:tooltip"
+msgstr "Native: caches Animator parameter lists during SDK dynamics initialization.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: VRCFury avatars may hit the original SDK avatar bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_disable_collider_update_in_play_mode"
+msgstr "Disable Disable collider update in Play Mode"
+
+msgid "label.vrcfury_disabler.hook_disable_collider_update_in_play_mode:tooltip"
+msgstr "Native: stops the SDK from updating collider transforms in Play Mode.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: VRCFury avatars may hit the original SDK avatar bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_fix_collider_mirroring"
+msgstr "Disable Collider mirroring fix"
+
+msgid "label.vrcfury_disabler.hook_fix_collider_mirroring:tooltip"
+msgstr "Native: mirrors SDK colliders across the avatar origin instead of the world origin.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: VRCFury avatars may hit the original SDK avatar bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_fix_contact_manager_stopwatch_null"
+msgstr "Disable Contact manager stopwatch null fix"
+
+msgid "label.vrcfury_disabler.hook_fix_contact_manager_stopwatch_null:tooltip"
+msgstr "Native: fixes the SDK contact manager null exception on first play after reload.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: VRCFury avatars may hit the original SDK avatar bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_fix_contact_performance_stats"
+msgstr "Disable Contact performance EditorOnly filter"
+
+msgid "label.vrcfury_disabler.hook_fix_contact_performance_stats:tooltip"
+msgstr "Native: applies the EditorOnly filter when SDK contact performance scanning skips it.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: VRCFury avatars may hit the original SDK avatar bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_fix_contacts_crash"
+msgstr "Disable Contact race crash fix"
+
+msgid "label.vrcfury_disabler.hook_fix_contacts_crash:tooltip"
+msgstr "Native: fixes SDK contact race conditions when a contact is enabled during solving.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: VRCFury avatars may hit the original SDK avatar bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_fix_material_contact_player_ids"
+msgstr "Disable Material contact player ID fix"
+
+msgid "label.vrcfury_disabler.hook_fix_material_contact_player_ids:tooltip"
+msgstr "Native: assigns unique positive Play Mode player IDs to material contacts.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: VRCFury avatars may hit the original SDK avatar bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_fix_not_playing_warning"
+msgstr "Disable Animator not playing warning fix"
+
+msgid "label.vrcfury_disabler.hook_fix_not_playing_warning:tooltip"
+msgstr "Native: prevents repeated Animator-not-playing warnings from SDK contact receivers.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: VRCFury avatars may hit the original SDK avatar bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_fix_overlapping_contact_receiver"
+msgstr "Disable Overlapping contact receiver fix"
+
+msgid "label.vrcfury_disabler.hook_fix_overlapping_contact_receiver:tooltip"
+msgstr "Native: copies accepted overlaps when a contact receiver is toggled within one tick.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: VRCFury avatars may hit the original SDK avatar bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_fix_pending_contact_receiver"
+msgstr "Disable Pending contact receiver fix"
+
+msgid "label.vrcfury_disabler.hook_fix_pending_contact_receiver:tooltip"
+msgstr "Native: fixes pending SDK contact receiver results when enabled between frames.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: VRCFury avatars may hit the original SDK avatar bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_fix_vrc_dynamics_not_working"
+msgstr "Disable Dynamics first-play reset fix"
+
+msgid "label.vrcfury_disabler.hook_fix_vrc_dynamics_not_working:tooltip"
+msgstr "Native: resets the SDK dynamics scheduler frame counter before Play Mode.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: VRCFury avatars may hit the original SDK avatar bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_fix_vrcsdk_nonenglish_locale_crash"
+msgstr "Disable Non-English locale crash fix"
+
+msgid "label.vrcfury_disabler.hook_fix_vrcsdk_nonenglish_locale_crash:tooltip"
+msgstr "Native: makes Assembly.GetName tolerate non-UTF8 locale project paths.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: VRCFury avatars may hit the original SDK avatar bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_fix_vrcsdk_saving_everything_on_domain_reload"
+msgstr "Disable Stop SDK SaveAssets on domain reload"
+
+msgid "label.vrcfury_disabler.hook_fix_vrcsdk_saving_everything_on_domain_reload:tooltip"
+msgstr "Native: removes the SDK's SaveAssets call from domain reload audio setup.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: VRCFury avatars may hit the original SDK avatar bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_fix_xr_settings_saving"
+msgstr "Disable XR settings saving fix"
+
+msgid "label.vrcfury_disabler.hook_fix_xr_settings_saving:tooltip"
+msgstr "Native: lets Unity save SDK XR settings without repeated SaveAssets errors.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: VRCFury avatars may hit the original SDK avatar bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_suppress_amplitude_errors"
+msgstr "Disable Suppress Amplitude errors"
+
+msgid "label.vrcfury_disabler.hook_suppress_amplitude_errors:tooltip"
+msgstr "Native: suppresses non-actionable amplitude.com console errors from the SDK.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: VRCFury avatars may hit the original SDK avatar bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_whitelist_patch"
+msgstr "Disable SDK validation whitelist"
+
+msgid "label.vrcfury_disabler.hook_whitelist_patch:tooltip"
+msgstr "Native: adds VRCFury editor-only components to the SDK validation whitelist.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: VRCFury avatars may hit the original SDK avatar bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_fix_parallel_import_settings"
+msgstr "Disable Parallel import settings fix"
+
+msgid "label.vrcfury_disabler.hook_fix_parallel_import_settings:tooltip"
+msgstr "Native: fixes SDK Kaiser texture import settings and DPID in parallel import workers.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: VRCFury avatars may hit the original SDK avatar bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_restore_udon_materials_for_play_mode"
+msgstr "Disable Restore Udon materials for Play Mode"
+
+msgid "label.vrcfury_disabler.hook_restore_udon_materials_for_play_mode:tooltip"
+msgstr "Native: snapshots and restores Udon-referenced materials around Play Mode and saves.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: world projects may hit the original SDK/ClientSim/UdonSharp bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_client_sim_destroy_editor_only_from_start"
+msgstr "Disable ClientSim EditorOnly cleanup timing fix"
+
+msgid "label.vrcfury_disabler.hook_client_sim_destroy_editor_only_from_start:tooltip"
+msgstr "Native: stops ClientSim from deleting EditorOnly objects too early in StartClientSim.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: world projects may hit the original SDK/ClientSim/UdonSharp bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_client_sim_networking_utilities_reset"
+msgstr "Disable ClientSim networking reset fix"
+
+msgid "label.vrcfury_disabler.hook_client_sim_networking_utilities_reset:tooltip"
+msgstr "Native: resets ClientSim networking lists before each Play Mode run.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: world projects may hit the original SDK/ClientSim/UdonSharp bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_client_sim_player_object_storage_save_gate"
+msgstr "Disable ClientSim player storage save gate"
+
+msgid "label.vrcfury_disabler.hook_client_sim_player_object_storage_save_gate:tooltip"
+msgstr "Native: prevents overlapping ClientSim player storage SaveToFile calls.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: world projects may hit the original SDK/ClientSim/UdonSharp bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_disable_udon_behaviour_on_disable_outside_playmode"
+msgstr "Disable Disable UdonBehaviour OnDisable in teardown"
+
+msgid "label.vrcfury_disabler.hook_disable_udon_behaviour_on_disable_outside_playmode:tooltip"
+msgstr "Native: avoids UdonBehaviour.OnDisable during Play Mode teardown.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: world projects may hit the original SDK/ClientSim/UdonSharp bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_fix_build_and_reload_doesnt_set_build_flag"
+msgstr "Disable World build flag on Build and Reload"
+
+msgid "label.vrcfury_disabler.hook_fix_build_and_reload_doesnt_set_build_flag:tooltip"
+msgstr "Native: keeps the SDK build type flag set during world Build and Reload.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: world projects may hit the original SDK/ClientSim/UdonSharp bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_speed_up_udon_sharp_upgrades"
+msgstr "Disable Speed up UdonSharp upgrades"
+
+msgid "label.vrcfury_disabler.hook_speed_up_udon_sharp_upgrades:tooltip"
+msgstr "Native: wraps UdonSharp RunAllUpdates in an AssetEditing scope for speed.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: world projects may hit the original SDK/ClientSim/UdonSharp bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_suppress_udon_console_spam"
+msgstr "Disable Suppress Udon console spam"
+
+msgid "label.vrcfury_disabler.hook_suppress_udon_console_spam:tooltip"
+msgstr "Native: suppresses common harmless ClientSim and VideoTXL console messages.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: world projects may hit the original SDK/ClientSim/UdonSharp bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_udon_sharp_create_script_save_panel"
+msgstr "Disable UdonSharp script creation path fix"
+
+msgid "label.vrcfury_disabler.hook_udon_sharp_create_script_save_panel:tooltip"
+msgstr "Native: fixes U# script creation paths when the destination is outside the project root.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: world projects may hit the original SDK/ClientSim/UdonSharp bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_udon_sharp_inspector_first_draw_fix"
+msgstr "Disable UdonSharp inspector first-draw fix"
+
+msgid "label.vrcfury_disabler.hook_udon_sharp_inspector_first_draw_fix:tooltip"
+msgstr "Native: forces an inspector rebuild when U# mutates hideFlags on first draw.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: world projects may hit the original SDK/ClientSim/UdonSharp bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_value_cannot_be_null_fix"
+msgstr "Disable Udon serialization null crash fix"
+
+msgid "label.vrcfury_disabler.hook_value_cannot_be_null_fix:tooltip"
+msgstr "Native: avoids null-this UdonSharp OnBeforeSerialize crashes during reimports.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: world projects may hit the original SDK/ClientSim/UdonSharp bug this patch fixes."
+
+msgid "label.vrcfury_disabler.hook_disable_auto_save"
+msgstr "Disable Disable prefab Auto-Save"
+
+msgid "label.vrcfury_disabler.hook_disable_auto_save:tooltip"
+msgstr "Native: disables Unity prefab Auto-Save for prefabs containing VRCFury components.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity may hit the original editor bug this patch fixes, or run extra postprocessors during VRCFury writes."
+
+msgid "label.vrcfury_disabler.hook_do_not_import_bad_packages"
+msgstr "Disable Block conflicting package imports"
+
+msgid "label.vrcfury_disabler.hook_do_not_import_bad_packages:tooltip"
+msgstr "Native: blocks duplicate VRCSDK or Poiyomi entries when importing unitypackages.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity may hit the original editor bug this patch fixes, or run extra postprocessors during VRCFury writes."
+
+msgid "label.vrcfury_disabler.hook_fix_editor_font_atlas"
+msgstr "Disable Editor font atlas fix"
+
+msgid "label.vrcfury_disabler.hook_fix_editor_font_atlas:tooltip"
+msgstr "Native: keeps built-in editor font textures in memory to avoid Unity atlas asserts.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity may hit the original editor bug this patch fixes, or run extra postprocessors during VRCFury writes."
+
+msgid "label.vrcfury_disabler.hook_fix_missing_scripts"
+msgstr "Disable Fix missing VRCFury scripts"
+
+msgid "label.vrcfury_disabler.hook_fix_missing_scripts:tooltip"
+msgstr "Native: repairs VRCFury MonoScript imports that Unity reports as missing scripts.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity may hit the original editor bug this patch fixes, or run extra postprocessors during VRCFury writes."
+
+msgid "label.vrcfury_disabler.hook_fix_null_transform_access_array_warning"
+msgstr "Disable Null transform access warning fix"
+
+msgid "label.vrcfury_disabler.hook_fix_null_transform_access_array_warning:tooltip"
+msgstr "Native: replaces null transform appends with a hidden placeholder to avoid Unity 6 warnings.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity may hit the original editor bug this patch fixes, or run extra postprocessors during VRCFury writes."
+
+msgid "label.vrcfury_disabler.hook_fix_unity_wake_up_exception"
+msgstr "Disable Unity wake-up exception fix"
+
+msgid "label.vrcfury_disabler.hook_fix_unity_wake_up_exception:tooltip"
+msgstr "Native: fixes the internal Unity exception on reload after opening an empty Animator.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity may hit the original editor bug this patch fixes, or run extra postprocessors during VRCFury writes."
+
+msgid "label.vrcfury_disabler.hook_skip_asset_postprocessors_for_vrcf_asset_writes"
+msgstr "Disable Skip postprocessors for VRCFury writes"
+
+msgid "label.vrcfury_disabler.hook_skip_asset_postprocessors_for_vrcf_asset_writes:tooltip"
+msgstr "Native: suppresses asset postprocessors while VRCFury writes its own generated assets.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: Unity may hit the original editor bug this patch fixes, or run extra postprocessors during VRCFury writes."
+
+msgid "label.vrcfury_disabler.hook_prefab_fix"
+msgstr "Disable Prefab fix before SDK clone"
+
+msgid "label.vrcfury_disabler.hook_prefab_fix:tooltip"
+msgstr "Native: runs VRCFPrefabFixer before the SDK clones prefabs for builds and Play Mode.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: prefab fixing, duplicate-preprocessor protection, timing logs, or upload callback cleanup may stop working."
+
+msgid "label.vrcfury_disabler.hook_run_preprocessors_only_once_patch"
+msgstr "Disable Run preprocessors only once"
+
+msgid "label.vrcfury_disabler.hook_run_preprocessors_only_once_patch:tooltip"
+msgstr "Native: prevents avatar preprocessors from running more than once per Play Mode build.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: prefab fixing, duplicate-preprocessor protection, timing logs, or upload callback cleanup may stop working."
+
+msgid "label.vrcfury_disabler.hook_log_avatar_preprocessors"
+msgstr "Disable Log avatar preprocessor timings"
+
+msgid "label.vrcfury_disabler.hook_log_avatar_preprocessors:tooltip"
+msgstr "Native: adds optional timing and outcome logging to SDK avatar preprocessing.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: prefab fixing, duplicate-preprocessor protection, timing logs, or upload callback cleanup may stop working."
+
+msgid "label.vrcfury_disabler.hook_prevent_component_deletion"
+msgstr "Disable Prevent debug component deletion"
+
+msgid "label.vrcfury_disabler.hook_prevent_component_deletion:tooltip"
+msgstr "Native: keeps VRCFury debug components from being destroyed during preprocessing.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: prefab fixing, duplicate-preprocessor protection, timing logs, or upload callback cleanup may stop working."
+
+msgid "label.vrcfury_disabler.hook_when_blueprint_id_ready"
+msgstr "Disable Upload-finish callback cleanup"
+
+msgid "label.vrcfury_disabler.hook_when_blueprint_id_ready:tooltip"
+msgstr "Native: registers SDK panel upload-finish callbacks and clears them between uploads.\nChecked: this VRCFury hook is not initialized when scripts reload.\nImpact: prefab fixing, duplicate-preprocessor protection, timing logs, or upload callback cleanup may stop working."

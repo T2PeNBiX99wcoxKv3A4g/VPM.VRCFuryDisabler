@@ -371,45 +371,406 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: label.vrcfury_disabler.hooks_av3_gesture
-    translate: "停用 Av3Emulator 與 Gesture Manager 鉤子"
-    tooltip: "預設：VRCFury 會為 Av3Emulator 與 Gesture Manager 打補丁，將進階接觸輸出連接到它們的參數橋接，把 Av3Emulator 的同步時間設為遊戲使用的 0.1 秒，阻止 Gesture Manager 覆寫 SDK 玩家 ID，並轉送舊版進階接觸繫結。\n勾選後：重新載入腳本時不會安裝這些 Av3Emulator 與 Gesture Manager 相容補丁。\n影響：使用舊版 Av3Emulator 或 Gesture Manager 時，播放模式中的進階接觸、同步時間或玩家 ID 可能與 VRChat 不同；已原生支援的新版本或未使用這些工具的專案不受影響。"
+  - key: label.vrcfury_disabler.hook_av_3_emu_advanced_contacts_fix
+    translate: "停用 Av3Emu advanced contacts fix"
+    tooltip: "預設：在舊版 Av3Emulator 中將進階接觸輸出連接到參數橋接。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：舊版 Av3Emulator 或 Gesture Manager 在播放模式中的進階接觸、同步時間或玩家 ID 可能不正確。"
     useTooltip: 1
     tooltipSuffix: :tooltip
-  - key: label.vrcfury_disabler.hooks_other_packages
-    translate: "停用其他套件鉤子"
-    tooltip: "預設：VRCFury 會讓 AudioLink 在播放模式建置後重新整理，防止 Thry 自動錨點與 VRCFury 錨點覆寫修正衝突，為 Wholesome SPS Configurator 加入警告提示與視窗留白，把 CommonTXL 玩家上限提高到 200，並在非上傳測試建置中阻止 Poiyomi／Liltoon／UdonSharp 的上傳回呼。\n勾選後：重新載入腳本時不會套用這些第三方套件相容補丁、TXL 原始碼修改與上傳回呼阻止。\n影響：播放模式中 AudioLink 可能漏掉新產生的渲染器，Thry 自動錨點可能與 VRCFury 錨點覆寫衝突，SPS Configurator 失去警告提示，TXL 腳本仍保留 100 人上限，材質鎖定或 UdonSharp 編譯回呼可能在測試建置時執行。"
+  - key: label.vrcfury_disabler.hook_av_3_emu_sync_time_fix
+    translate: "停用 Av3Emu sync time fix"
+    tooltip: "預設：把 Av3Emulator 的同步時間設為遊戲使用的 0.1 秒，以配合參數壓縮器。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：舊版 Av3Emulator 或 Gesture Manager 在播放模式中的進階接觸、同步時間或玩家 ID 可能不正確。"
     useTooltip: 1
     tooltipSuffix: :tooltip
-  - key: label.vrcfury_disabler.hooks_sdk_ui
-    translate: "停用 VRChat SDK UI 鉤子"
-    tooltip: "預設：VRCFury 會為 VRChat SDK 面板與檢視器打補丁，使其在播放模式可用、預設切到 Builder 分頁、隱藏 Unity 2022／XR 提示、保留 Expression Parameter 與檢視器編輯儲存、避免圖層遮罩復原記錄噪音、處理已銷毀 Avatar 項目、測試縮圖錯誤、接觸接收器介面重新整理、失效編輯器、TMP Essentials 提示、Blueprint 警告、平台驗證錯誤、未擁有 Avatar 面板當機與缺少 Animator 的攔截，並註冊上傳完成回呼。\n勾選後：重新載入腳本時不會套用這些 SDK UI 與面板事件補丁。\n影響：SDK 面板可能無法在播放模式使用、顯示額外提示或警告、遺失未儲存的檢視器編輯、產生復原噪音或觸發 SDK UI 錯誤；正常編輯與建置仍可運作。"
+  - key: label.vrcfury_disabler.hook_disable_gesture_manager_player_id
+    translate: "停用 Gesture Manager player ID override fix"
+    tooltip: "預設：阻止舊版 Gesture Manager 覆寫部分 Dynamics 元件的 SDK 玩家 ID。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：舊版 Av3Emulator 或 Gesture Manager 在播放模式中的進階接觸、同步時間或玩家 ID 可能不正確。"
     useTooltip: 1
     tooltipSuffix: :tooltip
-  - key: label.vrcfury_disabler.hooks_unity_ui
-    translate: "停用 Unity 編輯器 UI 鉤子"
-    tooltip: "預設：VRCFury 會為 Unity 編輯器 UI 打補丁，加入並整理 VRCFury 元件選單、隱藏用不到的 UI 元件、縮短折疊的檢視器標題列、快取 BlendTree 圖表範圍與標籤、阻止 Animator 圖層清單捲動與 BlendTree 同步開銷、在 Ping 時顯示 Project 視窗、抑制驗證重新整理時的錯誤、在 Animation 視窗開啟子資源動畫片段、在 live link 中阻止拖曳狀態、清理已釋放的清單繫結、隱藏 SPS 選取描邊，並修正重複或播放模式下的 Animator 預覽視窗。\n勾選後：重新載入腳本時不會套用這些 Unity 編輯器 UI 補丁與選單鉤子。\n影響：Unity 恢復未修改的 UI 行為，VRCFury 的動態元件／選單項目與 UI 修正會消失；編輯、動畫預覽與建置仍可運作，但會恢復原生毛病且 BlendTree 圖表較慢。"
+  - key: label.vrcfury_disabler.hook_fix_gesture_manager_advanced_contacts
+    translate: "停用 Gesture Manager advanced contacts fix"
+    tooltip: "預設：在沒有原生繫結的 Gesture Manager 版本中轉送進階接觸輸出。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：舊版 Av3Emulator 或 Gesture Manager 在播放模式中的進階接觸、同步時間或玩家 ID 可能不正確。"
     useTooltip: 1
     tooltipSuffix: :tooltip
-  - key: label.vrcfury_disabler.hooks_sdk_avatar_fixes
-    translate: "停用 VRChat SDK Avatar 修正鉤子"
-    tooltip: "預設：VRCFury 會為 VRChat SDK Avatar 執行階段與匯入路徑打補丁，自動轉換 VRCFury 物件的 Unity 約束、快取 Dynamics 參數、修正碰撞器鏡像與播放模式碰撞器更新、避免接觸競爭與效能統計洩漏、分配材質接觸玩家 ID、修正 Dynamics／接觸警告與當機、把 VRCFury 編輯器元件加入白名單、處理非英文語言環境與 XR／對話框儲存、平行紋理匯入，並抑制 Amplitude 錯誤洗版。\n勾選後：重新載入腳本時不會套用這些 VRChat SDK Avatar 修正補丁。\n影響：VRCFury Avatar 可能遇到接觸失效、材質重複、碰撞器鏡像錯誤、額外警告或驗證失敗等 SDK 問題，平行匯入與儲存也可能異常；未使用 VRCFury Avatar 功能的專案不受影響。"
+  - key: label.vrcfury_disabler.hook_thry_auto_anchor
+    translate: "停用 Thry auto-anchor guard"
+    tooltip: "預設：阻止 Thry 自動錨點在使用了 VRCFury 錨點覆寫修正的 Avatar 上執行。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：第三方工具可能失去重新整理或修正效果，測試建置可能執行額外的上傳回呼。"
     useTooltip: 1
     tooltipSuffix: :tooltip
-  - key: label.vrcfury_disabler.hooks_sdk_world_fixes
-    translate: "停用 VRChat SDK 世界與 Udon 鉤子"
-    tooltip: "預設：VRCFury 會為 VRChat SDK 世界、ClientSim 與 UdonSharp 路徑打補丁，在播放模式後恢復 Udon 材質、修正 ClientSim 的 EditorOnly 清理與持久化儲存、避免結束時觸發 UdonBehaviour OnDisable、保留世界建置旗標、批次處理 UdonSharp 更新、抑制 Udon／ClientSim 日誌洗版、修正 U# 腳本建立與檢視器重繪，並跳過 null Udon 序列化當機。\n勾選後：重新載入腳本時不會套用這些世界、ClientSim、UdonSharp 與 Udon 材質鉤子。\n影響：世界專案可能遇到 ClientSim 當機或 EditorOnly 過早刪除、Udon 日誌洗版、U# 更新較慢、U# 腳本／檢視器錯誤、播放模式後材質改動遺失或建置旗標錯誤；純 Avatar 專案大多不受影響。"
+  - key: label.vrcfury_disabler.hook_wholesome_sps_configurator
+    translate: "停用 Wholesome SPS Configurator UI fix"
+    tooltip: "預設：為 Wholesome SPS Configurator 加入警告提示與視窗留白。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：第三方工具可能失去重新整理或修正效果，測試建置可能執行額外的上傳回呼。"
     useTooltip: 1
     tooltipSuffix: :tooltip
-  - key: label.vrcfury_disabler.hooks_unity_fixes
-    translate: "停用 Unity 通用鉤子"
-    tooltip: "預設：VRCFury 會為 Unity 打補丁，為含 VRCFury 元件的預製體實例停用 Auto-Save、攔截衝突的 SDK 或 Poiyomi 匯入、保護內建字型圖集、修復損壞的 VRCFury 腳本、避免 null transform-access 警告、修正喚醒例外，並在 VRCFury 自行寫入資源時抑制資源後處理器。\n勾選後：重新載入腳本時不會套用這些 Unity 通用鉤子。\n影響：編輯含 VRCFury 元件的預製體可能因 Auto-Save 卡頓、匯入重複 SDK／Poiyomi 套件不再被攔截、缺少腳本修復被跳過，VRCFury 寫入資源時可能觸發其他資源後處理器；正常建置仍可運作。"
+  - key: label.vrcfury_disabler.hook_fix_txl_player_limit
+    translate: "停用 CommonTXL player limit fix"
+    tooltip: "預設：把 CommonTXL 腳本中的 100 人陣列改寫為 200 人。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：第三方工具可能失去重新整理或修正效果，測試建置可能執行額外的上傳回呼。"
     useTooltip: 1
     tooltipSuffix: :tooltip
-  - key: label.vrcfury_disabler.hooks_internal_build
-    translate: "停用 VRCFury 建置輔助鉤子"
-    tooltip: "預設：VRCFury 會把 VRCSDK 的 EditorOnly 物件移除回呼替換成自己的延後流程，讓 EditorOnly 物件在 Avatar 預處理期間保留更久。\n勾選後：保留 SDK 原始的移除回呼。\n影響：EditorOnly 物件可能比 VRCFury 預期更早被刪除，導致 VRCFury 在預處理階段需要參照這些暫存物件的功能失敗；一般沒有這類參照的 Avatar 通常仍可正常建置。"
+  - key: label.vrcfury_disabler.hook_disable_plugins_when_not_uploading
+    translate: "停用 Block upload callbacks during test builds"
+    tooltip: "預設：在非上傳測試期間阻止 Poiyomi、Liltoon、UdonSharp 與 SDK 的上傳回呼。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：第三方工具可能失去重新整理或修正效果，測試建置可能執行額外的上傳回呼。"
     useTooltip: 1
     tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_audio_link_play_mode_refresh
+    translate: "停用 AudioLink Play Mode refresh"
+    tooltip: "預設：在播放模式建置後重新啟動啟用中的 AudioLink，讓新渲染器能夠附加。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：第三方工具可能失去重新整理或修正效果，測試建置可能執行額外的上傳回呼。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_allow_sdk_control_panel_in_play_mode
+    translate: "停用 SDK control panel in Play Mode"
+    tooltip: "預設：讓 VRChat SDK 控制面板在播放模式中也能使用。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：SDK 面板可能顯示額外提示或警告、遺失編輯，或在播放模式出現介面問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_default_to_builder_tab
+    translate: "停用 SDK builder tab default"
+    tooltip: "預設：開啟 SDK 面板時自動切到 Builder 分頁。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：SDK 面板可能顯示額外提示或警告、遺失編輯，或在播放模式出現介面問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_hide_unity_2022_recommendation
+    translate: "停用 Hide Unity 2022 recommendation"
+    tooltip: "預設：隱藏 SDK 推薦使用 Unity 2022.3 的警告。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：SDK 面板可能顯示額外提示或警告、遺失編輯，或在播放模式出現介面問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_hide_xr_settings
+    translate: "停用 Hide generated XR settings"
+    tooltip: "預設：把產生的 Assets/XR 資料夾移入 VRCFury 暫存套件。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：SDK 面板可能顯示額外提示或警告、遺失編輯，或在播放模式出現介面問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_expression_parameter_inspector
+    translate: "停用 Expression parameter inspector fix"
+    tooltip: "預設：避免 Unity 6 在檢視器繫結 Expression Parameter 時重設位寬與符號。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：SDK 面板可能顯示額外提示或警告、遺失編輯，或在播放模式出現介面問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_inspector_saving
+    translate: "停用 SDK inspector saving fix"
+    tooltip: "預設：將 SDK 檢視器的欄位編輯標記為已修改，讓 Unity 正確儲存。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：SDK 面板可能顯示額外提示或警告、遺失編輯，或在播放模式出現介面問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_layer_mask_undo
+    translate: "停用 Layer mask undo fix"
+    tooltip: "預設：阻止 SDK 圖層遮罩同步產生復原記錄。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：SDK 面板可能顯示額外提示或警告、遺失編輯，或在播放模式出現介面問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_destroyed_avatar_selector_entries
+    translate: "停用 Destroyed avatar selector fix"
+    tooltip: "預設：格式化 SDK Avatar 下拉清單時忽略已銷毀的 Avatar 描述元。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：SDK 面板可能顯示額外提示或警告、遺失編輯，或在播放模式出現介面問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_test_upload_thumbnail_error
+    translate: "停用 Test upload thumbnail error fix"
+    tooltip: "預設：避免沒有縮圖時測試上傳觸發 SDK 例外。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：SDK 面板可能顯示額外提示或警告、遺失編輯，或在播放模式出現介面問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_refresh_contact_receiver_inspector
+    translate: "停用 Contact receiver inspector refresh"
+    tooltip: "預設：在播放模式中即時重新整理接觸接收器檢視器。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：SDK 面板可能顯示額外提示或警告、遺失編輯，或在播放模式出現介面問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_remove_dead_editors
+    translate: "停用 Remove dead SDK editors"
+    tooltip: "預設：避免失效的 SDK AnimatorPlayAudio 編輯器在啟用時例外。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：SDK 面板可能顯示額外提示或警告、遺失編輯，或在播放模式出現介面問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_skip_tmp_essentials_prompt
+    translate: "停用 Skip TMP Essentials prompt"
+    tooltip: "預設：跳過 SDK 設定時的 TMP Essentials 匯入提示。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：SDK 面板可能顯示額外提示或警告、遺失編輯，或在播放模式出現介面問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_suppress_blueprint_warning
+    translate: "停用 Suppress blueprint warning"
+    tooltip: "預設：隱藏測試建置後關於載入非自有 Blueprint 的 SDK 警告。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：SDK 面板可能顯示額外提示或警告、遺失編輯，或在播放模式出現介面問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_vrcsdk_validator_wrong_platform
+    translate: "停用 SDK validator platform fix"
+    tooltip: "預設：讓 SDK 建置目標群組與 Unity 目前作用中的建置目標保持同步。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：SDK 面板可能顯示額外提示或警告、遺失編輯，或在播放模式出現介面問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_abort_after_clearing_unowned_avatar
+    translate: "停用 Unowned avatar clear crash fix"
+    tooltip: "預設：修正清除非自有 Avatar 資料後 SDK 面板當機的問題。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：SDK 面板可能顯示額外提示或警告、遺失編輯，或在播放模式出現介面問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_allow_missing_animator
+    translate: "停用 Allow missing Animator error fix"
+    tooltip: "預設：在 VRCFury 會自動加入 Animator 時隱藏 SDK 的缺少 Animator 錯誤。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：SDK 面板可能顯示額外提示或警告、遺失編輯，或在播放模式出現介面問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_editor_menu
+    translate: "停用 VRCFury editor menus"
+    tooltip: "預設：在 Unity 選單中註冊 VRCFury 的動態元件與工具選單項目。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 編輯器選單與介面恢復原生行為，VRCFury 的介面便利功能與修正會消失。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_avatar_component_menu
+    translate: "停用 Avatar Add Component menu cleanup"
+    tooltip: "預設：在 Add Component 中加入 VRCFury Avatar 功能，並移除用不到的 Unity UI 元件項目。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 編輯器選單與介面恢復原生行為，VRCFury 的介面便利功能與修正會消失。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_compact_collapsed_inspector_headers
+    translate: "停用 Compact collapsed inspector headers"
+    tooltip: "預設：把摺疊的 Unity 檢視器元件標題列縮短 1 點。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 編輯器選單與介面恢復原生行為，VRCFury 的介面便利功能與修正會消失。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_cache_blend_tree_editor_parameter_ranges
+    translate: "停用 Cache BlendTree editor ranges"
+    tooltip: "預設：快取 BlendTree 圖表參數範圍與標籤縮短結果以提升效能。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 編輯器選單與介面恢復原生行為，VRCFury 的介面便利功能與修正會消失。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_animator_layer_scroll
+    translate: "停用 Animator layer scroll fix"
+    tooltip: "預設：阻止 Unity 在移動或刪除圖層時把 Animator 圖層清單捲回頂端。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 編輯器選單與介面恢復原生行為，VRCFury 的介面便利功能與修正會消失。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_blend_tree_parameter_sync
+    translate: "停用 BlendTree parameter sync optimization"
+    tooltip: "預設：當參數值未變時略過 BlendTree 圖表中多餘的參數複製。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 編輯器選單與介面恢復原生行為，VRCFury 的介面便利功能與修正會消失。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_focus_project_on_asset_ping
+    translate: "停用 Focus Project on asset ping"
+    tooltip: "預設：在非主控台來源 Ping 資源時顯示被隱藏的 Project 視窗。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 編輯器選單與介面恢復原生行為，VRCFury 的介面便利功能與修正會消失。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_input_field_on_validate_during_refresh
+    translate: "停用 InputField validate during refresh fix"
+    tooltip: "預設：在 AssetDatabase 重新整理期間阻止 InputField.OnValidate，避免內部警告。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 編輯器選單與介面恢復原生行為，VRCFury 的介面便利功能與修正會消失。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_open_animation_clip
+    translate: "停用 Open sub-asset clip in Animation window"
+    tooltip: "預設：雙擊時在 Unity Animation 視窗直接開啟對應的子資源動畫片段。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 編輯器選單與介面恢復原生行為，VRCFury 的介面便利功能與修正會消失。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_prevent_state_drag_in_live_link
+    translate: "停用 Prevent state drag in live link"
+    tooltip: "預設：在播放模式 live link 期間阻止拖曳 Animator 狀態。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 編輯器選單與介面恢復原生行為，VRCFury 的介面便利功能與修正會消失。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_release_disposed_list_binding
+    translate: "停用 Release disposed list binding fix"
+    tooltip: "預設：補上 Unity 在 SerializedObject 釋放後清理 ListView 繫結的修正。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 編輯器選單與介面恢復原生行為，VRCFury 的介面便利功能與修正會消失。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_sps_selection_outline
+    translate: "停用 SPS selection outline filter"
+    tooltip: "預設：隱藏未被直接選取的 SPS 物件選取描邊。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 編輯器選單與介面恢復原生行為，VRCFury 的介面便利功能與修正會消失。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_animator_preview_breaking_in_play_mode
+    translate: "停用 Animator preview in Play Mode fix"
+    tooltip: "預設：修正播放模式中 Animator 預覽查詢，使其使用正確的 Playable 圖層。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 編輯器選單與介面恢復原生行為，VRCFury 的介面便利功能與修正會消失。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_dup_animator_window
+    translate: "停用 Duplicate Animator window fix"
+    tooltip: "預設：尋找預覽控制器時不開啟損壞的重複 Animator 視窗。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 編輯器選單與介面恢復原生行為，VRCFury 的介面便利功能與修正會消失。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_constraint_upgrade
+    translate: "停用 Unity constraint auto-conversion"
+    tooltip: "預設：加入 VRCFury 的 Unity 約束自動轉換對話框與轉換流程。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：VRCFury Avatar 可能重新遇到此補丁原本修正的 SDK Avatar 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_cache_dynamics_parameter_lookup
+    translate: "停用 Cache dynamics parameter lookup"
+    tooltip: "預設：在 SDK Dynamics 初始化期間快取 Animator 參數清單。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：VRCFury Avatar 可能重新遇到此補丁原本修正的 SDK Avatar 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_disable_collider_update_in_play_mode
+    translate: "停用 Disable collider update in Play Mode"
+    tooltip: "預設：阻止 SDK 在播放模式中更新碰撞器 Transform。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：VRCFury Avatar 可能重新遇到此補丁原本修正的 SDK Avatar 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_collider_mirroring
+    translate: "停用 Collider mirroring fix"
+    tooltip: "預設：讓 SDK 碰撞器以 Avatar 原點而非世界原點進行鏡像。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：VRCFury Avatar 可能重新遇到此補丁原本修正的 SDK Avatar 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_contact_manager_stopwatch_null
+    translate: "停用 Contact manager stopwatch null fix"
+    tooltip: "預設：修正重新載入腳本後首次進入播放模式的 SDK 接觸管理員空參考例外。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：VRCFury Avatar 可能重新遇到此補丁原本修正的 SDK Avatar 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_contact_performance_stats
+    translate: "停用 Contact performance EditorOnly filter"
+    tooltip: "預設：在 SDK 接觸效能掃描漏掉 EditorOnly 過濾時補上過濾。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：VRCFury Avatar 可能重新遇到此補丁原本修正的 SDK Avatar 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_contacts_crash
+    translate: "停用 Contact race crash fix"
+    tooltip: "預設：修正求解期間啟用接觸時發生的 SDK 接觸競爭問題。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：VRCFury Avatar 可能重新遇到此補丁原本修正的 SDK Avatar 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_material_contact_player_ids
+    translate: "停用 Material contact player ID fix"
+    tooltip: "預設：為材質接觸分配唯一正數的播放模式玩家 ID。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：VRCFury Avatar 可能重新遇到此補丁原本修正的 SDK Avatar 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_not_playing_warning
+    translate: "停用 Animator not playing warning fix"
+    tooltip: "預設：避免 SDK 接觸接收器不斷輸出 Animator 未播放警告。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：VRCFury Avatar 可能重新遇到此補丁原本修正的 SDK Avatar 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_overlapping_contact_receiver
+    translate: "停用 Overlapping contact receiver fix"
+    tooltip: "預設：在單一更新週期內切換接觸接收器時複製已接受的接觸重疊。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：VRCFury Avatar 可能重新遇到此補丁原本修正的 SDK Avatar 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_pending_contact_receiver
+    translate: "停用 Pending contact receiver fix"
+    tooltip: "預設：修正影格之間啟用接觸接收器時待處理結果異常的問題。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：VRCFury Avatar 可能重新遇到此補丁原本修正的 SDK Avatar 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_vrc_dynamics_not_working
+    translate: "停用 Dynamics first-play reset fix"
+    tooltip: "預設：在進入播放模式前重設 SDK Dynamics 排程器的影格計數。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：VRCFury Avatar 可能重新遇到此補丁原本修正的 SDK Avatar 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_vrcsdk_nonenglish_locale_crash
+    translate: "停用 Non-English locale crash fix"
+    tooltip: "預設：讓 Assembly.GetName 在非 UTF8 語言環境的專案路徑下不例外。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：VRCFury Avatar 可能重新遇到此補丁原本修正的 SDK Avatar 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_vrcsdk_saving_everything_on_domain_reload
+    translate: "停用 Stop SDK SaveAssets on domain reload"
+    tooltip: "預設：移除 SDK 在腳本重載時設定音訊參數中的 SaveAssets 呼叫。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：VRCFury Avatar 可能重新遇到此補丁原本修正的 SDK Avatar 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_xr_settings_saving
+    translate: "停用 XR settings saving fix"
+    tooltip: "預設：讓 Unity 可以儲存 SDK XR 設定，避免反覆出現 SaveAssets 錯誤。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：VRCFury Avatar 可能重新遇到此補丁原本修正的 SDK Avatar 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_suppress_amplitude_errors
+    translate: "停用 Suppress Amplitude errors"
+    tooltip: "預設：抑制 SDK 輸出無法處理的 amplitude.com 主控台錯誤。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：VRCFury Avatar 可能重新遇到此補丁原本修正的 SDK Avatar 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_whitelist_patch
+    translate: "停用 SDK validation whitelist"
+    tooltip: "預設：把 VRCFury 編輯器專用元件加入 SDK 驗證白名單。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：VRCFury Avatar 可能重新遇到此補丁原本修正的 SDK Avatar 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_parallel_import_settings
+    translate: "停用 Parallel import settings fix"
+    tooltip: "預設：修正平行匯入工作處理程序中 SDK Kaiser 紋理匯入設定與 DPID 的問題。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：VRCFury Avatar 可能重新遇到此補丁原本修正的 SDK Avatar 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_restore_udon_materials_for_play_mode
+    translate: "停用 Restore Udon materials for Play Mode"
+    tooltip: "預設：在播放模式與儲存前後快照並還原 Udon 參照的材質。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：世界專案可能重新遇到此補丁原本修正的 SDK／ClientSim／UdonSharp 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_client_sim_destroy_editor_only_from_start
+    translate: "停用 ClientSim EditorOnly cleanup timing fix"
+    tooltip: "預設：阻止 ClientSim 在 StartClientSim 階段過早刪除 EditorOnly 物件。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：世界專案可能重新遇到此補丁原本修正的 SDK／ClientSim／UdonSharp 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_client_sim_networking_utilities_reset
+    translate: "停用 ClientSim networking reset fix"
+    tooltip: "預設：每次進入播放模式前重設 ClientSim 網路清單。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：世界專案可能重新遇到此補丁原本修正的 SDK／ClientSim／UdonSharp 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_client_sim_player_object_storage_save_gate
+    translate: "停用 ClientSim player storage save gate"
+    tooltip: "預設：避免 ClientSim 玩家儲存的 SaveToFile 呼叫重疊執行。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：世界專案可能重新遇到此補丁原本修正的 SDK／ClientSim／UdonSharp 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_disable_udon_behaviour_on_disable_outside_playmode
+    translate: "停用 Disable UdonBehaviour OnDisable in teardown"
+    tooltip: "預設：避免在播放模式結束清理階段觸發 UdonBehaviour.OnDisable。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：世界專案可能重新遇到此補丁原本修正的 SDK／ClientSim／UdonSharp 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_build_and_reload_doesnt_set_build_flag
+    translate: "停用 World build flag on Build and Reload"
+    tooltip: "預設：在世界 Build and Reload 期間保留 SDK 建置類型旗標。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：世界專案可能重新遇到此補丁原本修正的 SDK／ClientSim／UdonSharp 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_speed_up_udon_sharp_upgrades
+    translate: "停用 Speed up UdonSharp upgrades"
+    tooltip: "預設：用 AssetEditing 包覆 UdonSharp 的 RunAllUpdates 以加速更新。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：世界專案可能重新遇到此補丁原本修正的 SDK／ClientSim／UdonSharp 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_suppress_udon_console_spam
+    translate: "停用 Suppress Udon console spam"
+    tooltip: "預設：抑制 ClientSim 與 VideoTXL 常見且無害的主控台訊息。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：世界專案可能重新遇到此補丁原本修正的 SDK／ClientSim／UdonSharp 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_udon_sharp_create_script_save_panel
+    translate: "停用 UdonSharp script creation path fix"
+    tooltip: "預設：修正 U# 腳本建立路徑在專案根目錄外時的錯誤。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：世界專案可能重新遇到此補丁原本修正的 SDK／ClientSim／UdonSharp 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_udon_sharp_inspector_first_draw_fix
+    translate: "停用 UdonSharp inspector first-draw fix"
+    tooltip: "預設：在 U# 首次繪製修改 hideFlags 時強制重建檢視器。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：世界專案可能重新遇到此補丁原本修正的 SDK／ClientSim／UdonSharp 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_value_cannot_be_null_fix
+    translate: "停用 Udon serialization null crash fix"
+    tooltip: "預設：避免重新匯入時 UdonSharp OnBeforeSerialize 收到 null this 導致的例外。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：世界專案可能重新遇到此補丁原本修正的 SDK／ClientSim／UdonSharp 問題。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_disable_auto_save
+    translate: "停用 Disable prefab Auto-Save"
+    tooltip: "預設：為含 VRCFury 元件的預製體停用 Unity 預製體 Auto-Save。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 可能重新遇到此補丁原本修正的編輯器問題，或在 VRCFury 寫入資源時執行額外後處理器。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_do_not_import_bad_packages
+    translate: "停用 Block conflicting package imports"
+    tooltip: "預設：匯入 unitypackage 時攔截重複的 VRCSDK 或 Poiyomi 項目。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 可能重新遇到此補丁原本修正的編輯器問題，或在 VRCFury 寫入資源時執行額外後處理器。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_editor_font_atlas
+    translate: "停用 Editor font atlas fix"
+    tooltip: "預設：把內建編輯器字型紋理保留在記憶體中，避免 Unity 圖集斷言錯誤。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 可能重新遇到此補丁原本修正的編輯器問題，或在 VRCFury 寫入資源時執行額外後處理器。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_missing_scripts
+    translate: "停用 Fix missing VRCFury scripts"
+    tooltip: "預設：修復 Unity 中顯示為 Missing Script 的 VRCFury MonoScript 匯入狀態。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 可能重新遇到此補丁原本修正的編輯器問題，或在 VRCFury 寫入資源時執行額外後處理器。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_null_transform_access_array_warning
+    translate: "停用 Null transform access warning fix"
+    tooltip: "預設：追加 null Transform 時改用隱藏佔位，避免 Unity 6 警告。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 可能重新遇到此補丁原本修正的編輯器問題，或在 VRCFury 寫入資源時執行額外後處理器。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_fix_unity_wake_up_exception
+    translate: "停用 Unity wake-up exception fix"
+    tooltip: "預設：修正開啟空 Animator 後重新載入腳本時的 Unity 內部例外。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 可能重新遇到此補丁原本修正的編輯器問題，或在 VRCFury 寫入資源時執行額外後處理器。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_skip_asset_postprocessors_for_vrcf_asset_writes
+    translate: "停用 Skip postprocessors for VRCFury writes"
+    tooltip: "預設：在 VRCFury 寫入自行產生的資源時抑制資源後處理器。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：Unity 可能重新遇到此補丁原本修正的編輯器問題，或在 VRCFury 寫入資源時執行額外後處理器。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_prefab_fix
+    translate: "停用 Prefab fix before SDK clone"
+    tooltip: "預設：在 SDK 為建置或播放模式複製預製體前執行 VRCFPrefabFixer。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：預製體修正、預處理器重複保護、耗時日誌或上傳完成回呼清理可能失效。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_run_preprocessors_only_once_patch
+    translate: "停用 Run preprocessors only once"
+    tooltip: "預設：避免播放模式建置中 Avatar 預處理器重複執行。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：預製體修正、預處理器重複保護、耗時日誌或上傳完成回呼清理可能失效。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_log_avatar_preprocessors
+    translate: "停用 Log avatar preprocessor timings"
+    tooltip: "預設：為 SDK Avatar 預處理加入可選的耗時與結果日誌。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：預製體修正、預處理器重複保護、耗時日誌或上傳完成回呼清理可能失效。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_prevent_component_deletion
+    translate: "停用 Prevent debug component deletion"
+    tooltip: "預設：在預處理期間防止 VRCFury 除錯元件被刪除。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：預製體修正、預處理器重複保護、耗時日誌或上傳完成回呼清理可能失效。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hook_when_blueprint_id_ready
+    translate: "停用 Upload-finish callback cleanup"
+    tooltip: "預設：註冊 SDK 面板上傳完成回呼，並在上傳之間清理回呼。\n勾選後：重新載入腳本時不會初始化這個 VRCFury Hook。\n影響：預製體修正、預處理器重複保護、耗時日誌或上傳完成回呼清理可能失效。"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+
   jsonFile: {fileID: 4900000, guid: 26bad90f0799a57459a0fc774eaec622, type: 3}
   poFile: {fileID: 9010515335742159986, guid: ab37e1a7ab476c9499b3edf4479d5419, type: 3}

@@ -95,26 +95,86 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
         internal const string IdOptimizeAssetFilename = "optimize_asset_filename";
         internal const string IdOptimizeGizmoSelection = "optimize_gizmo_selection";
         internal const string IdOptimizeBlendshapeNames = "optimize_blendshape_names";
-        internal const string IdHooksAv3Gesture = "hooks_av3_gesture";
-        internal const string IdHooksOtherPackages = "hooks_other_packages";
-        internal const string IdHooksSdkUi = "hooks_sdk_ui";
-        internal const string IdHooksUnityUi = "hooks_unity_ui";
-        internal const string IdHooksSdkAvatarFixes = "hooks_sdk_avatar_fixes";
-        internal const string IdHooksSdkWorldFixes = "hooks_sdk_world_fixes";
-        internal const string IdHooksUnityFixes = "hooks_unity_fixes";
-        internal const string IdHooksInternalBuild = "hooks_internal_build";
-
-        internal static readonly string[] HookGroupIds =
-        {
-            IdHooksAv3Gesture,
-            IdHooksOtherPackages,
-            IdHooksSdkUi,
-            IdHooksUnityUi,
-            IdHooksSdkAvatarFixes,
-            IdHooksSdkWorldFixes,
-            IdHooksUnityFixes,
-            IdHooksInternalBuild,
-        };
+        internal const string IdHookAv3EmuAdvancedContactsFix = "hook_av_3_emu_advanced_contacts_fix";
+        internal const string IdHookAv3EmuSyncTimeFix = "hook_av_3_emu_sync_time_fix";
+        internal const string IdHookDisableGestureManagerPlayerId = "hook_disable_gesture_manager_player_id";
+        internal const string IdHookFixGestureManagerAdvancedContacts = "hook_fix_gesture_manager_advanced_contacts";
+        internal const string IdHookThryAutoAnchor = "hook_thry_auto_anchor";
+        internal const string IdHookWholesomeSpsConfigurator = "hook_wholesome_sps_configurator";
+        internal const string IdHookFixTxlPlayerLimit = "hook_fix_txl_player_limit";
+        internal const string IdHookDisablePluginsWhenNotUploading = "hook_disable_plugins_when_not_uploading";
+        internal const string IdHookAudioLinkPlayModeRefresh = "hook_audio_link_play_mode_refresh";
+        internal const string IdHookAllowSdkControlPanelInPlayMode = "hook_allow_sdk_control_panel_in_play_mode";
+        internal const string IdHookDefaultToBuilderTab = "hook_default_to_builder_tab";
+        internal const string IdHookHideUnity2022Recommendation = "hook_hide_unity_2022_recommendation";
+        internal const string IdHookHideXrSettings = "hook_hide_xr_settings";
+        internal const string IdHookFixExpressionParameterInspector = "hook_fix_expression_parameter_inspector";
+        internal const string IdHookFixInspectorSaving = "hook_fix_inspector_saving";
+        internal const string IdHookFixLayerMaskUndo = "hook_fix_layer_mask_undo";
+        internal const string IdHookFixDestroyedAvatarSelectorEntries = "hook_fix_destroyed_avatar_selector_entries";
+        internal const string IdHookFixTestUploadThumbnailError = "hook_fix_test_upload_thumbnail_error";
+        internal const string IdHookRefreshContactReceiverInspector = "hook_refresh_contact_receiver_inspector";
+        internal const string IdHookRemoveDeadEditors = "hook_remove_dead_editors";
+        internal const string IdHookSkipTmpEssentialsPrompt = "hook_skip_tmp_essentials_prompt";
+        internal const string IdHookSuppressBlueprintWarning = "hook_suppress_blueprint_warning";
+        internal const string IdHookFixVrcsdkValidatorWrongPlatform = "hook_fix_vrcsdk_validator_wrong_platform";
+        internal const string IdHookAbortAfterClearingUnownedAvatar = "hook_abort_after_clearing_unowned_avatar";
+        internal const string IdHookAllowMissingAnimator = "hook_allow_missing_animator";
+        internal const string IdHookEditorMenu = "hook_editor_menu";
+        internal const string IdHookAvatarComponentMenu = "hook_avatar_component_menu";
+        internal const string IdHookCompactCollapsedInspectorHeaders = "hook_compact_collapsed_inspector_headers";
+        internal const string IdHookCacheBlendTreeEditorParameterRanges = "hook_cache_blend_tree_editor_parameter_ranges";
+        internal const string IdHookFixAnimatorLayerScroll = "hook_fix_animator_layer_scroll";
+        internal const string IdHookFixBlendTreeParameterSync = "hook_fix_blend_tree_parameter_sync";
+        internal const string IdHookFocusProjectOnAssetPing = "hook_focus_project_on_asset_ping";
+        internal const string IdHookInputFieldOnValidateDuringRefresh = "hook_input_field_on_validate_during_refresh";
+        internal const string IdHookOpenAnimationClip = "hook_open_animation_clip";
+        internal const string IdHookPreventStateDragInLiveLink = "hook_prevent_state_drag_in_live_link";
+        internal const string IdHookReleaseDisposedListBinding = "hook_release_disposed_list_binding";
+        internal const string IdHookSpsSelectionOutline = "hook_sps_selection_outline";
+        internal const string IdHookFixAnimatorPreviewBreakingInPlayMode = "hook_fix_animator_preview_breaking_in_play_mode";
+        internal const string IdHookFixDupAnimatorWindow = "hook_fix_dup_animator_window";
+        internal const string IdHookConstraintUpgrade = "hook_constraint_upgrade";
+        internal const string IdHookCacheDynamicsParameterLookup = "hook_cache_dynamics_parameter_lookup";
+        internal const string IdHookDisableColliderUpdateInPlayMode = "hook_disable_collider_update_in_play_mode";
+        internal const string IdHookFixColliderMirroring = "hook_fix_collider_mirroring";
+        internal const string IdHookFixContactManagerStopwatchNull = "hook_fix_contact_manager_stopwatch_null";
+        internal const string IdHookFixContactPerformanceStats = "hook_fix_contact_performance_stats";
+        internal const string IdHookFixContactsCrash = "hook_fix_contacts_crash";
+        internal const string IdHookFixMaterialContactPlayerIds = "hook_fix_material_contact_player_ids";
+        internal const string IdHookFixNotPlayingWarning = "hook_fix_not_playing_warning";
+        internal const string IdHookFixOverlappingContactReceiver = "hook_fix_overlapping_contact_receiver";
+        internal const string IdHookFixPendingContactReceiver = "hook_fix_pending_contact_receiver";
+        internal const string IdHookFixVrcDynamicsNotWorking = "hook_fix_vrc_dynamics_not_working";
+        internal const string IdHookFixVrcsdkNonenglishLocaleCrash = "hook_fix_vrcsdk_nonenglish_locale_crash";
+        internal const string IdHookFixVrcsdkSavingEverythingOnDomainReload = "hook_fix_vrcsdk_saving_everything_on_domain_reload";
+        internal const string IdHookFixXrSettingsSaving = "hook_fix_xr_settings_saving";
+        internal const string IdHookSuppressAmplitudeErrors = "hook_suppress_amplitude_errors";
+        internal const string IdHookWhitelistPatch = "hook_whitelist_patch";
+        internal const string IdHookFixParallelImportSettings = "hook_fix_parallel_import_settings";
+        internal const string IdHookRestoreUdonMaterialsForPlayMode = "hook_restore_udon_materials_for_play_mode";
+        internal const string IdHookClientSimDestroyEditorOnlyFromStart = "hook_client_sim_destroy_editor_only_from_start";
+        internal const string IdHookClientSimNetworkingUtilitiesReset = "hook_client_sim_networking_utilities_reset";
+        internal const string IdHookClientSimPlayerObjectStorageSaveGate = "hook_client_sim_player_object_storage_save_gate";
+        internal const string IdHookDisableUdonBehaviourOnDisableOutsidePlaymode = "hook_disable_udon_behaviour_on_disable_outside_playmode";
+        internal const string IdHookFixBuildAndReloadDoesntSetBuildFlag = "hook_fix_build_and_reload_doesnt_set_build_flag";
+        internal const string IdHookSpeedUpUdonSharpUpgrades = "hook_speed_up_udon_sharp_upgrades";
+        internal const string IdHookSuppressUdonConsoleSpam = "hook_suppress_udon_console_spam";
+        internal const string IdHookUdonSharpCreateScriptSavePanel = "hook_udon_sharp_create_script_save_panel";
+        internal const string IdHookUdonSharpInspectorFirstDrawFix = "hook_udon_sharp_inspector_first_draw_fix";
+        internal const string IdHookValueCannotBeNullFix = "hook_value_cannot_be_null_fix";
+        internal const string IdHookDisableAutoSave = "hook_disable_auto_save";
+        internal const string IdHookDoNotImportBadPackages = "hook_do_not_import_bad_packages";
+        internal const string IdHookFixEditorFontAtlas = "hook_fix_editor_font_atlas";
+        internal const string IdHookFixMissingScripts = "hook_fix_missing_scripts";
+        internal const string IdHookFixNullTransformAccessArrayWarning = "hook_fix_null_transform_access_array_warning";
+        internal const string IdHookFixUnityWakeUpException = "hook_fix_unity_wake_up_exception";
+        internal const string IdHookSkipAssetPostprocessorsForVrcfAssetWrites = "hook_skip_asset_postprocessors_for_vrcf_asset_writes";
+        internal const string IdHookPrefabFix = "hook_prefab_fix";
+        internal const string IdHookRunPreprocessorsOnlyOncePatch = "hook_run_preprocessors_only_once_patch";
+        internal const string IdHookLogAvatarPreprocessors = "hook_log_avatar_preprocessors";
+        internal const string IdHookPreventComponentDeletion = "hook_prevent_component_deletion";
+        internal const string IdHookWhenBlueprintIdReady = "hook_when_blueprint_id_ready";
 
         internal static readonly string[] GroupOrder =
         {
@@ -176,20 +236,87 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
                 requiresReload: true),
             new(IdKeepEditorOnlyLonger, "label.vrcfury_disabler.keep_editoronly_longer", GroupHooks,
                 requiresReload: true),
-            new(IdHooksAv3Gesture, "label.vrcfury_disabler.hooks_av3_gesture", GroupHooks,
-                requiresReload: true),
-            new(IdHooksOtherPackages, "label.vrcfury_disabler.hooks_other_packages", GroupHooks,
-                requiresReload: true),
-            new(IdHooksSdkUi, "label.vrcfury_disabler.hooks_sdk_ui", GroupHooks, requiresReload: true),
-            new(IdHooksUnityUi, "label.vrcfury_disabler.hooks_unity_ui", GroupHooks, requiresReload: true),
-            new(IdHooksSdkAvatarFixes, "label.vrcfury_disabler.hooks_sdk_avatar_fixes", GroupHooks,
-                requiresReload: true),
-            new(IdHooksSdkWorldFixes, "label.vrcfury_disabler.hooks_sdk_world_fixes", GroupHooks,
-                requiresReload: true),
-            new(IdHooksUnityFixes, "label.vrcfury_disabler.hooks_unity_fixes", GroupHooks,
-                requiresReload: true),
-            new(IdHooksInternalBuild, "label.vrcfury_disabler.hooks_internal_build", GroupHooks,
-                requiresReload: true), new(
+            new(IdHookAv3EmuAdvancedContactsFix, "label.vrcfury_disabler.hook_av_3_emu_advanced_contacts_fix", GroupHooks, requiresReload: true),
+            new(IdHookAv3EmuSyncTimeFix, "label.vrcfury_disabler.hook_av_3_emu_sync_time_fix", GroupHooks, requiresReload: true),
+            new(IdHookDisableGestureManagerPlayerId, "label.vrcfury_disabler.hook_disable_gesture_manager_player_id", GroupHooks, requiresReload: true),
+            new(IdHookFixGestureManagerAdvancedContacts, "label.vrcfury_disabler.hook_fix_gesture_manager_advanced_contacts", GroupHooks, requiresReload: true),
+            new(IdHookThryAutoAnchor, "label.vrcfury_disabler.hook_thry_auto_anchor", GroupHooks, requiresReload: true),
+            new(IdHookWholesomeSpsConfigurator, "label.vrcfury_disabler.hook_wholesome_sps_configurator", GroupHooks, requiresReload: true),
+            new(IdHookFixTxlPlayerLimit, "label.vrcfury_disabler.hook_fix_txl_player_limit", GroupHooks, requiresReload: true),
+            new(IdHookDisablePluginsWhenNotUploading, "label.vrcfury_disabler.hook_disable_plugins_when_not_uploading", GroupHooks, requiresReload: true),
+            new(IdHookAudioLinkPlayModeRefresh, "label.vrcfury_disabler.hook_audio_link_play_mode_refresh", GroupHooks, requiresReload: true),
+            new(IdHookAllowSdkControlPanelInPlayMode, "label.vrcfury_disabler.hook_allow_sdk_control_panel_in_play_mode", GroupHooks, requiresReload: true),
+            new(IdHookDefaultToBuilderTab, "label.vrcfury_disabler.hook_default_to_builder_tab", GroupHooks, requiresReload: true),
+            new(IdHookHideUnity2022Recommendation, "label.vrcfury_disabler.hook_hide_unity_2022_recommendation", GroupHooks, requiresReload: true),
+            new(IdHookHideXrSettings, "label.vrcfury_disabler.hook_hide_xr_settings", GroupHooks, requiresReload: true),
+            new(IdHookFixExpressionParameterInspector, "label.vrcfury_disabler.hook_fix_expression_parameter_inspector", GroupHooks, requiresReload: true),
+            new(IdHookFixInspectorSaving, "label.vrcfury_disabler.hook_fix_inspector_saving", GroupHooks, requiresReload: true),
+            new(IdHookFixLayerMaskUndo, "label.vrcfury_disabler.hook_fix_layer_mask_undo", GroupHooks, requiresReload: true),
+            new(IdHookFixDestroyedAvatarSelectorEntries, "label.vrcfury_disabler.hook_fix_destroyed_avatar_selector_entries", GroupHooks, requiresReload: true),
+            new(IdHookFixTestUploadThumbnailError, "label.vrcfury_disabler.hook_fix_test_upload_thumbnail_error", GroupHooks, requiresReload: true),
+            new(IdHookRefreshContactReceiverInspector, "label.vrcfury_disabler.hook_refresh_contact_receiver_inspector", GroupHooks, requiresReload: true),
+            new(IdHookRemoveDeadEditors, "label.vrcfury_disabler.hook_remove_dead_editors", GroupHooks, requiresReload: true),
+            new(IdHookSkipTmpEssentialsPrompt, "label.vrcfury_disabler.hook_skip_tmp_essentials_prompt", GroupHooks, requiresReload: true),
+            new(IdHookSuppressBlueprintWarning, "label.vrcfury_disabler.hook_suppress_blueprint_warning", GroupHooks, requiresReload: true),
+            new(IdHookFixVrcsdkValidatorWrongPlatform, "label.vrcfury_disabler.hook_fix_vrcsdk_validator_wrong_platform", GroupHooks, requiresReload: true),
+            new(IdHookAbortAfterClearingUnownedAvatar, "label.vrcfury_disabler.hook_abort_after_clearing_unowned_avatar", GroupHooks, requiresReload: true),
+            new(IdHookAllowMissingAnimator, "label.vrcfury_disabler.hook_allow_missing_animator", GroupHooks, requiresReload: true),
+            new(IdHookEditorMenu, "label.vrcfury_disabler.hook_editor_menu", GroupHooks, requiresReload: true),
+            new(IdHookAvatarComponentMenu, "label.vrcfury_disabler.hook_avatar_component_menu", GroupHooks, requiresReload: true),
+            new(IdHookCompactCollapsedInspectorHeaders, "label.vrcfury_disabler.hook_compact_collapsed_inspector_headers", GroupHooks, requiresReload: true),
+            new(IdHookCacheBlendTreeEditorParameterRanges, "label.vrcfury_disabler.hook_cache_blend_tree_editor_parameter_ranges", GroupHooks, requiresReload: true),
+            new(IdHookFixAnimatorLayerScroll, "label.vrcfury_disabler.hook_fix_animator_layer_scroll", GroupHooks, requiresReload: true),
+            new(IdHookFixBlendTreeParameterSync, "label.vrcfury_disabler.hook_fix_blend_tree_parameter_sync", GroupHooks, requiresReload: true),
+            new(IdHookFocusProjectOnAssetPing, "label.vrcfury_disabler.hook_focus_project_on_asset_ping", GroupHooks, requiresReload: true),
+            new(IdHookInputFieldOnValidateDuringRefresh, "label.vrcfury_disabler.hook_input_field_on_validate_during_refresh", GroupHooks, requiresReload: true),
+            new(IdHookOpenAnimationClip, "label.vrcfury_disabler.hook_open_animation_clip", GroupHooks, requiresReload: true),
+            new(IdHookPreventStateDragInLiveLink, "label.vrcfury_disabler.hook_prevent_state_drag_in_live_link", GroupHooks, requiresReload: true),
+            new(IdHookReleaseDisposedListBinding, "label.vrcfury_disabler.hook_release_disposed_list_binding", GroupHooks, requiresReload: true),
+            new(IdHookSpsSelectionOutline, "label.vrcfury_disabler.hook_sps_selection_outline", GroupHooks, requiresReload: true),
+            new(IdHookFixAnimatorPreviewBreakingInPlayMode, "label.vrcfury_disabler.hook_fix_animator_preview_breaking_in_play_mode", GroupHooks, requiresReload: true),
+            new(IdHookFixDupAnimatorWindow, "label.vrcfury_disabler.hook_fix_dup_animator_window", GroupHooks, requiresReload: true),
+            new(IdHookConstraintUpgrade, "label.vrcfury_disabler.hook_constraint_upgrade", GroupHooks, requiresReload: true),
+            new(IdHookCacheDynamicsParameterLookup, "label.vrcfury_disabler.hook_cache_dynamics_parameter_lookup", GroupHooks, requiresReload: true),
+            new(IdHookDisableColliderUpdateInPlayMode, "label.vrcfury_disabler.hook_disable_collider_update_in_play_mode", GroupHooks, requiresReload: true),
+            new(IdHookFixColliderMirroring, "label.vrcfury_disabler.hook_fix_collider_mirroring", GroupHooks, requiresReload: true),
+            new(IdHookFixContactManagerStopwatchNull, "label.vrcfury_disabler.hook_fix_contact_manager_stopwatch_null", GroupHooks, requiresReload: true),
+            new(IdHookFixContactPerformanceStats, "label.vrcfury_disabler.hook_fix_contact_performance_stats", GroupHooks, requiresReload: true),
+            new(IdHookFixContactsCrash, "label.vrcfury_disabler.hook_fix_contacts_crash", GroupHooks, requiresReload: true),
+            new(IdHookFixMaterialContactPlayerIds, "label.vrcfury_disabler.hook_fix_material_contact_player_ids", GroupHooks, requiresReload: true),
+            new(IdHookFixNotPlayingWarning, "label.vrcfury_disabler.hook_fix_not_playing_warning", GroupHooks, requiresReload: true),
+            new(IdHookFixOverlappingContactReceiver, "label.vrcfury_disabler.hook_fix_overlapping_contact_receiver", GroupHooks, requiresReload: true),
+            new(IdHookFixPendingContactReceiver, "label.vrcfury_disabler.hook_fix_pending_contact_receiver", GroupHooks, requiresReload: true),
+            new(IdHookFixVrcDynamicsNotWorking, "label.vrcfury_disabler.hook_fix_vrc_dynamics_not_working", GroupHooks, requiresReload: true),
+            new(IdHookFixVrcsdkNonenglishLocaleCrash, "label.vrcfury_disabler.hook_fix_vrcsdk_nonenglish_locale_crash", GroupHooks, requiresReload: true),
+            new(IdHookFixVrcsdkSavingEverythingOnDomainReload, "label.vrcfury_disabler.hook_fix_vrcsdk_saving_everything_on_domain_reload", GroupHooks, requiresReload: true),
+            new(IdHookFixXrSettingsSaving, "label.vrcfury_disabler.hook_fix_xr_settings_saving", GroupHooks, requiresReload: true),
+            new(IdHookSuppressAmplitudeErrors, "label.vrcfury_disabler.hook_suppress_amplitude_errors", GroupHooks, requiresReload: true),
+            new(IdHookWhitelistPatch, "label.vrcfury_disabler.hook_whitelist_patch", GroupHooks, requiresReload: true),
+            new(IdHookFixParallelImportSettings, "label.vrcfury_disabler.hook_fix_parallel_import_settings", GroupHooks, requiresReload: true),
+            new(IdHookRestoreUdonMaterialsForPlayMode, "label.vrcfury_disabler.hook_restore_udon_materials_for_play_mode", GroupHooks, requiresReload: true),
+            new(IdHookClientSimDestroyEditorOnlyFromStart, "label.vrcfury_disabler.hook_client_sim_destroy_editor_only_from_start", GroupHooks, requiresReload: true),
+            new(IdHookClientSimNetworkingUtilitiesReset, "label.vrcfury_disabler.hook_client_sim_networking_utilities_reset", GroupHooks, requiresReload: true),
+            new(IdHookClientSimPlayerObjectStorageSaveGate, "label.vrcfury_disabler.hook_client_sim_player_object_storage_save_gate", GroupHooks, requiresReload: true),
+            new(IdHookDisableUdonBehaviourOnDisableOutsidePlaymode, "label.vrcfury_disabler.hook_disable_udon_behaviour_on_disable_outside_playmode", GroupHooks, requiresReload: true),
+            new(IdHookFixBuildAndReloadDoesntSetBuildFlag, "label.vrcfury_disabler.hook_fix_build_and_reload_doesnt_set_build_flag", GroupHooks, requiresReload: true),
+            new(IdHookSpeedUpUdonSharpUpgrades, "label.vrcfury_disabler.hook_speed_up_udon_sharp_upgrades", GroupHooks, requiresReload: true),
+            new(IdHookSuppressUdonConsoleSpam, "label.vrcfury_disabler.hook_suppress_udon_console_spam", GroupHooks, requiresReload: true),
+            new(IdHookUdonSharpCreateScriptSavePanel, "label.vrcfury_disabler.hook_udon_sharp_create_script_save_panel", GroupHooks, requiresReload: true),
+            new(IdHookUdonSharpInspectorFirstDrawFix, "label.vrcfury_disabler.hook_udon_sharp_inspector_first_draw_fix", GroupHooks, requiresReload: true),
+            new(IdHookValueCannotBeNullFix, "label.vrcfury_disabler.hook_value_cannot_be_null_fix", GroupHooks, requiresReload: true),
+            new(IdHookDisableAutoSave, "label.vrcfury_disabler.hook_disable_auto_save", GroupHooks, requiresReload: true),
+            new(IdHookDoNotImportBadPackages, "label.vrcfury_disabler.hook_do_not_import_bad_packages", GroupHooks, requiresReload: true),
+            new(IdHookFixEditorFontAtlas, "label.vrcfury_disabler.hook_fix_editor_font_atlas", GroupHooks, requiresReload: true),
+            new(IdHookFixMissingScripts, "label.vrcfury_disabler.hook_fix_missing_scripts", GroupHooks, requiresReload: true),
+            new(IdHookFixNullTransformAccessArrayWarning, "label.vrcfury_disabler.hook_fix_null_transform_access_array_warning", GroupHooks, requiresReload: true),
+            new(IdHookFixUnityWakeUpException, "label.vrcfury_disabler.hook_fix_unity_wake_up_exception", GroupHooks, requiresReload: true),
+            new(IdHookSkipAssetPostprocessorsForVrcfAssetWrites, "label.vrcfury_disabler.hook_skip_asset_postprocessors_for_vrcf_asset_writes", GroupHooks, requiresReload: true),
+            new(IdHookPrefabFix, "label.vrcfury_disabler.hook_prefab_fix", GroupHooks, requiresReload: true),
+            new(IdHookRunPreprocessorsOnlyOncePatch, "label.vrcfury_disabler.hook_run_preprocessors_only_once_patch", GroupHooks, requiresReload: true),
+            new(IdHookLogAvatarPreprocessors, "label.vrcfury_disabler.hook_log_avatar_preprocessors", GroupHooks, requiresReload: true),
+            new(IdHookPreventComponentDeletion, "label.vrcfury_disabler.hook_prevent_component_deletion", GroupHooks, requiresReload: true),
+            new(IdHookWhenBlueprintIdReady, "label.vrcfury_disabler.hook_when_blueprint_id_ready", GroupHooks, requiresReload: true),
+            new(
                 IdOptimizeControllerNameDedup,
                 "label.vrcfury_disabler.optimize_controller_name_dedup", GroupOptimize),
             new(IdDisableAnimationBindingReport,

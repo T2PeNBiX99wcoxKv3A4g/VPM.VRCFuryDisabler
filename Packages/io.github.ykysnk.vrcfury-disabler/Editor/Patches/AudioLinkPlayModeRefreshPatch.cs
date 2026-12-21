@@ -13,7 +13,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
                 ReflectionUtils.FindType("VF.Hooks.AudioLinkFixes.AudioLinkPlayModeRefreshHook"), "Process");
 
         public override bool Enabled =>
-            VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdHooksOtherPackages);
+            VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdHookAudioLinkPlayModeRefresh);
 
         protected override void Execute(Harmony harmony)
         {

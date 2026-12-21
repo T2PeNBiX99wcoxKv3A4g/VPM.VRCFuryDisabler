@@ -13,7 +13,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
                 ReflectionUtils.FindType("VF.Hooks.VrcsdkFixes.FixParallelImportSettingsHook"), "Init");
 
         public override bool Enabled =>
-            VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdHooksSdkAvatarFixes);
+            VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdHookFixParallelImportSettings);
 
         protected override void Execute(Harmony harmony)
         {
