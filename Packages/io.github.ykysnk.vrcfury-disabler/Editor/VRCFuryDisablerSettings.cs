@@ -85,6 +85,10 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
         internal const string IdOptimizeGetComponent = "optimize_get_component";
         internal const string IdOptimizeShaderPropertyCache = "optimize_shader_property_cache";
         internal const string IdOptimizePreSaveVerifier = "optimize_presave_verifier";
+        internal const string IdOptimizeMenuPathSplit = "optimize_menu_path_split";
+        internal const string IdOptimizeAssetFilename = "optimize_asset_filename";
+        internal const string IdOptimizeGizmoSelection = "optimize_gizmo_selection";
+        internal const string IdOptimizeBlendshapeNames = "optimize_blendshape_names";
 
         internal static readonly string[] GroupOrder =
         {
@@ -150,6 +154,10 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
                 IdOptimizeShaderPropertyCache, "label.vrcfury_disabler.optimize_shader_property_cache",
                 GroupOptimize),
             new(IdOptimizePreSaveVerifier, "label.vrcfury_disabler.optimize_presave_verifier", GroupOptimize),
+            new(IdOptimizeMenuPathSplit, "label.vrcfury_disabler.optimize_menu_path_split", GroupOptimize),
+            new(IdOptimizeAssetFilename, "label.vrcfury_disabler.optimize_asset_filename", GroupOptimize),
+            new(IdOptimizeGizmoSelection, "label.vrcfury_disabler.optimize_gizmo_selection", GroupOptimize),
+            new(IdOptimizeBlendshapeNames, "label.vrcfury_disabler.optimize_blendshape_names", GroupOptimize),
         };
 
         internal static bool AnyEnabled => Toggles.Any(toggle => Get(toggle.Id));

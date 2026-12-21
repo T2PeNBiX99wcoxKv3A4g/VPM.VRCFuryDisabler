@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
@@ -11,23 +12,32 @@ using JetBrains.Annotations;
 
 namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
-    internal sealed class FixMenuDupFolderPatch : Patch<FixMenuDupFolderPatch>
+    /// <summary>
+    ///     Patches <c>MenuManager</c> menu folder parsing and path splitting.
+    /// </summary>
+    internal sealed class MenuManagerPatch : Patch<MenuManagerPatch>
     {
-        private static readonly MethodInfo? GetSubmenuMethod = FindGetSubmenuMethod();
+        private static readonly Type? TargetType =
+            ReflectionUtils.FindType("VF.Utils.MenuManager");
 
-        public override bool Enabled => VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdFixMenuDupFolder);
+        private static readonly MethodInfo? GetSubmenuMethod = FindGetSubmenuMethod();
+        private static readonly MethodInfo? SplitPathMethod =
+            ReflectionUtils.FindMethod(TargetType, "SplitPath");
+
+        public override bool Enabled =>
+            VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdFixMenuDupFolder)
+            || VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdOptimizeMenuPathSplit);
 
         protected override void Execute(Harmony harmony)
         {
-            // The nested patch method does the work.
+            // The nested patch methods do the work.
         }
 
         private static MethodInfo? FindGetSubmenuMethod()
         {
-            var type = ReflectionUtils.FindType("VF.Utils.MenuManager");
-            if (type == null) return null;
-            foreach (var method in type.GetMethods(BindingFlags.Instance | BindingFlags.Public |
-                                                   BindingFlags.NonPublic))
+            if (TargetType == null) return null;
+            foreach (var method in TargetType.GetMethods(BindingFlags.Instance | BindingFlags.Public |
+                                                          BindingFlags.NonPublic))
             {
                 if (method.Name != "GetSubmenu") continue;
                 var parameters = method.GetParameters();
@@ -40,6 +50,9 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private sealed class GetSubmenu : PatchMethod<GetSubmenu>
         {
+            public override bool Enabled =>
+                VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdFixMenuDupFolder);
+
             public override MethodInfo? TargetMethod => GetSubmenuMethod;
 
             [UsedImplicitly]
@@ -82,6 +95,42 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
                     return dupIndex;
                 }
             }
+        }
+
+        [UsedImplicitly]
+        private sealed class OptimizeSplitPath : PatchMethod<OptimizeSplitPath>
+        {
+            public override bool Enabled =>
+                VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdOptimizeMenuPathSplit);
+
+            public override MethodInfo? TargetMethod => SplitPathMethod;
+
+            [UsedImplicitly]
+            private static bool Prefix(string? path, ref IList<string>? __result)
+            {
+                __result = SplitPathFast(path);
+                return false;
+            }
+
+            internal static IList<string> SplitPathFast(string? path)
+            {
+                if (path == null || string.IsNullOrWhiteSpace(path)) return new string[] { };
+                var result = new List<string>();
+                var start = 0;
+                for (var i = 0; i < path.Length; i++)
+                {
+                    if (path[i] != '/' || (i > 0 && path[i - 1] == '\\')) continue;
+                    result.Add(Unescape(path.Substring(start, i - start)));
+                    start = i + 1;
+                }
+                result.Add(Unescape(path.Substring(start)));
+                return result.ToArray();
+            }
+
+            private static string Unescape(string value) =>
+                value.IndexOf("\\/", StringComparison.Ordinal) >= 0
+                    ? value.Replace("\\/", "/")
+                    : value;
         }
     }
 }

@@ -356,3 +356,27 @@ msgstr "优化保存前验证"
 
 msgid "label.vrcfury_disabler.optimize_presave_verifier:tooltip"
 msgstr "默认：每次保存资源时，VRCFury 会检查每个要保存的路径有没有损坏的 VRCFury 元件，连 Packages/com.vrcfury.temp 下自动产生的控制器、剪辑与其他临时构建输出都会用 LoadAllAssetsAtPath 载入检查。\n勾选后：保存前扫描会跳过 Packages/com.vrcfury.temp/ 下的路径，所有使用者的场景、Prefab 与资源仍会照常检查。\n影响：有大型生成资源时，保存与构建资源写入会更快；损坏的使用者元件仍会被阻止保存，而暂存生成资源本来就不是可让使用者编辑的 VRCFury 元件。"
+
+msgid "label.vrcfury_disabler.optimize_menu_path_split"
+msgstr "优化菜单路径拆分"
+
+msgid "label.vrcfury_disabler.optimize_menu_path_split:tooltip"
+msgstr "默认：MenuManager.SplitPath 每次查找或编辑菜单路径都会运行 Regex.Split 和 LINQ Select/ToArray 链，为每条路径分配正则与迭代器开销。\n勾选后：用一次手动扫描按未转义的斜杠拆分，并还原转义斜杠，空段和末尾段行为保持一致。\n影响：大型菜单的创建、移动和查找更快；生成路径、含转义斜杠的名称以及菜单布局完全相同。"
+
+msgid "label.vrcfury_disabler.optimize_asset_filename"
+msgstr "优化生成资源文件名"
+
+msgid "label.vrcfury_disabler.optimize_asset_filename:tooltip"
+msgstr "默认：VRCFury 保存生成资源时，VRCFuryAssetDatabase.MakeFilenameSafe 会逐字符拼接字符串来清理文件名，每处理一个字符都会重新分配整个文件名。\n勾选后：改用单个字符缓冲区构造同样的清理、限长和去除首尾空白后的文件名。\n影响：VRCFury 保存大量长文件名生成资源时更快；文件名、截断规则和重名处理都不变。"
+
+msgid "label.vrcfury_disabler.optimize_gizmo_selection"
+msgstr "优化 Gizmo 选择更新"
+
+msgid "label.vrcfury_disabler.optimize_gizmo_selection:tooltip"
+msgstr "默认：每次层级选择变化时，VRCFuryHideGizmoUnlessSelected.OnSelectionChanged 都会对每个隐藏 Gizmo 组件运行，重新创建 Selection.gameObjects 并逐个调用 Contains，即使显示状态未变也会重写组件 hideFlags。\n勾选后：改用 Selection.Contains，并为每个组件缓存上次显示/隐藏状态，只在状态变化时更新 hideFlags；禁用时重置缓存。\n影响：在包含大量 VRCFury 生成隐藏 Gizmo 组件的场景中切换选择更快；Gizmo 显示与层级隐藏行为完全相同。"
+
+msgid "label.vrcfury_disabler.optimize_blendshape_names"
+msgstr "优化 BlendShape 名称列表"
+
+msgid "label.vrcfury_disabler.optimize_blendshape_names:tooltip"
+msgstr "默认：RendererExtensions.GetBlendshapeNames 每次查询渲染器的 BlendShape 时，都会通过 Enumerable.Range、Select 和 ToImmutableHashSet 构建 ImmutableHashSet，分配 LINQ 迭代器和不可变集合。\n勾选后：直接从网格的 BlendShape 索引填充预分配大小的 HashSet，没有网格时返回空集合。\n影响：BlendShape 较多的网格在进行链接、描述符分离和面部追踪扫描时更快；返回的名称与查询结果完全相同。"

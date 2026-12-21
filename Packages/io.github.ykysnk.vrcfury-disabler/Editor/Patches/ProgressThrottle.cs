@@ -1,15 +1,5 @@
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Reflection;
-using System.Reflection.Emit;
-using HarmonyLib;
-using io.github.ykysnk.utils;
-using io.github.ykysnk.utils.Editor.Patches;
-using io.github.ykysnk.utils.NonUdon;
-using JetBrains.Annotations;
-using UnityEditor;
-using UnityEngine;
 
 namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {

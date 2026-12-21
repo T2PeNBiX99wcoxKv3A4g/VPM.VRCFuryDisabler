@@ -61,6 +61,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
             Run(VRCFuryBuilderPatch.Instance);
             Run(ApplyVrcfuryHookPatch.Instance);
             Run(FixMasksServicePatch.Instance);
+            Run(MenuManagerPatch.Instance);
             Run(AnimationSafeRenamePatch.Instance);
             Run(PrefabOverrideRevertPatch.Instance);
             Run(RemoveExtraDescriptorsPatch.Instance);
@@ -87,10 +88,11 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
             Run(TrackingConflictResolverPatch.Instance);
             Run(FinalizeMenuPatch.Instance);
             Run(FixAnimatedPhysbonesPatch.Instance);
+            Run(RendererExtensionsPatch.Instance);
             Run(FixParticleSystemsPatch.Instance);
             Run(FixAudioPatch.Instance);
             Run(FixMenuIconTexturesPatch.Instance);
-            Run(FixMenuDupFolderPatch.Instance);
+            Run(VRCFuryAssetDatabasePatch.Instance);
             Run(FixMipmapStreamingPatch.Instance);
             Run(AddDebugParameterPatch.Instance);
             Run(HideAnnoyingGizmosPatch.Instance);
@@ -110,6 +112,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
             Run(AvatarBindingStateServicePatch.Instance);
             Run(OptimizeProgressUpdatesPatch.Instance);
             Run(OptimizeGetComponentPatch.Instance);
+            Run(VRCFuryHideGizmoUnlessSelectedPatch.Instance);
             Run(OptimizeShaderPropertyCachePatch.Instance);
             Run(OptimizePreSaveVerifierPatch.Instance);
         }

@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using io.github.ykysnk.utils.Editor;
 using JetBrains.Annotations;
 using UnityEditor;
-using UnityEngine.UIElements;
 
 namespace io.github.ykysnk.VRCFuryDisabler.Editor
 {

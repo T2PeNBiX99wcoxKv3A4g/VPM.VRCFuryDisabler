@@ -356,3 +356,27 @@ msgstr "Optimize pre-save verification"
 
 msgid "label.vrcfury_disabler.optimize_presave_verifier:tooltip"
 msgstr "Native: whenever assets are saved, VRCFury checks every saved path for broken VRCFury components, opening scenes/prefabs and calling LoadAllAssetsAtPath even on generated controllers, clips, and other temporary build outputs under Packages/com.vrcfury.temp.\nChecked: paths under Packages/com.vrcfury.temp/ are skipped during this pre-save scan, while every user scene, prefab, and asset is still checked normally.\nImpact: faster asset saves and build flushes on large generated assets; broken user components are still blocked from saving, and temporary generated assets are not user-editable VRCFury components anyway."
+
+msgid "label.vrcfury_disabler.optimize_menu_path_split"
+msgstr "Optimize menu path splitting"
+
+msgid "label.vrcfury_disabler.optimize_menu_path_split:tooltip"
+msgstr "Native: MenuManager.SplitPath runs Regex.Split and a LINQ Select/ToArray chain every time VRCFury looks up or edits a menu path, allocating regex and iterator overhead for each path.\nChecked: a single manual scan splits on unescaped slashes and unescapes escaped slashes with the same empty and trailing segment behavior.\nImpact: faster menu creation, moves, and lookups on large menus; resulting paths, escaped slash names, and menu layout are identical."
+
+msgid "label.vrcfury_disabler.optimize_asset_filename"
+msgstr "Optimize generated asset filenames"
+
+msgid "label.vrcfury_disabler.optimize_asset_filename:tooltip"
+msgstr "Native: when VRCFury saves generated assets, VRCFuryAssetDatabase.MakeFilenameSafe sanitizes each character with repeated string concatenation, reallocating the filename on every character.\nChecked: it builds the same sanitized, length-limited, trimmed filename in a single character buffer before returning it.\nImpact: faster saving when VRCFury writes many generated assets with long names; filenames, truncation, and collision handling are unchanged."
+
+msgid "label.vrcfury_disabler.optimize_gizmo_selection"
+msgstr "Optimize gizmo selection updates"
+
+msgid "label.vrcfury_disabler.optimize_gizmo_selection:tooltip"
+msgstr "Native: on every hierarchy selection change, VRCFuryHideGizmoUnlessSelected.OnSelectionChanged runs for each hide-gizmo component, rebuilds Selection.gameObjects and calls Contains for each one, and rewrites component hide flags even when visibility did not change.\nChecked: it uses Selection.Contains, caches the last shown or hidden state per component, and only updates hide flags when that state changes; disabling resets the cache.\nImpact: faster selection changes in scenes with many VRCFury-generated gizmo-hiding components; gizmo visibility and hierarchy hiding behavior are identical."
+
+msgid "label.vrcfury_disabler.optimize_blendshape_names"
+msgstr "Optimize blendshape name lists"
+
+msgid "label.vrcfury_disabler.optimize_blendshape_names:tooltip"
+msgstr "Native: RendererExtensions.GetBlendshapeNames builds an ImmutableHashSet through Enumerable.Range, Select, and ToImmutableHashSet every time a renderer's blend shapes are queried, allocating LINQ iterators and an immutable set.\nChecked: it fills a pre-sized HashSet directly from the mesh blend shape indices, returning an empty set when no mesh is assigned.\nImpact: faster blend shape linking, descriptor separation, and face-tracking scans on meshes with many blend shapes; returned names and lookup results are identical."

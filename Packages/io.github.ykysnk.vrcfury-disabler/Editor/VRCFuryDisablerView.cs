@@ -26,19 +26,23 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
             var header = tree.Q<VisualElement>("header");
             if (header != null)
             {
-                header.style.display = showTitle ? DisplayStyle.Flex : DisplayStyle.None;
-                var icon = header.Q<Image>("headerIcon");
-                if (icon != null)
+                var headerTitle = header.Q<VisualElement>("headerTitle");
+                if (headerTitle != null)
                 {
-                    var texture = VRCFuryDisablerIcons.Load("vrcfury-disabler");
-                    if (texture == null)
+                    headerTitle.style.display = showTitle ? DisplayStyle.Flex : DisplayStyle.None;
+                    var icon = headerTitle.Q<Image>("headerIcon");
+                    if (icon != null)
                     {
-                        icon.style.display = DisplayStyle.None;
-                    }
-                    else
-                    {
-                        icon.image = texture;
-                        icon.scaleMode = ScaleMode.ScaleToFit;
+                        var texture = VRCFuryDisablerIcons.Load("vrcfury-disabler");
+                        if (texture == null)
+                        {
+                            icon.style.display = DisplayStyle.None;
+                        }
+                        else
+                        {
+                            icon.image = texture;
+                            icon.scaleMode = ScaleMode.ScaleToFit;
+                        }
                     }
                 }
             }
@@ -46,7 +50,11 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
             BuildToggles(tree);
 
             root.UILocalize(false);
-            LocalizationHelper.For(typeof(VRCFuryDisablerView)).SelectLanguageElement(root, 8);
+            var languageSlot = root.Q<VisualElement>("languageSlot");
+            if (languageSlot != null)
+            {
+                languageSlot.Add(LocalizationHelper.For(typeof(VRCFuryDisablerView)).CreateLanguagePicker());
+            }
 
             return tree;
         }

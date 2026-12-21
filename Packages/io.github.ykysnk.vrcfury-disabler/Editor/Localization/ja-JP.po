@@ -356,3 +356,27 @@ msgstr "保存前検証を最適化"
 
 msgid "label.vrcfury_disabler.optimize_presave_verifier:tooltip"
 msgstr "通常：アセットを保存するたびに、VRCFury は保存対象のすべてのパスで壊れた VRCFury コンポーネントを確認し、Packages/com.vrcfury.temp 配下の生成コントローラー・クリップ・その他一時ビルド出力まで LoadAllAssetsAtPath で読み込みます。\n有効時：この保存前スキャンで Packages/com.vrcfury.temp/ 配下のパスだけをスキップし、ユーザーのシーン・プレハブ・アセットはこれまでどおり確認します。\n影響：大きな生成アセットがある場合の保存やビルド時のフラッシュが速くなります。壊れたユーザーコンポーネントの保存ブロックは維持され、一時生成アセットはそもそもユーザー編集の VRCFury コンポーネントではありません。"
+
+msgid "label.vrcfury_disabler.optimize_menu_path_split"
+msgstr "メニューパスの分割を最適化"
+
+msgid "label.vrcfury_disabler.optimize_menu_path_split:tooltip"
+msgstr "ネイティブ：MenuManager.SplitPath は VRCFury がメニューパスを参照・編集するたびに Regex.Split と LINQ の Select/ToArray を実行し、パスごとに正規表現とイテレータの割り当てが発生します。\nチェック時：1 回の手動スキャンでエスケープされていないスラッシュを分割し、エスケープされたスラッシュを解除します。空要素や末尾要素の結果も同じです。\n影響：大きなメニューでの作成・移動・検索が速くなります。生成されるパス、エスケープされたスラッシュ名、メニュー構造は同一です。"
+
+msgid "label.vrcfury_disabler.optimize_asset_filename"
+msgstr "生成アセットのファイル名処理を最適化"
+
+msgid "label.vrcfury_disabler.optimize_asset_filename:tooltip"
+msgstr "ネイティブ：VRCFury が生成アセットを保存する際、VRCFuryAssetDatabase.MakeFilenameSafe は 1 文字ずつ文字列連結でサニタイズするため、文字ごとにファイル名全体を再割り当てします。\nチェック時：同じサニタイズ・長さ制限・前後トリミングを 1 つの文字バッファで組み立てて返します。\n影響：長い名前の生成アセットを多数保存するときに速くなります。ファイル名、切り詰め、重複回避の結果は変わりません。"
+
+msgid "label.vrcfury_disabler.optimize_gizmo_selection"
+msgstr "Gizmo 選択更新を最適化"
+
+msgid "label.vrcfury_disabler.optimize_gizmo_selection:tooltip"
+msgstr "ネイティブ：階層の選択が変わるたび、VRCFuryHideGizmoUnlessSelected.OnSelectionChanged が各 Gizmo 非表示コンポーネントで実行され、Selection.gameObjects を毎回作り直して Contains を呼び、表示状態が変わっていなくても hideFlags を書き換えます。\nチェック時：Selection.Contains を使い、コンポーネントごとに前回の表示/非表示状態をキャッシュして、状態が変わったときだけ hideFlags を更新します。無効化時はキャッシュをリセットします。\n影響：VRCFury が生成した Gizmo 非表示コンポーネントが多いシーンで選択変更が速くなります。Gizmo の表示と階層の非表示動作は同一です。"
+
+msgid "label.vrcfury_disabler.optimize_blendshape_names"
+msgstr "BlendShape 名一覧を最適化"
+
+msgid "label.vrcfury_disabler.optimize_blendshape_names:tooltip"
+msgstr "ネイティブ：RendererExtensions.GetBlendshapeNames はレンダラーの BlendShape を参照するたびに Enumerable.Range、Select、ToImmutableHashSet で ImmutableHashSet を構築し、LINQ イテレータと不変セットを割り当てます。\nチェック時：メッシュの BlendShape インデックスから事前サイズ指定の HashSet に直接追加し、メッシュが未設定なら空のセットを返します。\n影響：BlendShape が多いメッシュのリンク、ディスクリプタ分離、フェイストラッキング走査が速くなります。返される名前と検索結果は同一です。"

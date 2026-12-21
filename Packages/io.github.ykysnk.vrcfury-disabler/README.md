@@ -16,5 +16,7 @@ Currently available:
 - Logic fixes for duplicate avatar debug hashes and literal `.dup.` menu folder names.
 - Independent optimization switches (enabled separately, default off): faster controller name
   deduplication, disabling animation binding debug reports, throttled progress updates, direct
-  type component lookups, shader property cache invalidation limited to shader changes, and
-  skipping temporary VRCFury build outputs during pre-save verification.
+  type component lookups, shader property cache invalidation limited to shader changes, skipping
+  temporary VRCFury build outputs during pre-save verification, faster menu path splitting,
+  single-buffer generated asset filename sanitization, cached gizmo selection updates, and
+  direct blendshape name collection.

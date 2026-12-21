@@ -1,10 +1,12 @@
+#if VRCF_DISABLER_WORLDS
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
-using HarmonyLib;
-using io.github.ykysnk.utils.Editor.Patches;
 using io.github.ykysnk.utils.NonUdon;
 using JetBrains.Annotations;
+#endif
+using HarmonyLib;
+using io.github.ykysnk.utils.Editor.Patches;
 
 namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {

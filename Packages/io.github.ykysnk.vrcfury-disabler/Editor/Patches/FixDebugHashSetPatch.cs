@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Reflection;
-using System.Reflection.Emit;
 using HarmonyLib;
 using io.github.ykysnk.utils;
 using io.github.ykysnk.utils.Editor.Patches;

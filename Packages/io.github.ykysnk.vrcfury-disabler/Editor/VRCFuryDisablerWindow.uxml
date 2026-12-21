@@ -2,8 +2,11 @@
     <Style src="VRCFuryDisablerWindow.uss"/>
     <ui:VisualElement class="vrcf-disabler-root">
         <ui:VisualElement name="header" class="vrcf-disabler-header">
-            <ui:Image name="headerIcon" class="vrcf-disabler-header-icon"/>
-            <ui:Label text="label.vrcfury_disabler.window_title" class="vrcf-disabler-title"/>
+            <ui:VisualElement name="headerTitle" class="vrcf-disabler-header-title">
+                <ui:Image name="headerIcon" class="vrcf-disabler-header-icon"/>
+                <ui:Label text="label.vrcfury_disabler.window_title" class="vrcf-disabler-title"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="languageSlot" class="vrcf-disabler-language"/>
         </ui:VisualElement>
 
         <ui:ScrollView name="scroll" class="vrcf-disabler-scroll">

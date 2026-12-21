@@ -115,5 +115,13 @@
   "label.vrcfury_disabler.optimize_shader_property_cache": "最佳化著色器屬性快取",
   "label.vrcfury_disabler.optimize_shader_property_cache:tooltip": "預設：VRCFury 只要有任何資源被匯入（即使是紋理、模型或腳本）就會清空整個著色器屬性快取，讓所有用到的著色器重新建立屬性表（對 Poiyomi 等有數千個屬性的著色器特別耗時）；刪除或移動著色器則不會處理。\n勾選後：只有匯入、移動或刪除的路徑屬於著色器相關檔（.shader、.hlsl、.hlslinc、.cginc、.shadergraph、.shadersubgraph、.compute）時才會清空快取。\n影響：一般編輯與無關資源匯入時大幅減少快取重建，而著色器變更仍會正確讓快取失效；輸出與著色器查詢結果不變。",
   "label.vrcfury_disabler.optimize_presave_verifier": "最佳化儲存前驗證",
-  "label.vrcfury_disabler.optimize_presave_verifier:tooltip": "預設：每次儲存資源時，VRCFury 會檢查每個要儲存的路徑有沒有損壞的 VRCFury 元件，連 Packages/com.vrcfury.temp 下自動產生的控制器、剪輯與其他暫存建置輸出都會用 LoadAllAssetsAtPath 載入檢查。\n勾選後：儲存前掃描會略過 Packages/com.vrcfury.temp/ 下的路徑，所有使用者的場景、Prefab 與資源仍會照常檢查。\n影響：有大型生成資源時，儲存與建置資源寫入會更快；損壞的使用者元件仍會被阻止儲存，而暫存生成資源本來就不是可讓使用者編輯的 VRCFury 元件。"
+  "label.vrcfury_disabler.optimize_presave_verifier:tooltip": "預設：每次儲存資源時，VRCFury 會檢查每個要儲存的路徑有沒有損壞的 VRCFury 元件，連 Packages/com.vrcfury.temp 下自動產生的控制器、剪輯與其他暫存建置輸出都會用 LoadAllAssetsAtPath 載入檢查。\n勾選後：儲存前掃描會略過 Packages/com.vrcfury.temp/ 下的路徑，所有使用者的場景、Prefab 與資源仍會照常檢查。\n影響：有大型生成資源時，儲存與建置資源寫入會更快；損壞的使用者元件仍會被阻止儲存，而暫存生成資源本來就不是可讓使用者編輯的 VRCFury 元件。",
+  "label.vrcfury_disabler.optimize_menu_path_split": "最佳化選單路徑拆分",
+  "label.vrcfury_disabler.optimize_menu_path_split:tooltip": "預設：MenuManager.SplitPath 每次查找或編輯選單路徑都會執行 Regex.Split 與 LINQ Select/ToArray 鏈，為每條路徑配置正規表示式與迭代器開銷。\n勾選後：改用一次手動掃描依未轉義的斜線拆分，並還原轉義斜線，空段與末端段行為保持一致。\n影響：大型選單的建立、移動與查找更快；產生的路徑、含轉義斜線的名稱以及選單版面完全相同。",
+  "label.vrcfury_disabler.optimize_asset_filename": "最佳化產生資源檔名",
+  "label.vrcfury_disabler.optimize_asset_filename:tooltip": "預設：VRCFury 儲存產生資源時，VRCFuryAssetDatabase.MakeFilenameSafe 會逐字元串接字串來清理檔名，每處理一個字元都會重新配置整個檔名。\n勾選後：改用單一字元緩衝區建構相同的清理、限長與去除首尾空白後的檔名。\n影響：VRCFury 儲存大量長檔名產生資源時更快；檔名、截斷規則與重名處理都不變。",
+  "label.vrcfury_disabler.optimize_gizmo_selection": "最佳化 Gizmo 選擇更新",
+  "label.vrcfury_disabler.optimize_gizmo_selection:tooltip": "預設：每次階層選擇變化時，VRCFuryHideGizmoUnlessSelected.OnSelectionChanged 都會對每個隱藏 Gizmo 元件執行，重新建立 Selection.gameObjects 並逐一呼叫 Contains，即使顯示狀態未變也會重寫元件 hideFlags。\n勾選後：改用 Selection.Contains，並為每個元件快取上次顯示/隱藏狀態，只在狀態變化時更新 hideFlags；停用時重設快取。\n影響：在包含大量 VRCFury 產生隱藏 Gizmo 元件的場景中切換選擇更快；Gizmo 顯示與階層隱藏行為完全相同。",
+  "label.vrcfury_disabler.optimize_blendshape_names": "最佳化 BlendShape 名稱清單",
+  "label.vrcfury_disabler.optimize_blendshape_names:tooltip": "預設：RendererExtensions.GetBlendshapeNames 每次查詢渲染器的 BlendShape 時，都會透過 Enumerable.Range、Select 與 ToImmutableHashSet 建構 ImmutableHashSet，配置 LINQ 迭代器與不可變集合。\n勾選後：直接從網格的 BlendShape 索引填入預先配置大小的 HashSet，沒有網格時傳回空集合。\n影響：BlendShape 較多的網格在進行連結、描述符分離與臉部追蹤掃描時更快；傳回的名稱與查詢結果完全相同。"
 }
