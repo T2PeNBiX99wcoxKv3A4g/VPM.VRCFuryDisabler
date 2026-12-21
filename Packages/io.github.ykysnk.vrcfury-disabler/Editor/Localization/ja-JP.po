@@ -48,6 +48,12 @@ msgstr "Gesture/FX レイヤー移動を無効にする"
 msgid "label.vrcfury_disabler.gesture_fx_layer_move:tooltip"
 msgstr "通常：VRCFury は Gesture と FX コントローラー間の競合を直すため、レイヤーを自動で移動またはコピーし、手のジェスチャーと FX レイヤーを揃えます。\n有効時：その自動移動を完全にスキップし、両方のコントローラーを自分で配置した状態のままにします。\n影響：フルコントローラー統合やトグルレイヤーなど、VRCFury の自動移動・複製に依存している場合、一部のジェスチャーやメニュートグルが動かなくなることがあります。レイヤーを手動で整理してください。"
 
+msgid "label.vrcfury_disabler.fix_gesture_parameter_layers"
+msgstr "Gesture パラメータを使うレイヤーを Gesture に保持"
+
+msgid "label.vrcfury_disabler.fix_gesture_parameter_layers:tooltip"
+msgstr "ネイティブ：FixGestureFxConflict はクリップの binding タイプ（Muscle・AAP・FX）だけを見るため、FX プロパティのみを動かす Gesture レイヤーは、transition・BlendTree・state パラメータ・Parameter Driver が Gesture controller のパラメータに依存していても FX に誤配置されたレイヤーとみなされ、丸ごと FX に移動されます。\nチェック時：移動前にレイヤーが参照するすべてのパラメータも確認し、Gesture controller で宣言されたパラメータを参照している場合は Gesture と FX の両方に保持します。パラメータ処理と behaviour は Gesture に、FX binding は FX に残します。\n影響：Gesture のパラメータを参照・変更する Gesture レイヤーがパラメータへのアクセスを失わずに Gesture で動作し続けます。本当に FX 専用のレイヤーは従来どおり FX に移動します。"
+
 msgid "label.vrcfury_disabler.mask_base_fix"
 msgstr "マスクとベースレイヤーの自動修正を無効にする"
 

@@ -72,6 +72,11 @@ MonoBehaviour:
     tooltip: "Native: VRCFury automatically fixes Gesture/FX conflicts by moving or copying layers between the Gesture and FX controllers so hand gestures and FX layers stay together.\nChecked: that automatic move is skipped and both controllers keep the layers exactly where you put them.\nImpact: if your setup relies on VRCFury relocating or duplicating layers (for example, merged full controllers or toggle layers), some gestures or menu toggles may stop working and you must arrange the layers manually."
     useTooltip: 1
     tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.fix_gesture_parameter_layers
+    translate: "Keep Gesture parameter layers in Gesture"
+    tooltip: "Native: FixGestureFxConflict only checks clip binding types (Muscle, AAP, or FX), so a Gesture layer whose clips only touch FX properties is treated as a misplaced FX layer and moved entirely to FX even if its transitions, blend trees, state parameters, or Parameter Drivers rely on parameters declared in the Gesture controller.\nChecked: before moving such a layer, every parameter referenced by the layer is inspected too; if it uses a parameter declared on the Gesture controller, the layer is kept in both Gesture and FX, with parameter logic and behaviours kept in Gesture and FX bindings kept in FX.\nImpact: Gesture layers that read or modify Gesture controller parameters keep working in Gesture instead of losing access to those parameters, while true FX-only layers are still moved normally; only layers that depend on Gesture-declared parameters stay in both controllers."
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.mask_base_fix
     translate: "Disable mask and base layer auto-fix"
     tooltip: "Native: VRCFury normalizes controller masks and inserts a base layer with the proper mask so merged layers and toggles blend correctly.\nChecked: mask cleanup and base-layer insertion are skipped.\nImpact: controllers stay exactly as authored, but layers merged by VRCFury may inherit the wrong mask or overwrite base animation unless you already provide a correct base layer and masks yourself."

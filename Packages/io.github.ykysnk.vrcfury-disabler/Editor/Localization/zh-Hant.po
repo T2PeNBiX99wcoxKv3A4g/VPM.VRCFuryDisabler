@@ -48,6 +48,12 @@ msgstr "禁用 Gesture/FX 圖層搬移邏輯"
 msgid "label.vrcfury_disabler.gesture_fx_layer_move:tooltip"
 msgstr "預設：VRCFury 會自動修正 Gesture 與 FX 控制器的衝突，在兩者之間搬移或複製圖層，讓手勢與 FX 圖層一起運作。\n勾選後：完全略過這項自動搬移，兩個控制器裡的圖層會保持你原本放置的位置。\n影響：如果你的設定依賴 VRCFury 自動搬移或複製圖層（例如合併完整控制器、Toggle 圖層），部分手勢或選單開關可能失效，需要自己手動整理圖層。"
 
+msgid "label.vrcfury_disabler.fix_gesture_parameter_layers"
+msgstr "保留使用 Gesture 參數的圖層"
+
+msgid "label.vrcfury_disabler.fix_gesture_parameter_layers:tooltip"
+msgstr "預設：FixGestureFxConflict 只檢查動畫剪輯的綁定類型（Muscle、AAP、FX），因此只操作 FX 屬性的 Gesture 圖層會被當成放錯位置的 FX 圖層並整段移到 FX，即使它的 transition、混合樹、狀態參數或 Parameter Driver 依賴 Gesture 控制器中宣告的參數。\n勾選後：移動前也會檢查圖層引用的所有參數；如果引用了 Gesture 控制器宣告的參數，就把圖層同時保留在 Gesture 與 FX，參數邏輯與行為保留在 Gesture，FX 綁定保留在 FX。\n影響：讀取或修改 Gesture 控制器參數的 Gesture 圖層可以繼續在 Gesture 正常運作，不會失去對參數的存取；真正只屬於 FX 的圖層仍照常移動，只有依賴 Gesture 宣告參數的圖層會同時保留在兩邊。"
+
 msgid "label.vrcfury_disabler.mask_base_fix"
 msgstr "禁用遮罩與基礎圖層自動修正邏輯"
 

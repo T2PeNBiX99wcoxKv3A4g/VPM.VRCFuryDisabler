@@ -13,6 +13,8 @@
   "label.vrcfury_disabler.group.hooks": "自动升级与钩子",
   "label.vrcfury_disabler.gesture_fx_layer_move": "禁用 Gesture/FX 图层移动逻辑",
   "label.vrcfury_disabler.gesture_fx_layer_move:tooltip": "默认：VRCFury 会自动修正 Gesture 与 FX 控制器的冲突，在两者之间搬移或复制图层，让手势与 FX 图层一起运作。\n勾选后：完全跳过这项自动搬移，两个控制器里的图层会保持你原本放置的位置。\n影响：如果你的设置依赖 VRCFury 自动搬移或复制图层（例如合并完整控制器、Toggle 图层），部分手势或选单开关可能失效，需要自己手动整理图层。",
+  "label.vrcfury_disabler.fix_gesture_parameter_layers": "保留使用 Gesture 参数的图层",
+  "label.vrcfury_disabler.fix_gesture_parameter_layers:tooltip": "默认：FixGestureFxConflict 只检查动画剪辑的绑定类型（Muscle、AAP、FX），因此只操作 FX 属性的 Gesture 图层会被当成放错位置的 FX 图层并整体移到 FX，即使它的 transition、混合树、状态参数或 Parameter Driver 依赖 Gesture 控制器中声明的参数。\n勾选后：移动前也会检查图层引用的所有参数；如果引用了 Gesture 控制器声明的参数，就把图层同时保留在 Gesture 与 FX，参数逻辑和行为保留在 Gesture，FX 绑定保留在 FX。\n影响：读取或修改 Gesture 控制器参数的 Gesture 图层可以继续在 Gesture 正常工作，不会失去对参数的访问；真正只属于 FX 的图层仍照常移动，只有依赖 Gesture 声明参数的图层会同时保留在两边。",
   "label.vrcfury_disabler.mask_base_fix": "禁用遮罩与基础图层自动修正逻辑",
   "label.vrcfury_disabler.mask_base_fix:tooltip": "默认：VRCFury 会整理控制器遮罩，并插入带有正确遮罩的基础图层，让合并后的图层与开关正确混合。\n勾选后：跳过遮罩清理与基础图层插入。\n影响：控制器会保持你原本设定的样子，但如果你没有自己准备好正确的基础图层与遮罩，VRCFury 合并进来的图层可能继承错误遮罩，或覆盖掉基础动画。",
   "label.vrcfury_disabler.animation_safe_rename": "禁用物件自动重命名逻辑",

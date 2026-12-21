@@ -35,6 +35,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
 
         internal const string IdProgressWindowRewrite = "progress-window-rewrite";
         internal const string IdGestureFxLayerMove = "gesture_fx_layer_move";
+        internal const string IdFixGestureParameterLayers = "fix_gesture_parameter_layers";
         internal const string IdMaskBaseFix = "mask_base_fix";
         internal const string IdAnimationSafeRename = "animation_safe_rename";
         internal const string IdPrefabOverrideRevert = "prefab_override_revert";
@@ -100,6 +101,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
         {
             new(IdProgressWindowRewrite, "label.vrcfury_disabler.progress_window_rewrite", GroupWindow),
             new(IdGestureFxLayerMove, "label.vrcfury_disabler.gesture_fx_layer_move", GroupAvatar),
+            new(IdFixGestureParameterLayers, "label.vrcfury_disabler.fix_gesture_parameter_layers", GroupAvatar),
             new(IdMaskBaseFix, "label.vrcfury_disabler.mask_base_fix", GroupAvatar),
             new(IdAnimationSafeRename, "label.vrcfury_disabler.animation_safe_rename", GroupAvatar),
             new(IdPrefabOverrideRevert, "label.vrcfury_disabler.prefab_override_revert", GroupAvatar),
