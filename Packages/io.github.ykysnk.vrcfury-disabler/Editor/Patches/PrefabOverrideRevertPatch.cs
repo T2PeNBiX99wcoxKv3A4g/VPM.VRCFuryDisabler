@@ -8,6 +8,10 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
     internal sealed class PrefabOverrideRevertPatch : Patch<PrefabOverrideRevertPatch>
     {
+        private static readonly MethodInfo? TargetMethodInfo =
+            ReflectionUtils.FindMethod(
+                ReflectionUtils.FindType("VF.Builder.VRCFPrefabFixer"), "Fix");
+
         public override bool Enabled => VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdPrefabOverrideRevert);
 
         protected override void Execute(Harmony harmony)
@@ -18,8 +22,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private sealed class SkipPrefabOverrideRevert : PatchMethod<SkipPrefabOverrideRevert>
         {
-            public override MethodInfo? TargetMethod => ReflectionUtils.FindMethod(
-                ReflectionUtils.FindType("VF.Builder.VRCFPrefabFixer"), "Fix");
+            public override MethodInfo? TargetMethod => TargetMethodInfo;
 
             private static bool Prefix() => false;
         }

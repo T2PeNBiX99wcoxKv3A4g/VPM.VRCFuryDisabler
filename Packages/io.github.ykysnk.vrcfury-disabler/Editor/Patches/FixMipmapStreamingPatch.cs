@@ -8,6 +8,10 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
     internal sealed class FixMipmapStreamingPatch : Patch<FixMipmapStreamingPatch>
     {
+        private static readonly MethodInfo? TargetMethodInfo =
+            ReflectionUtils.FindMethod(
+                ReflectionUtils.FindType("VF.Service.FixMipmapStreamingService"), "Apply");
+
         public override bool Enabled => VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdFixMipmapStreaming);
 
         protected override void Execute(Harmony harmony)
@@ -18,8 +22,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private sealed class SkipFixMipmapStreaming : PatchMethod<SkipFixMipmapStreaming>
         {
-            public override MethodInfo? TargetMethod => ReflectionUtils.FindMethod(
-                ReflectionUtils.FindType("VF.Service.FixMipmapStreamingService"), "Apply");
+            public override MethodInfo? TargetMethod => TargetMethodInfo;
 
             private static bool Prefix() => false;
         }

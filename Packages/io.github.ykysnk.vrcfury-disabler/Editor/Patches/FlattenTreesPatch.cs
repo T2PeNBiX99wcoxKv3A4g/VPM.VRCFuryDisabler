@@ -8,6 +8,10 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
     internal sealed class FlattenTreesPatch : Patch<FlattenTreesPatch>
     {
+        private static readonly MethodInfo? TargetMethodInfo =
+            ReflectionUtils.FindMethod(
+                ReflectionUtils.FindType("VF.Service.TreeFlatteningService"), "Optimize");
+
         public override bool Enabled => VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdFlattenTrees);
 
         protected override void Execute(Harmony harmony)
@@ -18,8 +22,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private sealed class SkipFlattenTrees : PatchMethod<SkipFlattenTrees>
         {
-            public override MethodInfo? TargetMethod => ReflectionUtils.FindMethod(
-                ReflectionUtils.FindType("VF.Service.TreeFlatteningService"), "Optimize");
+            public override MethodInfo? TargetMethod => TargetMethodInfo;
 
             private static bool Prefix() => false;
         }

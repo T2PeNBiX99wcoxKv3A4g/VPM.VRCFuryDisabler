@@ -8,6 +8,10 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
     internal sealed class RemoveExtraDescriptorsPatch : Patch<RemoveExtraDescriptorsPatch>
     {
+        private static readonly MethodInfo? TargetMethodInfo =
+            ReflectionUtils.FindMethod(
+                ReflectionUtils.FindType("VF.Service.RemoveExtraDescriptorsService"), "Apply");
+
         public override bool Enabled => VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdRemoveExtraDescriptors);
 
         protected override void Execute(Harmony harmony)
@@ -18,8 +22,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private sealed class SkipRemoveExtraDescriptors : PatchMethod<SkipRemoveExtraDescriptors>
         {
-            public override MethodInfo? TargetMethod => ReflectionUtils.FindMethod(
-                ReflectionUtils.FindType("VF.Service.RemoveExtraDescriptorsService"), "Apply");
+            public override MethodInfo? TargetMethod => TargetMethodInfo;
 
             private static bool Prefix() => false;
         }

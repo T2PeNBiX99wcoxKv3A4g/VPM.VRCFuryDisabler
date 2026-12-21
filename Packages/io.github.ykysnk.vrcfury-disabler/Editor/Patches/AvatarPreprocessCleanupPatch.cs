@@ -8,6 +8,10 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
     internal sealed class AvatarPreprocessCleanupPatch : Patch<AvatarPreprocessCleanupPatch>
     {
+        private static readonly MethodInfo? TargetMethodInfo =
+            ReflectionUtils.FindMethod(
+                ReflectionUtils.FindType("VF.Service.CleanTmpDirService"), "Cleanup");
+
         public override bool Enabled => VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdAvatarPreprocessCleanup);
 
         protected override void Execute(Harmony harmony)
@@ -18,8 +22,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private sealed class SkipAvatarPreprocessCleanup : PatchMethod<SkipAvatarPreprocessCleanup>
         {
-            public override MethodInfo? TargetMethod => ReflectionUtils.FindMethod(
-                ReflectionUtils.FindType("VF.Service.CleanTmpDirService"), "Cleanup");
+            public override MethodInfo? TargetMethod => TargetMethodInfo;
 
             private static bool Prefix() => false;
         }

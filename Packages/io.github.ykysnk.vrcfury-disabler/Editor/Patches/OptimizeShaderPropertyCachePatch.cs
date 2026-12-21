@@ -13,6 +13,18 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
     internal sealed class OptimizeShaderPropertyCachePatch : Patch<OptimizeShaderPropertyCachePatch>
     {
+        private static readonly Type? ShaderExtensionsType =
+            ReflectionUtils.FindType("VF.Utils.ShaderExtensions");
+
+        private static readonly Type? PostprocessorType = ShaderExtensionsType?.GetNestedType(
+            "ShaderAssetPostprocessor", BindingFlags.Public | BindingFlags.NonPublic);
+
+        private static readonly FieldInfo? CacheField = ShaderExtensionsType?.GetField(
+            "ShaderProperties", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+
+        private static readonly MethodInfo? OnPostprocessAllAssetsMethod = PostprocessorType?.GetMethod(
+            "OnPostprocessAllAssets", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+
         public override bool Enabled =>
             VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdOptimizeShaderPropertyCache);
 
@@ -24,17 +36,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private sealed class OnPostprocessAllAssets : PatchMethod<OnPostprocessAllAssets>
         {
-            private static readonly Type? ShaderExtensionsType =
-                ReflectionUtils.FindType("VF.Utils.ShaderExtensions");
-
-            private static readonly Type? PostprocessorType = ShaderExtensionsType?.GetNestedType(
-                "ShaderAssetPostprocessor", BindingFlags.Public | BindingFlags.NonPublic);
-
-            private static readonly FieldInfo? CacheField = ShaderExtensionsType?.GetField(
-                "ShaderProperties", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-
-            public override MethodInfo? TargetMethod => PostprocessorType?.GetMethod(
-                "OnPostprocessAllAssets", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            public override MethodInfo? TargetMethod => OnPostprocessAllAssetsMethod;
 
             private static bool Prefix(
                 string[] importedAssets,

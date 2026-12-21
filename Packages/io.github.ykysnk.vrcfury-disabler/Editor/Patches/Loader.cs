@@ -7,7 +7,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
     /// <summary>
     ///     Loads every patch group of the package. Each group is a <see cref="Patch{T}" /> in its own file and
-    ///     exposes its switch through its own <see cref="Patch{T}.Enabled" /> property.
+    ///     exposes its switch or switches through its own <see cref="Patch{T}.Enabled" /> property.
     /// </summary>
     internal sealed class Loader : PatchLoader<Loader>
     {
@@ -58,7 +58,8 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 
         private void RunAll()
         {
-            Run(ProgressWindowRewritePatch.Instance);
+            Run(VRCFuryBuilderPatch.Instance);
+            Run(ApplyVrcfuryHookPatch.Instance);
             Run(FixMasksServicePatch.Instance);
             Run(AnimationSafeRenamePatch.Instance);
             Run(PrefabOverrideRevertPatch.Instance);
@@ -105,7 +106,8 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
             Run(PlaymodeSettingsPatch.Instance);
             Run(KeepEditorOnlyLongerPatch.Instance);
             Run(MakeControllerNamesUniqueServicePatch.Instance);
-            Run(DisableAnimationBindingReportPatch.Instance);
+            Run(AnimationBindingReportServicePatch.Instance);
+            Run(AvatarBindingStateServicePatch.Instance);
             Run(OptimizeProgressUpdatesPatch.Instance);
             Run(OptimizeGetComponentPatch.Instance);
             Run(OptimizeShaderPropertyCachePatch.Instance);

@@ -13,6 +13,11 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
     internal sealed class OptimizePreSaveVerifierPatch : Patch<OptimizePreSaveVerifierPatch>
     {
+        private static readonly MethodInfo? OnWillSaveAssetsMethod =
+            ReflectionUtils.FindType("VF.PreSaveVerifier")?.GetMethod(
+                "OnWillSaveAssets",
+                BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+
         public override bool Enabled =>
             VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdOptimizePreSaveVerifier);
 
@@ -26,9 +31,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         {
             private const string TempPrefix = "Packages/com.vrcfury.temp/";
 
-            public override MethodInfo? TargetMethod => ReflectionUtils.FindType("VF.PreSaveVerifier")?.GetMethod(
-                "OnWillSaveAssets",
-                BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            public override MethodInfo? TargetMethod => OnWillSaveAssetsMethod;
 
             private static void Prefix(ref string[] paths)
             {

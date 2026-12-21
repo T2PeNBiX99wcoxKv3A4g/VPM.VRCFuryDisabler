@@ -10,6 +10,10 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
     internal sealed class FixWriteDefaultsPatch : Patch<FixWriteDefaultsPatch>
     {
+        private static readonly MethodInfo? TargetMethodInfo =
+            ReflectionUtils.FindMethod(
+                ReflectionUtils.FindType("VF.Service.FixWriteDefaultsService"), "DetermineWriteDefaultsStrategy");
+
         public override bool Enabled =>
             VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdFixWriteDefaults);
 
@@ -24,8 +28,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
             private const BindingFlags InstanceFlags =
                 BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 
-            public override MethodInfo? TargetMethod => ReflectionUtils.FindMethod(
-                ReflectionUtils.FindType("VF.Service.FixWriteDefaultsService"), "DetermineWriteDefaultsStrategy");
+            public override MethodInfo? TargetMethod => TargetMethodInfo;
 
             private static bool Prefix(object __instance)
             {

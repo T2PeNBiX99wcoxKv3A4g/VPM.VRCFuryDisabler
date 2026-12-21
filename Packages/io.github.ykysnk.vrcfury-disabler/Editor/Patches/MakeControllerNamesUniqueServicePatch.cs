@@ -17,6 +17,18 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
     /// </summary>
     internal sealed class MakeControllerNamesUniqueServicePatch : Patch<MakeControllerNamesUniqueServicePatch>
     {
+        private static readonly Type? TargetType =
+            ReflectionUtils.FindType("VF.Service.MakeControllerNamesUniqueService");
+
+        private static readonly MethodInfo? ApplyMethod =
+            ReflectionUtils.FindMethod(TargetType, "Apply");
+
+        private static readonly MethodInfo? LayerNameDedupMethod =
+            Resolve("MakeLayerNamesUnique", "VFController");
+
+        private static readonly MethodInfo? StateNameDedupMethod =
+            Resolve("MakeStateNamesUnique", "VFStateMachine");
+
         public override bool Enabled =>
             VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdUniqueControllerNames)
             || VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdOptimizeControllerNameDedup);
@@ -27,7 +39,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         }
 
         private static MethodInfo? Resolve(string methodName, string parameterTypeName) =>
-            ReflectionUtils.FindType("VF.Service.MakeControllerNamesUniqueService")?
+            TargetType?
                 .GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)
                 .FirstOrDefault(method => method.Name == methodName
                                           && method.GetParameters().Length == 1
@@ -126,8 +138,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
             public override bool Enabled =>
                 VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdUniqueControllerNames);
 
-            public override MethodInfo? TargetMethod =>
-                ReflectionUtils.FindMethod(ReflectionUtils.FindType("VF.Service.MakeControllerNamesUniqueService"), "Apply");
+            public override MethodInfo? TargetMethod => ApplyMethod;
 
             private static bool Prefix() => false;
         }
@@ -138,7 +149,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
             public override bool Enabled =>
                 VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdOptimizeControllerNameDedup);
 
-            public override MethodInfo? TargetMethod => Resolve("MakeLayerNamesUnique", "VFController");
+            public override MethodInfo? TargetMethod => LayerNameDedupMethod;
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) =>
                 NameDedupOptimizer.Transpiler(instructions);
@@ -150,7 +161,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
             public override bool Enabled =>
                 VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdOptimizeControllerNameDedup);
 
-            public override MethodInfo? TargetMethod => Resolve("MakeStateNamesUnique", "VFStateMachine");
+            public override MethodInfo? TargetMethod => StateNameDedupMethod;
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) =>
                 NameDedupOptimizer.Transpiler(instructions);

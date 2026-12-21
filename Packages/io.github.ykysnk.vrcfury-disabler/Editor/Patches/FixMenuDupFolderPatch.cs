@@ -13,6 +13,8 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
     internal sealed class FixMenuDupFolderPatch : Patch<FixMenuDupFolderPatch>
     {
+        private static readonly MethodInfo? GetSubmenuMethod = FindGetSubmenuMethod();
+
         public override bool Enabled => VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdFixMenuDupFolder);
 
         protected override void Execute(Harmony harmony)
@@ -20,10 +22,25 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
             // The nested patch method does the work.
         }
 
+        private static MethodInfo? FindGetSubmenuMethod()
+        {
+            var type = ReflectionUtils.FindType("VF.Utils.MenuManager");
+            if (type == null) return null;
+            foreach (var method in type.GetMethods(BindingFlags.Instance | BindingFlags.Public |
+                                                   BindingFlags.NonPublic))
+            {
+                if (method.Name != "GetSubmenu") continue;
+                var parameters = method.GetParameters();
+                if (parameters.Length == 2 && parameters[0].ParameterType == typeof(IList<string>))
+                    return method;
+            }
+            return null;
+        }
+
         [UsedImplicitly]
         private sealed class GetSubmenu : PatchMethod<GetSubmenu>
         {
-            public override MethodInfo? TargetMethod => FindGetSubmenuMethod();
+            public override MethodInfo? TargetMethod => GetSubmenuMethod;
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
@@ -47,21 +64,6 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
                     }
                     yield return code;
                 }
-            }
-
-            private static MethodInfo? FindGetSubmenuMethod()
-            {
-                var type = ReflectionUtils.FindType("VF.Utils.MenuManager");
-                if (type == null) return null;
-                foreach (var method in type.GetMethods(BindingFlags.Instance | BindingFlags.Public |
-                                                       BindingFlags.NonPublic))
-                {
-                    if (method.Name != "GetSubmenu") continue;
-                    var parameters = method.GetParameters();
-                    if (parameters.Length == 2 && parameters[0].ParameterType == typeof(IList<string>))
-                        return method;
-                }
-                return null;
             }
 
             private static class MenuDupFix

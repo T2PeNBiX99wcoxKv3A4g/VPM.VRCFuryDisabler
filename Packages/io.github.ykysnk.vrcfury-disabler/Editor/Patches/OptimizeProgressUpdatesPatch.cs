@@ -13,6 +13,9 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
     internal sealed class OptimizeProgressUpdatesPatch : Patch<OptimizeProgressUpdatesPatch>
     {
+        private static readonly MethodInfo? ProgressMethod =
+            ReflectionUtils.FindMethod(ReflectionUtils.FindType("VF.VRCFProgressWindow"), "Progress");
+
         public override bool Enabled =>
             VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdOptimizeProgressUpdates);
 
@@ -24,8 +27,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private sealed class ThrottleProgressWindowUpdates : PatchMethod<ThrottleProgressWindowUpdates>
         {
-            public override MethodInfo? TargetMethod => ReflectionUtils.FindMethod(
-                ReflectionUtils.FindType("VF.VRCFProgressWindow"), "Progress");
+            public override MethodInfo? TargetMethod => ProgressMethod;
 
             private static bool Prefix(object __instance, float current)
             {

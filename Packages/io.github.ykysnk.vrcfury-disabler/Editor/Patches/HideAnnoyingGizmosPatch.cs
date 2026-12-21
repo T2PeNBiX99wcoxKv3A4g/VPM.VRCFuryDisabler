@@ -8,6 +8,15 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
     internal sealed class HideAnnoyingGizmosPatch : Patch<HideAnnoyingGizmosPatch>
     {
+        private static readonly System.Type? TargetType =
+            ReflectionUtils.FindType("VF.Service.HideAnnoyingGizmosService");
+
+        private static readonly MethodInfo? CollectExistingComponentsMethod =
+            ReflectionUtils.FindMethod(TargetType, "CollectExistingComponents");
+
+        private static readonly MethodInfo? HideAddedComponentsMethod =
+            ReflectionUtils.FindMethod(TargetType, "HideAddedComponents");
+
         public override bool Enabled => VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdHideAnnoyingGizmos);
 
         protected override void Execute(Harmony harmony)
@@ -18,8 +27,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private sealed class SkipHideAnnoyingGizmosCollectExistingComponents : PatchMethod<SkipHideAnnoyingGizmosCollectExistingComponents>
         {
-            public override MethodInfo? TargetMethod => ReflectionUtils.FindMethod(
-                ReflectionUtils.FindType("VF.Service.HideAnnoyingGizmosService"), "CollectExistingComponents");
+            public override MethodInfo? TargetMethod => CollectExistingComponentsMethod;
 
             private static bool Prefix() => false;
         }
@@ -27,8 +35,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private sealed class SkipHideAnnoyingGizmosHideAddedComponents : PatchMethod<SkipHideAnnoyingGizmosHideAddedComponents>
         {
-            public override MethodInfo? TargetMethod => ReflectionUtils.FindMethod(
-                ReflectionUtils.FindType("VF.Service.HideAnnoyingGizmosService"), "HideAddedComponents");
+            public override MethodInfo? TargetMethod => HideAddedComponentsMethod;
 
             private static bool Prefix() => false;
         }

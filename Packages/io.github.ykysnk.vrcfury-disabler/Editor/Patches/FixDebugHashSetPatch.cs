@@ -13,6 +13,10 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
     internal sealed class FixDebugHashSetPatch : Patch<FixDebugHashSetPatch>
     {
+        private static readonly MethodInfo? RebuildDebugHashesMethod =
+            ReflectionUtils.FindMethod(
+                ReflectionUtils.FindType("VF.Service.FinalizeAvatarDescriptorService"), "RebuildDebugHashes");
+
         public override bool Enabled => VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdFixDebugHashSet);
 
         protected override void Execute(Harmony harmony)
@@ -23,8 +27,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private sealed class RebuildDebugHashes : PatchMethod<RebuildDebugHashes>
         {
-            public override MethodInfo? TargetMethod =>
-                ReflectionUtils.FindMethod(ReflectionUtils.FindType("VF.Service.FinalizeAvatarDescriptorService"), "RebuildDebugHashes");
+            public override MethodInfo? TargetMethod => RebuildDebugHashesMethod;
 
             private static bool Prefix(object __0)
             {

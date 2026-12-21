@@ -11,6 +11,15 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
     /// </summary>
     internal sealed class FixMasksServicePatch : Patch<FixMasksServicePatch>
     {
+        private static readonly System.Type? TargetType =
+            ReflectionUtils.FindType("VF.Service.FixMasksService");
+
+        private static readonly MethodInfo? FixGestureFxConflictMethod =
+            ReflectionUtils.FindMethod(TargetType, "FixGestureFxConflict");
+
+        private static readonly MethodInfo? FixMasksMethod =
+            ReflectionUtils.FindMethod(TargetType, "FixMasks");
+
         public override bool Enabled =>
             VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdGestureFxLayerMove)
             || VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdMaskBaseFix);
@@ -26,8 +35,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
             public override bool Enabled =>
                 VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdGestureFxLayerMove);
 
-            public override MethodInfo? TargetMethod =>
-                ReflectionUtils.FindMethod(ReflectionUtils.FindType("VF.Service.FixMasksService"), "FixGestureFxConflict");
+            public override MethodInfo? TargetMethod => FixGestureFxConflictMethod;
 
             private static bool Prefix() => false;
         }
@@ -38,8 +46,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
             public override bool Enabled =>
                 VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdMaskBaseFix);
 
-            public override MethodInfo? TargetMethod =>
-                ReflectionUtils.FindMethod(ReflectionUtils.FindType("VF.Service.FixMasksService"), "FixMasks");
+            public override MethodInfo? TargetMethod => FixMasksMethod;
 
             private static bool Prefix() => false;
         }

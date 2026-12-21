@@ -13,6 +13,13 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
     internal sealed class OptimizeGetComponentPatch : Patch<OptimizeGetComponentPatch>
     {
+        private static readonly Type? VFGameObjectType = ReflectionUtils.FindType("VF.Utils.VFGameObject");
+
+        private static readonly FieldInfo? GameObjectField = VFGameObjectType?.GetField(
+            "_gameObject", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+
+        private static readonly MethodInfo? GetComponentMethod = FindGetComponentMethod();
+
         public override bool Enabled =>
             VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdOptimizeGetComponent);
 
@@ -21,30 +28,24 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
             // The nested patch method does the work.
         }
 
+        private static MethodInfo? FindGetComponentMethod()
+        {
+            if (VFGameObjectType == null) return null;
+            foreach (var method in VFGameObjectType.GetMethods(BindingFlags.Instance | BindingFlags.Public |
+                                                               BindingFlags.NonPublic))
+            {
+                if (method.Name != "GetComponent" || method.IsGenericMethod) continue;
+                var parameters = method.GetParameters();
+                if (parameters.Length == 1 && parameters[0].ParameterType == typeof(Type))
+                    return method;
+            }
+            return null;
+        }
+
         [UsedImplicitly]
         private sealed class GetComponent : PatchMethod<GetComponent>
         {
-            private static readonly Type? VFGameObjectType = ReflectionUtils.FindType("VF.Utils.VFGameObject");
-            private static readonly FieldInfo? GameObjectField = VFGameObjectType?.GetField(
-                "_gameObject", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-
-            public override MethodInfo? TargetMethod
-            {
-                get
-                {
-                    var type = ReflectionUtils.FindType("VF.Utils.VFGameObject");
-                    if (type == null) return null;
-                    foreach (var method in type.GetMethods(BindingFlags.Instance | BindingFlags.Public |
-                                                            BindingFlags.NonPublic))
-                    {
-                        if (method.Name != "GetComponent" || method.IsGenericMethod) continue;
-                        var parameters = method.GetParameters();
-                        if (parameters.Length == 1 && parameters[0].ParameterType == typeof(Type))
-                            return method;
-                    }
-                    return null;
-                }
-            }
+            public override MethodInfo? TargetMethod => GetComponentMethod;
 
             private static bool Prefix(object __instance, Type t, ref UnityEngine.Component? __result)
             {
