@@ -3,6 +3,7 @@
   "label.language_auto": "Auto",
   "label.language_auto:tooltip": "Select the language automatically from the system language.",
   "label.vrcfury_disabler.window_title": "VRCFury Disabler",
+  "label.vrcfury_disabler.intro_notice": "If you use and enable any feature of VRCFury Disabler, do not report issues to the official VRCFury maintainers. Disable all features before reporting. Every feature can be turned off.",
   "label.vrcfury_disabler.progress_window_rewrite": "Disable VRCFury progress window",
   "label.vrcfury_disabler.progress_window_rewrite:tooltip": "Native: VRCFury opens its own custom progress popup during avatar and world builds and repaints it for each step.\nChecked: that popup is not created; progress is sent to Unity's built-in progress bar and Console log instead, and the bar is cleared when the build ends.\nImpact: avoids custom-window focus, leak, or upload-blocking issues without changing the built result; batch-mode builds stay silent.",
   "label.vrcfury_disabler.progress_window_rewrite_hint": "Removes VRCFury's custom progress window during avatar and world builds. Enable this if the native window leaks or prevents uploading. Changes apply to the next build.",

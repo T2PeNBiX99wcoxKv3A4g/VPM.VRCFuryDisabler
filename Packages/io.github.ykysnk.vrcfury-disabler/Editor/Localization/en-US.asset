@@ -30,6 +30,11 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.intro_notice
+    translate: "If you use and enable any feature of VRCFury Disabler, do not report issues to the official VRCFury maintainers. Disable all features before reporting. Every feature can be turned off."
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.progress_window_rewrite
     translate: "Disable VRCFury progress window"
     tooltip: "Native: VRCFury opens its own custom progress popup during avatar and world builds and repaints it for each step.\nChecked: that popup is not created; progress is sent to Unity's built-in progress bar and Console log instead, and the bar is cleared when the build ends.\nImpact: avoids custom-window focus, leak, or upload-blocking issues without changing the built result; batch-mode builds stay silent."

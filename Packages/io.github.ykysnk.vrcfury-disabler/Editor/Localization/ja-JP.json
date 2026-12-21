@@ -3,6 +3,7 @@
   "label.language_auto": "自動",
   "label.language_auto:tooltip": "システムの言語に合わせて自動的に選択します。",
   "label.vrcfury_disabler.window_title": "VRCFury Disabler",
+  "label.vrcfury_disabler.intro_notice": "VRCFury Disabler の機能を使用・有効化している間は、VRCFury 公式へ問題を報告しないでください。報告する前にすべての機能を無効にしてください。すべての機能は無効化できます。",
   "label.vrcfury_disabler.progress_window_rewrite": "VRCFury の進捗ウィンドウを無効にする",
   "label.vrcfury_disabler.progress_window_rewrite:tooltip": "通常：VRCFury はアバターとワールドのビルド中に独自の進捗ポップアップを開き、各ステップごとに再描画します。\n有効時：そのポップアップを作成せず、Unity 標準の進捗バーとコンソールログに進捗を表示し、終了時にバーを消去します。\n影響：独自ウィンドウのフォーカス問題、リーク、アップロード停止を避けられます。ビルド結果は変わりません。バッチモードでは表示されません。",
   "label.vrcfury_disabler.progress_window_rewrite_hint": "アバターおよびワールドのビルド時に VRCFury の独自進捗ウィンドウを削除します。元のウィンドウがリークする場合やアップロードの障害になる場合は有効にしてください。変更は次回のビルドから適用されます。",

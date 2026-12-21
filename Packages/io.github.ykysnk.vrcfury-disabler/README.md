@@ -4,7 +4,9 @@ Disables hidden features you didn't ask for.
 
 Open `Tools/VRCFury Disabler` or `Edit > Preferences > VRCFury Disabler` to configure the
 switches. Every option is disabled by default, and the state is shared across projects through
-EditorPrefs.
+EditorPrefs. The top of the UI warns that if any VRCFury Disabler feature is enabled, issues
+should not be reported to the official VRCFury maintainers unless all features are disabled
+first.
 
 Currently available:
 

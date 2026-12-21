@@ -18,6 +18,9 @@ msgstr "根据系统语言自动选择。"
 msgid "label.vrcfury_disabler.window_title"
 msgstr "VRCFury Disabler"
 
+msgid "label.vrcfury_disabler.intro_notice"
+msgstr "如果使用并开启了 VRCFury Disabler 的任意功能，请不要向 VRCFury 官方汇报任何问题；请先关闭所有功能再继续汇报。所有功能都可以关闭。"
+
 msgid "label.vrcfury_disabler.progress_window_rewrite"
 msgstr "禁用 VRCFury 进度窗口"
 

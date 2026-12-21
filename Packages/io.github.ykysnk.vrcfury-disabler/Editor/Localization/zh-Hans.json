@@ -3,6 +3,7 @@
   "label.language_auto": "自动",
   "label.language_auto:tooltip": "根据系统语言自动选择。",
   "label.vrcfury_disabler.window_title": "VRCFury Disabler",
+  "label.vrcfury_disabler.intro_notice": "如果使用并开启了 VRCFury Disabler 的任意功能，请不要向 VRCFury 官方汇报任何问题；请先关闭所有功能再继续汇报。所有功能都可以关闭。",
   "label.vrcfury_disabler.progress_window_rewrite": "禁用 VRCFury 进度窗口",
   "label.vrcfury_disabler.progress_window_rewrite:tooltip": "默认：VRCFury 会在 Avatar 与 World 构建期间打开自己的进度弹窗，并在每个步骤重绘。\n勾选后：不创建这个弹窗，改为把进度显示在 Unity 内置进度条与 Console 日志中，构建结束时清除进度条。\n影响：可避免自订窗口抢焦点、泄漏或阻碍上传等问题，不会改变构建结果；批次模式构建不会显示进度。",
   "label.vrcfury_disabler.progress_window_rewrite_hint": "在 Avatar 和 World 构建期间移除 VRCFury 的自定义进度窗口。如果原窗口会泄漏或导致无法上传，请启用此选项。更改将在下一次构建时生效。",

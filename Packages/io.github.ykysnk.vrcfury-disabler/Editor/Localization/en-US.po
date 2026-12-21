@@ -18,6 +18,9 @@ msgstr "Select the language automatically from the system language."
 msgid "label.vrcfury_disabler.window_title"
 msgstr "VRCFury Disabler"
 
+msgid "label.vrcfury_disabler.intro_notice"
+msgstr "If you use and enable any feature of VRCFury Disabler, do not report issues to the official VRCFury maintainers. Disable all features before reporting. Every feature can be turned off."
+
 msgid "label.vrcfury_disabler.progress_window_rewrite"
 msgstr "Disable VRCFury progress window"
 
