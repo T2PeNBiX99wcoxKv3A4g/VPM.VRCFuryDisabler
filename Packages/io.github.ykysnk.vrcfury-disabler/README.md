@@ -10,3 +10,6 @@ Currently available:
 
 - **Rewrite VRCFury progress window**: suppresses VRCFury's custom editor progress window during
   avatar and world builds.
+- Fine-grained switches for VRCFury's automatic avatar upload fixes, controller/menu rewrites,
+  auto-upgrades, and startup hooks. Each switch is implemented as a Harmony patch and restores
+  VRCFury's native behavior when turned off.

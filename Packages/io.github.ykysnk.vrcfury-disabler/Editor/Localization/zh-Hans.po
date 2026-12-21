@@ -26,3 +26,277 @@ msgstr "在上传和构建期间隐藏 VRCFury 的自定义编辑器进度窗口
 
 msgid "label.vrcfury_disabler.progress_window_rewrite_hint"
 msgstr "在 Avatar 和 World 构建期间移除 VRCFury 的自定义进度窗口。如果原窗口会泄漏或导致无法上传，请启用此选项。更改将在下一次构建时生效。"
+
+msgid "label.vrcfury_disabler.group.window"
+msgstr "进度窗口"
+
+msgid "label.vrcfury_disabler.group.avatar"
+msgstr "Avatar 结构"
+
+msgid "label.vrcfury_disabler.group.controllers"
+msgstr "控制器与动画"
+
+msgid "label.vrcfury_disabler.group.assets"
+msgstr "菜单、资源与物理"
+
+msgid "label.vrcfury_disabler.group.hooks"
+msgstr "自动升级与钩子"
+
+msgid "label.vrcfury_disabler.gesture_fx_layer_move"
+msgstr "移动 Gesture/FX 图层"
+
+msgid "label.vrcfury_disabler.gesture_fx_layer_move:tooltip"
+msgstr "跳过 VRCFury 自动修复 Gesture/FX 冲突（在 Gesture 和 FX 控制器之间移动或复制图层）的操作。"
+
+msgid "label.vrcfury_disabler.mask_base_fix"
+msgstr "自动修复遮罩与基础图层"
+
+msgid "label.vrcfury_disabler.mask_base_fix:tooltip"
+msgstr "跳过 VRCFury 对控制器的自动遮罩清理和基础图层插入。"
+
+msgid "label.vrcfury_disabler.animation_safe_rename"
+msgstr "重命名不安全的对象名称"
+
+msgid "label.vrcfury_disabler.animation_safe_rename:tooltip"
+msgstr "跳过 VRCFury 对含斜杠或重名对象的自动重命名。"
+
+msgid "label.vrcfury_disabler.prefab_override_revert"
+msgstr "还原预制体覆盖"
+
+msgid "label.vrcfury_disabler.prefab_override_revert:tooltip"
+msgstr "跳过 VRCFury 在 Avatar 构建和播放模式前还原 VRCFury 组件上的属性覆盖。"
+
+msgid "label.vrcfury_disabler.remove_extra_descriptors"
+msgstr "移除多余 Avatar"
+
+msgid "label.vrcfury_disabler.remove_extra_descriptors:tooltip"
+msgstr "跳过从 Avatar 中删除多余 VRCAvatarDescriptor 组件。"
+
+msgid "label.vrcfury_disabler.fix_invalid_animator"
+msgstr "添加/修复 Animator"
+
+msgid "label.vrcfury_disabler.fix_invalid_animator:tooltip"
+msgstr "当 Avatar 的 Animator 缺失或无效时，跳过添加 Animator 或通用 Avatar。"
+
+msgid "label.vrcfury_disabler.remove_default_controllers"
+msgstr "移除默认 Additive"
+
+msgid "label.vrcfury_disabler.remove_default_controllers:tooltip"
+msgstr "跳过从 Avatar 中移除默认 Additive 控制器。"
+
+msgid "label.vrcfury_disabler.fix_humanoid_hips"
+msgstr "修复人形髋部"
+
+msgid "label.vrcfury_disabler.fix_humanoid_hips:tooltip"
+msgstr "跳过用修正后的髋部映射自动替换 Animator 的 Avatar。"
+
+msgid "label.vrcfury_disabler.fix_invalid_layers"
+msgstr "修复无效图层数组"
+
+msgid "label.vrcfury_disabler.fix_invalid_layers:tooltip"
+msgstr "跳过修复 Avatar 描述符上的 null 动画图层数组和重复的 FX 图层。"
+
+msgid "label.vrcfury_disabler.fill_unset_playable_layers"
+msgstr "填充未设置的可播放图层"
+
+msgid "label.vrcfury_disabler.fill_unset_playable_layers:tooltip"
+msgstr "跳过为设为 None 的自定义可播放图层创建控制器。"
+
+msgid "label.vrcfury_disabler.cleanup_empty_layers"
+msgstr "清理空动画"
+
+msgid "label.vrcfury_disabler.cleanup_empty_layers:tooltip"
+msgstr "跳过移除无效的动画绑定、空图层和空子动画器。"
+
+msgid "label.vrcfury_disabler.fix_write_defaults"
+msgstr "跳过 Write Defaults 修复"
+
+msgid "label.vrcfury_disabler.fix_write_defaults:tooltip"
+msgstr "跳过 VRCFury 的自动 Write Defaults 检测和提示，且不更改未托管图层的 Write Defaults。"
+
+msgid "label.vrcfury_disabler.fix_bad_controller_params"
+msgstr "修复控制器参数"
+
+msgid "label.vrcfury_disabler.fix_bad_controller_params:tooltip"
+msgstr "跳过升级或移除无效的控制器参数类型和引用。"
+
+msgid "label.vrcfury_disabler.unique_controller_names"
+msgstr "使控制器名称唯一"
+
+msgid "label.vrcfury_disabler.unique_controller_names:tooltip"
+msgstr "跳过重命名跨控制器的重复图层名和状态名。"
+
+msgid "label.vrcfury_disabler.unsync_aap_parameters"
+msgstr "取消同步 AAP 参数"
+
+msgid "label.vrcfury_disabler.unsync_aap_parameters:tooltip"
+msgstr "跳过自动禁用由 FX 混合树驱动的参数的网络同步。"
+
+msgid "label.vrcfury_disabler.unsync_vrc_globals"
+msgstr "取消同步 VRChat 全局参数"
+
+msgid "label.vrcfury_disabler.unsync_vrc_globals:tooltip"
+msgstr "跳过自动取消同步表达式参数中的 VRChat 内置全局参数。"
+
+msgid "label.vrcfury_disabler.local_synced_drivers"
+msgstr "仅本地同步驱动器"
+
+msgid "label.vrcfury_disabler.local_synced_drivers:tooltip"
+msgstr "跳过在 VRCFury 图层上将同步参数驱动器拆分为仅本地驱动器。"
+
+msgid "label.vrcfury_disabler.flatten_trees"
+msgstr "扁平化动画树"
+
+msgid "label.vrcfury_disabler.flatten_trees:tooltip"
+msgstr "跳过折叠常量检查以及合并混合树的子节点和剪辑。"
+
+msgid "label.vrcfury_disabler.layer_to_tree"
+msgstr "将图层转为 Direct Blend Tree"
+
+msgid "label.vrcfury_disabler.layer_to_tree:tooltip"
+msgstr "跳过对托管 FX 图层的自动 Layer to Tree 优化器。"
+
+msgid "label.vrcfury_disabler.fix_partially_weighted_aaps"
+msgstr "保护权重 AAP"
+
+msgid "label.vrcfury_disabler.fix_partially_weighted_aaps:tooltip"
+msgstr "跳过向混合树添加零权重 AAP 保护剪辑。"
+
+msgid "label.vrcfury_disabler.fix_tree_length"
+msgstr "修复混合树长度"
+
+msgid "label.vrcfury_disabler.fix_tree_length:tooltip"
+msgstr "跳过用修正长度的剪辑和极端时间缩放包裹混合树。"
+
+msgid "label.vrcfury_disabler.fix_empty_motion"
+msgstr "填充空运动"
+
+msgid "label.vrcfury_disabler.fix_empty_motion:tooltip"
+msgstr "跳过向关闭 Write Defaults 的空 FX 状态插入 noop 剪辑。"
+
+msgid "label.vrcfury_disabler.separate_descriptor_blendshapes"
+msgstr "分离描述符 BlendShape"
+
+msgid "label.vrcfury_disabler.separate_descriptor_blendshapes:tooltip"
+msgstr "跳过为动画化的描述符形状克隆网格并创建 VF_Animated_* BlendShape。"
+
+msgid "label.vrcfury_disabler.fix_animated_physbones"
+msgstr "启用 PhysBone 动画"
+
+msgid "label.vrcfury_disabler.fix_animated_physbones:tooltip"
+msgstr "跳过在根植于人形骨骼或 Avatar 根节点的 PhysBone 上设置 isAnimated。"
+
+msgid "label.vrcfury_disabler.fix_particle_systems"
+msgstr "修复粒子系统"
+
+msgid "label.vrcfury_disabler.fix_particle_systems:tooltip"
+msgstr "跳过更改 ParticleSystem 停止操作以及禁用 TrailRenderer 自动销毁。"
+
+msgid "label.vrcfury_disabler.fix_audio"
+msgstr "修复 Avatar 音频"
+
+msgid "label.vrcfury_disabler.fix_audio:tooltip"
+msgstr "跳过为后台加载克隆音频剪辑以及移除移动端不支持的音频。"
+
+msgid "label.vrcfury_disabler.action_conflict_resolver"
+msgstr "解决 Action 冲突"
+
+msgid "label.vrcfury_disabler.action_conflict_resolver:tooltip"
+msgstr "跳过将 Action PlayableLayerControl 行为重写为逐图层控制。"
+
+msgid "label.vrcfury_disabler.tracking_conflict_resolver"
+msgstr "解决追踪冲突"
+
+msgid "label.vrcfury_disabler.tracking_conflict_resolver:tooltip"
+msgstr "跳过将 TrackingControl 行为合并到生成的追踪图层。"
+
+msgid "label.vrcfury_disabler.finalize_menu"
+msgstr "自动排序并清理菜单"
+
+msgid "label.vrcfury_disabler.finalize_menu:tooltip"
+msgstr "跳过在 Avatar 菜单中排序、拆分以及清理无效控件或参数。"
+
+msgid "label.vrcfury_disabler.fix_menu_icon_textures"
+msgstr "优化菜单图标"
+
+msgid "label.vrcfury_disabler.fix_menu_icon_textures:tooltip"
+msgstr "跳过调整大小、压缩、克隆或移除无效的菜单图标纹理。"
+
+msgid "label.vrcfury_disabler.fix_mipmap_streaming"
+msgstr "修复 Mipmap 流送"
+
+msgid "label.vrcfury_disabler.fix_mipmap_streaming:tooltip"
+msgstr "跳过克隆纹理和材质以在 Avatar 上启用 mipmap 流送。"
+
+msgid "label.vrcfury_disabler.add_debug_parameter"
+msgstr "添加调试参数"
+
+msgid "label.vrcfury_disabler.add_debug_parameter:tooltip"
+msgstr "跳过将 VRCFury 未同步的 VF 调试参数添加到表达式参数。"
+
+msgid "label.vrcfury_disabler.hide_annoying_gizmos"
+msgstr "隐藏添加的 Gizmo"
+
+msgid "label.vrcfury_disabler.hide_annoying_gizmos:tooltip"
+msgstr "跳过将 VRCFuryHideGizmoUnlessSelected 添加到新增的接触、灯光和 PhysBone。"
+
+msgid "label.vrcfury_disabler.parameter_compressor"
+msgstr "禁用参数压缩器"
+
+msgid "label.vrcfury_disabler.parameter_compressor:tooltip"
+msgstr "跳过 VRCFury 的自动参数压缩、桌面端同步数据和移动端参数对齐。"
+
+msgid "label.vrcfury_disabler.upgrade_to_vrc_constraints"
+msgstr "升级约束"
+
+msgid "label.vrcfury_disabler.upgrade_to_vrc_constraints:tooltip"
+msgstr "跳过 VRCFury 自动将 Unity 约束转换为 VRCConstraints。"
+
+msgid "label.vrcfury_disabler.auto_upgrade_sps"
+msgstr "升级 SPS 触觉"
+
+msgid "label.vrcfury_disabler.auto_upgrade_sps:tooltip"
+msgstr "跳过 VRCFury 的自动 DPS/SPS 升级以及旧版插槽灯光移除。"
+
+msgid "label.vrcfury_disabler.bounding_box_fix"
+msgstr "修复包围盒"
+
+msgid "label.vrcfury_disabler.bounding_box_fix:tooltip"
+msgstr "跳过 VRCFury 自动调整 SkinnedMeshRenderer 包围盒。"
+
+msgid "label.vrcfury_disabler.original_contacts_fix"
+msgstr "修复描述符碰撞体"
+
+msgid "label.vrcfury_disabler.original_contacts_fix:tooltip"
+msgstr "跳过 VRCFury 对 VRCAvatarDescriptor 碰撞体变换和镜像的自动修正。"
+
+msgid "label.vrcfury_disabler.avatar_preprocess_cleanup"
+msgstr "清理临时构建文件"
+
+msgid "label.vrcfury_disabler.avatar_preprocess_cleanup:tooltip"
+msgstr "跳过在上传前清理旧的 VRCFury 构建输出和 SPS 着色器缓存。"
+
+msgid "label.vrcfury_disabler.suppress_sdk_warnings"
+msgstr "抑制 SDK 警告"
+
+msgid "label.vrcfury_disabler.suppress_sdk_warnings:tooltip"
+msgstr "跳过 VRCFury 隐藏 VRCSDK 参数和 Write Defaults 验证消息。"
+
+msgid "label.vrcfury_disabler.sane_unity_settings"
+msgstr "更改 Unity 设置"
+
+msgid "label.vrcfury_disabler.sane_unity_settings:tooltip"
+msgstr "跳过 VRCFury 在编辑器启动时更改控制台暂停、播放时脚本编译和网格优化设置（需要重新加载脚本）。"
+
+msgid "label.vrcfury_disabler.playmode_settings"
+msgstr "禁用域重载"
+
+msgid "label.vrcfury_disabler.playmode_settings:tooltip"
+msgstr "跳过 VRCFury 为播放模式自动禁用域重载和场景重载（需要重新加载脚本）。"
+
+msgid "label.vrcfury_disabler.keep_editoronly_longer"
+msgstr "延迟移除 EditorOnly"
+
+msgid "label.vrcfury_disabler.keep_editoronly_longer:tooltip"
+msgstr "跳过 VRCFury 将 SDK 的 EditorOnly 移除回调替换为其自身的延迟处理（需要重新加载脚本）。"
+

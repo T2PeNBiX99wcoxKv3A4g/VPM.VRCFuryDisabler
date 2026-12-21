@@ -16,6 +16,15 @@
     flex-shrink: 0;
 }
 
+.vrcf-disabler-scroll {
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.vrcf-disabler-cards {
+    flex-grow: 1;
+}
+
 .vrcf-disabler-card {
     padding: 10px;
     margin: 0 0 8px 0;
@@ -25,18 +34,22 @@
     border-radius: 6px;
 }
 
+.vrcf-disabler-group-title {
+    margin: 0 0 6px 0;
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: rgb(120, 165, 255);
+}
+
+.vrcf-disabler-toggle {
+    margin: 2px 0;
+}
+
 .vrcf-disabler-title {
     margin: 0;
     font-size: 18px;
     -unity-font-style: bold;
     color: rgb(120, 165, 255);
-}
-
-.vrcf-disabler-hint {
-    margin: 4px 0 0 0;
-    white-space: normal;
-    font-size: 10px;
-    color: rgba(150, 158, 172, 0.95);
 }
 
 .vrcf-disabler-root .language-picker {

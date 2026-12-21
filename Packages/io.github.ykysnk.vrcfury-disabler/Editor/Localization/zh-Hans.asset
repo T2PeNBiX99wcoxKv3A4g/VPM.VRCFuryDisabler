@@ -42,5 +42,245 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.group.window
+    translate: "\u8FDB\u5EA6\u7A97\u53E3"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.group.avatar
+    translate: "Avatar \u7ED3\u6784"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.group.controllers
+    translate: "\u63A7\u5236\u5668\u4E0E\u52A8\u753B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.group.assets
+    translate: "\u83DC\u5355\u3001\u8D44\u6E90\u4E0E\u7269\u7406"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.group.hooks
+    translate: "\u81EA\u52A8\u5347\u7EA7\u4E0E\u94A9\u5B50"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.gesture_fx_layer_move
+    translate: "\u79FB\u52A8 Gesture/FX \u56FE\u5C42"
+    tooltip: "\u8DF3\u8FC7 VRCFury \u81EA\u52A8\u4FEE\u590D Gesture/FX \u51B2\u7A81\uFF08\u5728 Gesture \u548C FX \u63A7\u5236\u5668\u4E4B\u95F4\u79FB\u52A8\u6216\u590D\u5236\u56FE\u5C42\uFF09\u7684\u64CD\u4F5C\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.mask_base_fix
+    translate: "\u81EA\u52A8\u4FEE\u590D\u906E\u7F69\u4E0E\u57FA\u7840\u56FE\u5C42"
+    tooltip: "\u8DF3\u8FC7 VRCFury \u5BF9\u63A7\u5236\u5668\u7684\u81EA\u52A8\u906E\u7F69\u6E05\u7406\u548C\u57FA\u7840\u56FE\u5C42\u63D2\u5165\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.animation_safe_rename
+    translate: "\u91CD\u547D\u540D\u4E0D\u5B89\u5168\u7684\u5BF9\u8C61\u540D\u79F0"
+    tooltip: "\u8DF3\u8FC7 VRCFury \u5BF9\u542B\u659C\u6760\u6216\u91CD\u540D\u5BF9\u8C61\u7684\u81EA\u52A8\u91CD\u547D\u540D\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.prefab_override_revert
+    translate: "\u8FD8\u539F\u9884\u5236\u4F53\u8986\u76D6"
+    tooltip: "\u8DF3\u8FC7 VRCFury \u5728 Avatar \u6784\u5EFA\u548C\u64AD\u653E\u6A21\u5F0F\u524D\u8FD8\u539F VRCFury \u7EC4\u4EF6\u4E0A\u7684\u5C5E\u6027\u8986\u76D6\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.remove_extra_descriptors
+    translate: "\u79FB\u9664\u591A\u4F59 Avatar"
+    tooltip: "\u8DF3\u8FC7\u4ECE Avatar \u4E2D\u5220\u9664\u591A\u4F59 VRCAvatarDescriptor \u7EC4\u4EF6\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.fix_invalid_animator
+    translate: "\u6DFB\u52A0/\u4FEE\u590D Animator"
+    tooltip: "\u5F53 Avatar \u7684 Animator \u7F3A\u5931\u6216\u65E0\u6548\u65F6\uFF0C\u8DF3\u8FC7\u6DFB\u52A0 Animator \u6216\u901A\u7528 Avatar\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.remove_default_controllers
+    translate: "\u79FB\u9664\u9ED8\u8BA4 Additive"
+    tooltip: "\u8DF3\u8FC7\u4ECE Avatar \u4E2D\u79FB\u9664\u9ED8\u8BA4 Additive \u63A7\u5236\u5668\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.fix_humanoid_hips
+    translate: "\u4FEE\u590D\u4EBA\u5F62\u9ACB\u90E8"
+    tooltip: "\u8DF3\u8FC7\u7528\u4FEE\u6B63\u540E\u7684\u9ACB\u90E8\u6620\u5C04\u81EA\u52A8\u66FF\u6362 Animator \u7684 Avatar\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.fix_invalid_layers
+    translate: "\u4FEE\u590D\u65E0\u6548\u56FE\u5C42\u6570\u7EC4"
+    tooltip: "\u8DF3\u8FC7\u4FEE\u590D Avatar \u63CF\u8FF0\u7B26\u4E0A\u7684 null \u52A8\u753B\u56FE\u5C42\u6570\u7EC4\u548C\u91CD\u590D\u7684 FX \u56FE\u5C42\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.fill_unset_playable_layers
+    translate: "\u586B\u5145\u672A\u8BBE\u7F6E\u7684\u53EF\u64AD\u653E\u56FE\u5C42"
+    tooltip: "\u8DF3\u8FC7\u4E3A\u8BBE\u4E3A None \u7684\u81EA\u5B9A\u4E49\u53EF\u64AD\u653E\u56FE\u5C42\u521B\u5EFA\u63A7\u5236\u5668\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.cleanup_empty_layers
+    translate: "\u6E05\u7406\u7A7A\u52A8\u753B"
+    tooltip: "\u8DF3\u8FC7\u79FB\u9664\u65E0\u6548\u7684\u52A8\u753B\u7ED1\u5B9A\u3001\u7A7A\u56FE\u5C42\u548C\u7A7A\u5B50\u52A8\u753B\u5668\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.fix_write_defaults
+    translate: "\u8DF3\u8FC7 Write Defaults \u4FEE\u590D"
+    tooltip: "\u8DF3\u8FC7 VRCFury \u7684\u81EA\u52A8 Write Defaults \u68C0\u6D4B\u548C\u63D0\u793A\uFF0C\u4E14\u4E0D\u66F4\u6539\u672A\u6258\u7BA1\u56FE\u5C42\u7684 Write Defaults\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.fix_bad_controller_params
+    translate: "\u4FEE\u590D\u63A7\u5236\u5668\u53C2\u6570"
+    tooltip: "\u8DF3\u8FC7\u5347\u7EA7\u6216\u79FB\u9664\u65E0\u6548\u7684\u63A7\u5236\u5668\u53C2\u6570\u7C7B\u578B\u548C\u5F15\u7528\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.unique_controller_names
+    translate: "\u4F7F\u63A7\u5236\u5668\u540D\u79F0\u552F\u4E00"
+    tooltip: "\u8DF3\u8FC7\u91CD\u547D\u540D\u8DE8\u63A7\u5236\u5668\u7684\u91CD\u590D\u56FE\u5C42\u540D\u548C\u72B6\u6001\u540D\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.unsync_aap_parameters
+    translate: "\u53D6\u6D88\u540C\u6B65 AAP \u53C2\u6570"
+    tooltip: "\u8DF3\u8FC7\u81EA\u52A8\u7981\u7528\u7531 FX \u6DF7\u5408\u6811\u9A71\u52A8\u7684\u53C2\u6570\u7684\u7F51\u7EDC\u540C\u6B65\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.unsync_vrc_globals
+    translate: "\u53D6\u6D88\u540C\u6B65 VRChat \u5168\u5C40\u53C2\u6570"
+    tooltip: "\u8DF3\u8FC7\u81EA\u52A8\u53D6\u6D88\u540C\u6B65\u8868\u8FBE\u5F0F\u53C2\u6570\u4E2D\u7684 VRChat \u5185\u7F6E\u5168\u5C40\u53C2\u6570\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.local_synced_drivers
+    translate: "\u4EC5\u672C\u5730\u540C\u6B65\u9A71\u52A8\u5668"
+    tooltip: "\u8DF3\u8FC7\u5728 VRCFury \u56FE\u5C42\u4E0A\u5C06\u540C\u6B65\u53C2\u6570\u9A71\u52A8\u5668\u62C6\u5206\u4E3A\u4EC5\u672C\u5730\u9A71\u52A8\u5668\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.flatten_trees
+    translate: "\u6241\u5E73\u5316\u52A8\u753B\u6811"
+    tooltip: "\u8DF3\u8FC7\u6298\u53E0\u5E38\u91CF\u68C0\u67E5\u4EE5\u53CA\u5408\u5E76\u6DF7\u5408\u6811\u7684\u5B50\u8282\u70B9\u548C\u526A\u8F91\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.layer_to_tree
+    translate: "\u5C06\u56FE\u5C42\u8F6C\u4E3A Direct Blend Tree"
+    tooltip: "\u8DF3\u8FC7\u5BF9\u6258\u7BA1 FX \u56FE\u5C42\u7684\u81EA\u52A8 Layer to Tree \u4F18\u5316\u5668\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.fix_partially_weighted_aaps
+    translate: "\u4FDD\u62A4\u6743\u91CD AAP"
+    tooltip: "\u8DF3\u8FC7\u5411\u6DF7\u5408\u6811\u6DFB\u52A0\u96F6\u6743\u91CD AAP \u4FDD\u62A4\u526A\u8F91\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.fix_tree_length
+    translate: "\u4FEE\u590D\u6DF7\u5408\u6811\u957F\u5EA6"
+    tooltip: "\u8DF3\u8FC7\u7528\u4FEE\u6B63\u957F\u5EA6\u7684\u526A\u8F91\u548C\u6781\u7AEF\u65F6\u95F4\u7F29\u653E\u5305\u88F9\u6DF7\u5408\u6811\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.fix_empty_motion
+    translate: "\u586B\u5145\u7A7A\u8FD0\u52A8"
+    tooltip: "\u8DF3\u8FC7\u5411\u5173\u95ED Write Defaults \u7684\u7A7A FX \u72B6\u6001\u63D2\u5165 noop \u526A\u8F91\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.separate_descriptor_blendshapes
+    translate: "\u5206\u79BB\u63CF\u8FF0\u7B26 BlendShape"
+    tooltip: "\u8DF3\u8FC7\u4E3A\u52A8\u753B\u5316\u7684\u63CF\u8FF0\u7B26\u5F62\u72B6\u514B\u9686\u7F51\u683C\u5E76\u521B\u5EFA VF_Animated_* BlendShape\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.fix_animated_physbones
+    translate: "\u542F\u7528 PhysBone \u52A8\u753B"
+    tooltip: "\u8DF3\u8FC7\u5728\u6839\u690D\u4E8E\u4EBA\u5F62\u9AA8\u9ABC\u6216 Avatar \u6839\u8282\u70B9\u7684 PhysBone \u4E0A\u8BBE\u7F6E isAnimated\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.fix_particle_systems
+    translate: "\u4FEE\u590D\u7C92\u5B50\u7CFB\u7EDF"
+    tooltip: "\u8DF3\u8FC7\u66F4\u6539 ParticleSystem \u505C\u6B62\u64CD\u4F5C\u4EE5\u53CA\u7981\u7528 TrailRenderer \u81EA\u52A8\u9500\u6BC1\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.fix_audio
+    translate: "\u4FEE\u590D Avatar \u97F3\u9891"
+    tooltip: "\u8DF3\u8FC7\u4E3A\u540E\u53F0\u52A0\u8F7D\u514B\u9686\u97F3\u9891\u526A\u8F91\u4EE5\u53CA\u79FB\u9664\u79FB\u52A8\u7AEF\u4E0D\u652F\u6301\u7684\u97F3\u9891\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.action_conflict_resolver
+    translate: "\u89E3\u51B3 Action \u51B2\u7A81"
+    tooltip: "\u8DF3\u8FC7\u5C06 Action PlayableLayerControl \u884C\u4E3A\u91CD\u5199\u4E3A\u9010\u56FE\u5C42\u63A7\u5236\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.tracking_conflict_resolver
+    translate: "\u89E3\u51B3\u8FFD\u8E2A\u51B2\u7A81"
+    tooltip: "\u8DF3\u8FC7\u5C06 TrackingControl \u884C\u4E3A\u5408\u5E76\u5230\u751F\u6210\u7684\u8FFD\u8E2A\u56FE\u5C42\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.finalize_menu
+    translate: "\u81EA\u52A8\u6392\u5E8F\u5E76\u6E05\u7406\u83DC\u5355"
+    tooltip: "\u8DF3\u8FC7\u5728 Avatar \u83DC\u5355\u4E2D\u6392\u5E8F\u3001\u62C6\u5206\u4EE5\u53CA\u6E05\u7406\u65E0\u6548\u63A7\u4EF6\u6216\u53C2\u6570\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.fix_menu_icon_textures
+    translate: "\u4F18\u5316\u83DC\u5355\u56FE\u6807"
+    tooltip: "\u8DF3\u8FC7\u8C03\u6574\u5927\u5C0F\u3001\u538B\u7F29\u3001\u514B\u9686\u6216\u79FB\u9664\u65E0\u6548\u7684\u83DC\u5355\u56FE\u6807\u7EB9\u7406\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.fix_mipmap_streaming
+    translate: "\u4FEE\u590D Mipmap \u6D41\u9001"
+    tooltip: "\u8DF3\u8FC7\u514B\u9686\u7EB9\u7406\u548C\u6750\u8D28\u4EE5\u5728 Avatar \u4E0A\u542F\u7528 mipmap \u6D41\u9001\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.add_debug_parameter
+    translate: "\u6DFB\u52A0\u8C03\u8BD5\u53C2\u6570"
+    tooltip: "\u8DF3\u8FC7\u5C06 VRCFury \u672A\u540C\u6B65\u7684 VF \u8C03\u8BD5\u53C2\u6570\u6DFB\u52A0\u5230\u8868\u8FBE\u5F0F\u53C2\u6570\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.hide_annoying_gizmos
+    translate: "\u9690\u85CF\u6DFB\u52A0\u7684 Gizmo"
+    tooltip: "\u8DF3\u8FC7\u5C06 VRCFuryHideGizmoUnlessSelected \u6DFB\u52A0\u5230\u65B0\u589E\u7684\u63A5\u89E6\u3001\u706F\u5149\u548C PhysBone\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.parameter_compressor
+    translate: "\u7981\u7528\u53C2\u6570\u538B\u7F29\u5668"
+    tooltip: "\u8DF3\u8FC7 VRCFury \u7684\u81EA\u52A8\u53C2\u6570\u538B\u7F29\u3001\u684C\u9762\u7AEF\u540C\u6B65\u6570\u636E\u548C\u79FB\u52A8\u7AEF\u53C2\u6570\u5BF9\u9F50\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.upgrade_to_vrc_constraints
+    translate: "\u5347\u7EA7\u7EA6\u675F"
+    tooltip: "\u8DF3\u8FC7 VRCFury \u81EA\u52A8\u5C06 Unity \u7EA6\u675F\u8F6C\u6362\u4E3A VRCConstraints\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.auto_upgrade_sps
+    translate: "\u5347\u7EA7 SPS \u89E6\u89C9"
+    tooltip: "\u8DF3\u8FC7 VRCFury \u7684\u81EA\u52A8 DPS/SPS \u5347\u7EA7\u4EE5\u53CA\u65E7\u7248\u63D2\u69FD\u706F\u5149\u79FB\u9664\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.bounding_box_fix
+    translate: "\u4FEE\u590D\u5305\u56F4\u76D2"
+    tooltip: "\u8DF3\u8FC7 VRCFury \u81EA\u52A8\u8C03\u6574 SkinnedMeshRenderer \u5305\u56F4\u76D2\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.original_contacts_fix
+    translate: "\u4FEE\u590D\u63CF\u8FF0\u7B26\u78B0\u649E\u4F53"
+    tooltip: "\u8DF3\u8FC7 VRCFury \u5BF9 VRCAvatarDescriptor \u78B0\u649E\u4F53\u53D8\u6362\u548C\u955C\u50CF\u7684\u81EA\u52A8\u4FEE\u6B63\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.avatar_preprocess_cleanup
+    translate: "\u6E05\u7406\u4E34\u65F6\u6784\u5EFA\u6587\u4EF6"
+    tooltip: "\u8DF3\u8FC7\u5728\u4E0A\u4F20\u524D\u6E05\u7406\u65E7\u7684 VRCFury \u6784\u5EFA\u8F93\u51FA\u548C SPS \u7740\u8272\u5668\u7F13\u5B58\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.suppress_sdk_warnings
+    translate: "\u6291\u5236 SDK \u8B66\u544A"
+    tooltip: "\u8DF3\u8FC7 VRCFury \u9690\u85CF VRCSDK \u53C2\u6570\u548C Write Defaults \u9A8C\u8BC1\u6D88\u606F\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.sane_unity_settings
+    translate: "\u66F4\u6539 Unity \u8BBE\u7F6E"
+    tooltip: "\u8DF3\u8FC7 VRCFury \u5728\u7F16\u8F91\u5668\u542F\u52A8\u65F6\u66F4\u6539\u63A7\u5236\u53F0\u6682\u505C\u3001\u64AD\u653E\u65F6\u811A\u672C\u7F16\u8BD1\u548C\u7F51\u683C\u4F18\u5316\u8BBE\u7F6E\uFF08\u9700\u8981\u91CD\u65B0\u52A0\u8F7D\u811A\u672C\uFF09\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.playmode_settings
+    translate: "\u7981\u7528\u57DF\u91CD\u8F7D"
+    tooltip: "\u8DF3\u8FC7 VRCFury \u4E3A\u64AD\u653E\u6A21\u5F0F\u81EA\u52A8\u7981\u7528\u57DF\u91CD\u8F7D\u548C\u573A\u666F\u91CD\u8F7D\uFF08\u9700\u8981\u91CD\u65B0\u52A0\u8F7D\u811A\u672C\uFF09\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.keep_editoronly_longer
+    translate: "\u5EF6\u8FDF\u79FB\u9664 EditorOnly"
+    tooltip: "\u8DF3\u8FC7 VRCFury \u5C06 SDK \u7684 EditorOnly \u79FB\u9664\u56DE\u8C03\u66FF\u6362\u4E3A\u5176\u81EA\u8EAB\u7684\u5EF6\u8FDF\u5904\u7406\uFF08\u9700\u8981\u91CD\u65B0\u52A0\u8F7D\u811A\u672C\uFF09\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: f237d07dacd8444498ca1fb438608e3b, type: 3}
   poFile: {fileID: 9010515335742159986, guid: 0ec1801627e020f438e73cee98cbdde2, type: 3}

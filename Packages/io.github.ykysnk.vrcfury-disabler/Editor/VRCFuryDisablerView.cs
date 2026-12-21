@@ -42,20 +42,46 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
                 }
             }
 
-            root.UILocalize(true);
+            BuildToggles(tree);
 
-            var toggle = tree.Q<Toggle>("progressWindowRewrite");
-            if (toggle != null)
-            {
-                toggle.SetValueWithoutNotify(VRCFuryDisablerSettings.ProgressWindowRewriteEnabled);
-                toggle.RegisterValueChangedCallback(evt =>
-                {
-                    VRCFuryDisablerSettings.ProgressWindowRewriteEnabled = evt.newValue;
-                    VRCFuryBuilderPatch.SyncWithSettings();
-                });
-            }
+            root.UILocalize(false);
+            LocalizationHelper.For(typeof(VRCFuryDisablerView)).SelectLanguageElement(root, 8);
 
             return tree;
+        }
+
+        private static void BuildToggles(VisualElement tree)
+        {
+            var cards = tree.Q<VisualElement>("cards") ?? tree;
+            foreach (var groupKey in VRCFuryDisablerSettings.GroupOrder)
+            {
+                var card = new VisualElement();
+                card.AddToClassList("vrcf-disabler-card");
+
+                var title = new Label(VRCFuryDisablerSettings.GroupLabelKey(groupKey));
+                title.AddToClassList("vrcf-disabler-group-title");
+                card.Add(title);
+
+                var addedAny = false;
+                foreach (var definition in VRCFuryDisablerSettings.Toggles)
+                {
+                    if (definition.GroupKey != groupKey) continue;
+
+                    var id = definition.Id;
+                    var toggle = new Toggle { label = definition.LabelKey };
+                    toggle.AddToClassList("vrcf-disabler-toggle");
+                    toggle.SetValueWithoutNotify(VRCFuryDisablerSettings.Get(id));
+                    toggle.RegisterValueChangedCallback(evt =>
+                    {
+                        VRCFuryDisablerSettings.Set(id, evt.newValue);
+                        VRCFuryBuilderPatch.SyncWithSettings();
+                    });
+                    card.Add(toggle);
+                    addedAny = true;
+                }
+
+                if (addedAny) cards.Add(card);
+            }
         }
     }
 }

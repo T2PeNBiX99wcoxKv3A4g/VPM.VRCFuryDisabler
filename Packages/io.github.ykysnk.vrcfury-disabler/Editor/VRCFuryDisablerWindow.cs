@@ -26,7 +26,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
         {
             var window = GetWindow<VRCFuryDisablerWindow>();
             window.titleContent = VRCFuryDisablerIcons.Content("label.vrcfury_disabler.window_title".S());
-            window.minSize = new Vector2(420, 220);
+            window.minSize = new Vector2(460, 360);
         }
 
         private void CreateGUI()

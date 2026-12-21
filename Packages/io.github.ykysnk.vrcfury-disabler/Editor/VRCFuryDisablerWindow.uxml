@@ -6,11 +6,8 @@
             <ui:Label text="label.vrcfury_disabler.window_title" class="vrcf-disabler-title"/>
         </ui:VisualElement>
 
-        <ui:VisualElement class="vrcf-disabler-card">
-            <ui:Toggle name="progressWindowRewrite"
-                       label="label.vrcfury_disabler.progress_window_rewrite"/>
-            <ui:Label text="label.vrcfury_disabler.progress_window_rewrite_hint"
-                       class="vrcf-disabler-hint"/>
-        </ui:VisualElement>
+        <ui:ScrollView name="scroll" class="vrcf-disabler-scroll">
+            <ui:VisualElement name="cards" class="vrcf-disabler-cards"/>
+        </ui:ScrollView>
     </ui:VisualElement>
 </ui:UXML>

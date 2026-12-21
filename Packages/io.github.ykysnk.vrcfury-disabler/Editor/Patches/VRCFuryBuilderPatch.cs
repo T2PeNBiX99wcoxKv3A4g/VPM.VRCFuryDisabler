@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
-    internal class VRCFuryBuilderPatch : Patch<VRCFuryBuilderPatch>
+    internal partial class VRCFuryBuilderPatch : Patch<VRCFuryBuilderPatch>
     {
         private static readonly Type? VRCFuryBuilderType = ReflectionUtils.FindType("VF.Builder.VRCFuryBuilder");
         private static readonly Type? VRCFProgressWindowType = ReflectionUtils.FindType("VF.VRCFProgressWindow");
@@ -30,6 +30,10 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
             ReflectionUtils.FindMethod(ThisType, nameof(CloseReplace));
 
         private static Harmony? _harmony;
+        private static bool _applied;
+
+        /// <summary>The patch group only runs while at least one user-facing switch is enabled.</summary>
+        public override bool Enabled => VRCFuryDisablerSettings.AnyEnabled;
 
         internal static void Initialize(Harmony harmony)
         {
@@ -40,20 +44,27 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         internal static void Shutdown()
         {
             _harmony = null;
+            _applied = false;
         }
 
         internal static void SyncWithSettings()
         {
             if (_harmony == null) return;
 
+            var anyEnabled = VRCFuryDisablerSettings.AnyEnabled;
+            if (!_applied && !anyEnabled) return;
+
             try
             {
                 _harmony.UnpatchAll(_harmony.Id);
-                if (!VRCFuryDisablerSettings.ProgressWindowRewriteEnabled) return;
+                _applied = false;
+                if (!anyEnabled) return;
                 ((IPatch)Instance).Run(_harmony);
+                _applied = true;
             }
             catch (Exception e)
             {
+                _applied = false;
                 Utils.LogError(nameof(VRCFuryBuilderPatch), $"Failed to update patches: {e.Message}\n{e.StackTrace}");
             }
         }
@@ -83,7 +94,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
                 get
                 {
 #if VRCF_DISABLER_AVATARS
-                    return true;
+                    return VRCFuryDisablerSettings.ProgressWindowRewriteEnabled;
 #else
                     return false;
 #endif
@@ -122,7 +133,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
                 get
                 {
 #if VRCF_DISABLER_AVATARS
-                    return true;
+                    return VRCFuryDisablerSettings.ProgressWindowRewriteEnabled;
 #else
                     return false;
 #endif
@@ -157,7 +168,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
                 get
                 {
 #if VRCF_DISABLER_WORLDS
-                    return true;
+                    return VRCFuryDisablerSettings.ProgressWindowRewriteEnabled;
 #else
                     return false;
 #endif

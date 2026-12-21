@@ -2,19 +2,158 @@ using UnityEditor;
 
 namespace io.github.ykysnk.VRCFuryDisabler.Editor
 {
+    internal sealed class VRCFuryDisablerToggle
+    {
+        internal readonly string Id;
+        internal readonly string LabelKey;
+        internal readonly string GroupKey;
+
+        internal VRCFuryDisablerToggle(string id, string labelKey, string groupKey)
+        {
+            Id = id;
+            LabelKey = labelKey;
+            GroupKey = groupKey;
+        }
+    }
+
     /// <summary>
     ///     User preferences for the disabler. Every switch defaults to off because each one changes native behavior.
     ///     Values are stored in EditorPrefs so they are shared across projects.
     /// </summary>
     internal static class VRCFuryDisablerSettings
     {
-        private const string ProgressWindowRewriteKey =
-            "io.github.ykysnk.vrcfury-disabler.progress-window-rewrite";
+        private const string Prefix = "io.github.ykysnk.vrcfury-disabler.";
+
+        internal const string GroupWindow = "window";
+        internal const string GroupAvatar = "avatar";
+        internal const string GroupControllers = "controllers";
+        internal const string GroupAssets = "assets";
+        internal const string GroupHooks = "hooks";
+
+        internal const string IdProgressWindowRewrite = "progress-window-rewrite";
+        internal const string IdGestureFxLayerMove = "gesture_fx_layer_move";
+        internal const string IdMaskBaseFix = "mask_base_fix";
+        internal const string IdAnimationSafeRename = "animation_safe_rename";
+        internal const string IdPrefabOverrideRevert = "prefab_override_revert";
+        internal const string IdRemoveExtraDescriptors = "remove_extra_descriptors";
+        internal const string IdFixInvalidAnimator = "fix_invalid_animator";
+        internal const string IdRemoveDefaultControllers = "remove_default_controllers";
+        internal const string IdFixHumanoidHips = "fix_humanoid_hips";
+        internal const string IdFixInvalidLayers = "fix_invalid_layers";
+        internal const string IdFillUnsetPlayableLayers = "fill_unset_playable_layers";
+        internal const string IdCleanupEmptyLayers = "cleanup_empty_layers";
+        internal const string IdFixWriteDefaults = "fix_write_defaults";
+        internal const string IdFixBadControllerParams = "fix_bad_controller_params";
+        internal const string IdUniqueControllerNames = "unique_controller_names";
+        internal const string IdUnsyncAapParameters = "unsync_aap_parameters";
+        internal const string IdUnsyncVrcGlobals = "unsync_vrc_globals";
+        internal const string IdLocalSyncedDrivers = "local_synced_drivers";
+        internal const string IdFlattenTrees = "flatten_trees";
+        internal const string IdLayerToTree = "layer_to_tree";
+        internal const string IdFixPartiallyWeightedAaps = "fix_partially_weighted_aaps";
+        internal const string IdFixTreeLength = "fix_tree_length";
+        internal const string IdFixEmptyMotion = "fix_empty_motion";
+        internal const string IdSeparateDescriptorBlendshapes = "separate_descriptor_blendshapes";
+        internal const string IdFixAnimatedPhysbones = "fix_animated_physbones";
+        internal const string IdFixParticleSystems = "fix_particle_systems";
+        internal const string IdFixAudio = "fix_audio";
+        internal const string IdActionConflictResolver = "action_conflict_resolver";
+        internal const string IdTrackingConflictResolver = "tracking_conflict_resolver";
+        internal const string IdFinalizeMenu = "finalize_menu";
+        internal const string IdFixMenuIconTextures = "fix_menu_icon_textures";
+        internal const string IdFixMipmapStreaming = "fix_mipmap_streaming";
+        internal const string IdAddDebugParameter = "add_debug_parameter";
+        internal const string IdHideAnnoyingGizmos = "hide_annoying_gizmos";
+        internal const string IdParameterCompressor = "parameter_compressor";
+        internal const string IdUpgradeToVrcConstraints = "upgrade_to_vrc_constraints";
+        internal const string IdAutoUpgradeSps = "auto_upgrade_sps";
+        internal const string IdBoundingBoxFix = "bounding_box_fix";
+        internal const string IdOriginalContactsFix = "original_contacts_fix";
+        internal const string IdAvatarPreprocessCleanup = "avatar_preprocess_cleanup";
+        internal const string IdSuppressSdkWarnings = "suppress_sdk_warnings";
+        internal const string IdSaneUnitySettings = "sane_unity_settings";
+        internal const string IdPlaymodeSettings = "playmode_settings";
+        internal const string IdKeepEditorOnlyLonger = "keep_editoronly_longer";
+
+        internal static readonly string[] GroupOrder =
+        {
+            GroupWindow, GroupAvatar, GroupControllers, GroupAssets, GroupHooks
+        };
+
+        internal static readonly VRCFuryDisablerToggle[] Toggles =
+        {
+            new(IdProgressWindowRewrite, "label.vrcfury_disabler.progress_window_rewrite", GroupWindow),
+
+            new(IdGestureFxLayerMove, "label.vrcfury_disabler.gesture_fx_layer_move", GroupAvatar),
+            new(IdMaskBaseFix, "label.vrcfury_disabler.mask_base_fix", GroupAvatar),
+            new(IdAnimationSafeRename, "label.vrcfury_disabler.animation_safe_rename", GroupAvatar),
+            new(IdPrefabOverrideRevert, "label.vrcfury_disabler.prefab_override_revert", GroupAvatar),
+            new(IdRemoveExtraDescriptors, "label.vrcfury_disabler.remove_extra_descriptors", GroupAvatar),
+            new(IdFixInvalidAnimator, "label.vrcfury_disabler.fix_invalid_animator", GroupAvatar),
+            new(IdRemoveDefaultControllers, "label.vrcfury_disabler.remove_default_controllers", GroupAvatar),
+            new(IdFixHumanoidHips, "label.vrcfury_disabler.fix_humanoid_hips", GroupAvatar),
+            new(IdFixInvalidLayers, "label.vrcfury_disabler.fix_invalid_layers", GroupAvatar),
+            new(IdFillUnsetPlayableLayers, "label.vrcfury_disabler.fill_unset_playable_layers", GroupAvatar),
+            new(IdCleanupEmptyLayers, "label.vrcfury_disabler.cleanup_empty_layers", GroupAvatar),
+            new(IdFixWriteDefaults, "label.vrcfury_disabler.fix_write_defaults", GroupAvatar),
+            new(IdFixBadControllerParams, "label.vrcfury_disabler.fix_bad_controller_params", GroupAvatar),
+            new(IdUniqueControllerNames, "label.vrcfury_disabler.unique_controller_names", GroupAvatar),
+
+            new(IdUnsyncAapParameters, "label.vrcfury_disabler.unsync_aap_parameters", GroupControllers),
+            new(IdUnsyncVrcGlobals, "label.vrcfury_disabler.unsync_vrc_globals", GroupControllers),
+            new(IdLocalSyncedDrivers, "label.vrcfury_disabler.local_synced_drivers", GroupControllers),
+            new(IdFlattenTrees, "label.vrcfury_disabler.flatten_trees", GroupControllers),
+            new(IdLayerToTree, "label.vrcfury_disabler.layer_to_tree", GroupControllers),
+            new(IdFixPartiallyWeightedAaps, "label.vrcfury_disabler.fix_partially_weighted_aaps", GroupControllers),
+            new(IdFixTreeLength, "label.vrcfury_disabler.fix_tree_length", GroupControllers),
+            new(IdFixEmptyMotion, "label.vrcfury_disabler.fix_empty_motion", GroupControllers),
+            new(IdSeparateDescriptorBlendshapes,
+                "label.vrcfury_disabler.separate_descriptor_blendshapes", GroupControllers),
+            new(IdActionConflictResolver, "label.vrcfury_disabler.action_conflict_resolver", GroupControllers),
+            new(IdTrackingConflictResolver, "label.vrcfury_disabler.tracking_conflict_resolver", GroupControllers),
+            new(IdFinalizeMenu, "label.vrcfury_disabler.finalize_menu", GroupControllers),
+
+            new(IdFixAnimatedPhysbones, "label.vrcfury_disabler.fix_animated_physbones", GroupAssets),
+            new(IdFixParticleSystems, "label.vrcfury_disabler.fix_particle_systems", GroupAssets),
+            new(IdFixAudio, "label.vrcfury_disabler.fix_audio", GroupAssets),
+            new(IdFixMenuIconTextures, "label.vrcfury_disabler.fix_menu_icon_textures", GroupAssets),
+            new(IdFixMipmapStreaming, "label.vrcfury_disabler.fix_mipmap_streaming", GroupAssets),
+            new(IdAddDebugParameter, "label.vrcfury_disabler.add_debug_parameter", GroupAssets),
+            new(IdHideAnnoyingGizmos, "label.vrcfury_disabler.hide_annoying_gizmos", GroupAssets),
+
+            new(IdParameterCompressor, "label.vrcfury_disabler.parameter_compressor", GroupHooks),
+            new(IdUpgradeToVrcConstraints, "label.vrcfury_disabler.upgrade_to_vrc_constraints", GroupHooks),
+            new(IdAutoUpgradeSps, "label.vrcfury_disabler.auto_upgrade_sps", GroupHooks),
+            new(IdBoundingBoxFix, "label.vrcfury_disabler.bounding_box_fix", GroupHooks),
+            new(IdOriginalContactsFix, "label.vrcfury_disabler.original_contacts_fix", GroupHooks),
+            new(IdAvatarPreprocessCleanup, "label.vrcfury_disabler.avatar_preprocess_cleanup", GroupHooks),
+            new(IdSuppressSdkWarnings, "label.vrcfury_disabler.suppress_sdk_warnings", GroupHooks),
+            new(IdSaneUnitySettings, "label.vrcfury_disabler.sane_unity_settings", GroupHooks),
+            new(IdPlaymodeSettings, "label.vrcfury_disabler.playmode_settings", GroupHooks),
+            new(IdKeepEditorOnlyLonger, "label.vrcfury_disabler.keep_editoronly_longer", GroupHooks),
+        };
+
+        internal static bool Get(string id) => EditorPrefs.GetBool(Prefix + id, false);
+
+        internal static void Set(string id, bool value) => EditorPrefs.SetBool(Prefix + id, value);
+
+        internal static bool AnyEnabled
+        {
+            get
+            {
+                foreach (var toggle in Toggles)
+                    if (Get(toggle.Id))
+                        return true;
+                return false;
+            }
+        }
 
         internal static bool ProgressWindowRewriteEnabled
         {
-            get => EditorPrefs.GetBool(ProgressWindowRewriteKey, false);
-            set => EditorPrefs.SetBool(ProgressWindowRewriteKey, value);
+            get => Get(IdProgressWindowRewrite);
+            set => Set(IdProgressWindowRewrite, value);
         }
+
+        internal static string GroupLabelKey(string groupKey) => "label.vrcfury_disabler.group." + groupKey;
     }
 }
