@@ -238,5 +238,185 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
                 return !ProgressThrottle.ShouldSkip(__instance, current);
             }
         }
+
+        private static class ComponentLookupOptimizer
+        {
+            private static readonly Type? VFGameObjectType = ReflectionUtils.FindType("VF.Utils.VFGameObject");
+            private static readonly FieldInfo? GameObjectField = VFGameObjectType?.GetField(
+                "_gameObject", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+
+            internal static bool TryGetComponent(object wrapper, Type componentType, out UnityEngine.Component? result)
+            {
+                result = null;
+                if (componentType == null || GameObjectField == null) return false;
+                if (GameObjectField.GetValue(wrapper) is not UnityEngine.GameObject gameObject || gameObject == null)
+                    return false;
+
+                var component = gameObject.GetComponent(componentType);
+                if (component == null)
+                {
+                    return true;
+                }
+                if (!componentType.IsInstanceOfType(component)
+                    || component is not UnityEngine.Object unityComponent
+                    || unityComponent == null)
+                {
+                    return false;
+                }
+                result = component;
+                return true;
+            }
+        }
+
+        [UsedImplicitly]
+        private class OptimizeGetComponent : PatchMethod<OptimizeGetComponent>
+        {
+            public override bool Enabled =>
+                VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdOptimizeGetComponent);
+
+            public override MethodInfo? TargetMethod
+            {
+                get
+                {
+                    var type = ReflectionUtils.FindType("VF.Utils.VFGameObject");
+                    if (type == null) return null;
+                    foreach (var method in type.GetMethods(BindingFlags.Instance | BindingFlags.Public |
+                                                            BindingFlags.NonPublic))
+                    {
+                        if (method.Name != "GetComponent" || method.IsGenericMethod) continue;
+                        var parameters = method.GetParameters();
+                        if (parameters.Length == 1 && parameters[0].ParameterType == typeof(Type))
+                            return method;
+                    }
+                    return null;
+                }
+            }
+
+            private static bool Prefix(object __instance, Type t, ref UnityEngine.Component? __result)
+            {
+                try
+                {
+                    if (!ComponentLookupOptimizer.TryGetComponent(__instance, t, out var result)) return true;
+                    __result = result;
+                    return false;
+                }
+                catch
+                {
+                    return true;
+                }
+            }
+        }
+
+        private static class ShaderPropertyCacheOptimizer
+        {
+            private static readonly Type? ShaderExtensionsType =
+                ReflectionUtils.FindType("VF.Utils.ShaderExtensions");
+
+            internal static readonly Type? PostprocessorType = ShaderExtensionsType?.GetNestedType(
+                "ShaderAssetPostprocessor", BindingFlags.Public | BindingFlags.NonPublic);
+
+            private static readonly FieldInfo? CacheField = ShaderExtensionsType?.GetField(
+                "ShaderProperties", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+
+            internal static bool HasShaderChange(params string[][] pathGroups)
+            {
+                foreach (var paths in pathGroups)
+                {
+                    if (paths == null) continue;
+                    foreach (var path in paths)
+                    {
+                        if (string.IsNullOrEmpty(path)) continue;
+                        var extension = System.IO.Path.GetExtension(path);
+                        if (string.IsNullOrEmpty(extension)) continue;
+                        switch (extension.ToLowerInvariant())
+                        {
+                            case ".shader":
+                            case ".cginc":
+                            case ".hlsl":
+                            case ".hlslinc":
+                            case ".shadergraph":
+                            case ".shadersubgraph":
+                            case ".compute":
+                                return true;
+                        }
+                    }
+                }
+                return false;
+            }
+
+            internal static bool ClearCache()
+            {
+                if (CacheField == null) return false;
+                if (CacheField.GetValue(null) is not System.Collections.IDictionary cache) return false;
+                cache.Clear();
+                return true;
+            }
+        }
+
+        [UsedImplicitly]
+        private class OptimizeShaderPropertyCache : PatchMethod<OptimizeShaderPropertyCache>
+        {
+            public override bool Enabled =>
+                VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdOptimizeShaderPropertyCache);
+
+            public override MethodInfo? TargetMethod => ShaderPropertyCacheOptimizer.PostprocessorType?.GetMethod(
+                "OnPostprocessAllAssets",
+                BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+
+            private static bool Prefix(
+                string[] importedAssets,
+                string[] deletedAssets,
+                string[] movedAssets,
+                string[] movedFromAssetPaths)
+            {
+                if (!ShaderPropertyCacheOptimizer.HasShaderChange(
+                        importedAssets, deletedAssets, movedAssets, movedFromAssetPaths))
+                    return false;
+                try
+                {
+                    if (ShaderPropertyCacheOptimizer.ClearCache()) return false;
+                }
+                catch
+                {
+                    // Fall back to VRCFury's clearing behavior below.
+                }
+                return true;
+            }
+        }
+
+        private static class PreSavePathOptimizer
+        {
+            private const string TempPrefix = "Packages/com.vrcfury.temp/";
+
+            internal static bool IsTempBuildPath(string? path)
+            {
+                if (string.IsNullOrEmpty(path)) return false;
+                var normalized = path!.Replace('\\', '/');
+                return normalized.StartsWith(TempPrefix, StringComparison.OrdinalIgnoreCase)
+                       || normalized.Equals(TempPrefix.TrimEnd('/'), StringComparison.OrdinalIgnoreCase);
+            }
+        }
+
+        [UsedImplicitly]
+        private class OptimizePreSaveVerifier : PatchMethod<OptimizePreSaveVerifier>
+        {
+            public override bool Enabled =>
+                VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdOptimizePreSaveVerifier);
+
+            public override MethodInfo? TargetMethod => ReflectionUtils.FindType("VF.PreSaveVerifier")?.GetMethod(
+                "OnWillSaveAssets",
+                BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+
+            private static void Prefix(ref string[] paths)
+            {
+                if (paths == null || paths.Length == 0) return;
+                var filtered = new List<string>(paths.Length);
+                foreach (var path in paths)
+                {
+                    if (!PreSavePathOptimizer.IsTempBuildPath(path)) filtered.Add(path);
+                }
+                if (filtered.Count != paths.Length) paths = filtered.ToArray();
+            }
+        }
     }
 }

@@ -274,7 +274,7 @@ msgid "label.vrcfury_disabler.avatar_preprocess_cleanup"
 msgstr "一時ビルドファイルの自動削除を無効にする"
 
 msgid "label.vrcfury_disabler.avatar_preprocess_cleanup:tooltip"
-msgstr "アップロード前に古い VRCFury ビルド出力と SPS シェーダーキャッシュを削除する処理をスキップします。"
+msgstr "アップロード前と再生モード開始前に古い VRCFury のビルド出力と SPS シェーダーキャッシュを整理する処理をスキップします。"
 
 msgid "label.vrcfury_disabler.suppress_sdk_warnings"
 msgstr "SDK 警告の自動抑制を無効にする"
@@ -326,3 +326,33 @@ msgstr "進捗更新を最適化"
 
 msgid "label.vrcfury_disabler.optimize_progress_updates:tooltip"
 msgstr "アバターおよびワールドのビルド中に進捗バーと進捗ログメッセージの更新頻度を制限し、UI 再描画の負荷を減らします。最終的な進捗は引き続き表示されます。"
+
+msgid "label.vrcfury_disabler.fix_debug_hashset"
+msgstr "アバターのデバッグハッシュ重複を修正"
+
+msgid "label.vrcfury_disabler.fix_debug_hashset:tooltip"
+msgstr "アバターのデバッグステートマップを再構築する際に既存のデバッグハッシュをクリアし重複項目を除去して、ビルドごとにリストが増え続けるのを防ぎます。"
+
+msgid "label.vrcfury_disabler.fix_menu_dup_folder"
+msgstr ".dup. を含むメニューフォルダ名の解析を修正"
+
+msgid "label.vrcfury_disabler.fix_menu_dup_folder:tooltip"
+msgstr ".dup. の後に 0 以上の整数が続く場合のみ重複フォルダ構文として扱い、通常のフォルダ名でメニューパス検索がクラッシュしないようにします。"
+
+msgid "label.vrcfury_disabler.optimize_get_component"
+msgstr "型指定コンポーネント検索を最適化"
+
+msgid "label.vrcfury_disabler.optimize_get_component:tooltip"
+msgstr "VFGameObject の型指定検索で毎回コンポーネント配列を確保する代わりに、Unity の GetComponent(Type) を直接使用します。"
+
+msgid "label.vrcfury_disabler.optimize_shader_property_cache"
+msgstr "シェーダープロパティキャッシュを最適化"
+
+msgid "label.vrcfury_disabler.optimize_shader_property_cache:tooltip"
+msgstr "無関係なアセットのインポートごとではなく、シェーダーやシェーダーインクルードのインポート・移動・削除時のみ VRCFury のシェーダープロパティキャッシュをクリアします。"
+
+msgid "label.vrcfury_disabler.optimize_presave_verifier"
+msgstr "保存前検証を最適化"
+
+msgid "label.vrcfury_disabler.optimize_presave_verifier:tooltip"
+msgstr "アセット保存時に Packages/com.vrcfury.temp 配下の VRCFury 一時ビルド出力のスキャンをスキップしつつ、ユーザーアセットは引き続き検証します。"

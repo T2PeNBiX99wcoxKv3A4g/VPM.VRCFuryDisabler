@@ -88,7 +88,7 @@
   "label.vrcfury_disabler.original_contacts_fix": "禁用修正描述符碰撞体逻辑",
   "label.vrcfury_disabler.original_contacts_fix:tooltip": "跳过 VRCFury 对 VRCAvatarDescriptor 碰撞体变换和镜像的自动修正。",
   "label.vrcfury_disabler.avatar_preprocess_cleanup": "禁用清理临时构建文件逻辑",
-  "label.vrcfury_disabler.avatar_preprocess_cleanup:tooltip": "跳过在上传前清理旧的 VRCFury 构建输出和 SPS 着色器缓存。",
+  "label.vrcfury_disabler.avatar_preprocess_cleanup:tooltip": "跳过在上传前与进入播放模式前清理旧 VRCFury 构建输出与 SPS 着色器缓存的行为。",
   "label.vrcfury_disabler.suppress_sdk_warnings": "禁用抑制 SDK 警告逻辑",
   "label.vrcfury_disabler.suppress_sdk_warnings:tooltip": "跳过 VRCFury 隐藏 VRCSDK 参数和 Write Defaults 验证消息。",
   "label.vrcfury_disabler.sane_unity_settings": "禁用变更 Unity 设置逻辑",
@@ -105,5 +105,15 @@
   "label.vrcfury_disabler.disable_animation_binding_report": "禁用动画绑定报告",
   "label.vrcfury_disabler.disable_animation_binding_report:tooltip": "跳过收集动画来源与属性变更、添加 VRCFuryDebugInfo 组件以及写入绑定变更加速构建报告；可加快编辑器构建并避免多余的调试组件。",
   "label.vrcfury_disabler.optimize_progress_updates": "优化进度更新",
-  "label.vrcfury_disabler.optimize_progress_updates:tooltip": "在 Avatar 与 World 构建期间限制进度条更新与进度日志消息的频率，以减少 UI 重绘开销；最终进度仍会显示。"
+  "label.vrcfury_disabler.optimize_progress_updates:tooltip": "在 Avatar 与 World 构建期间限制进度条更新与进度日志消息的频率，以减少 UI 重绘开销；最终进度仍会显示。",
+  "label.vrcfury_disabler.fix_debug_hashset": "修正 Avatar 调试哈希重复",
+  "label.vrcfury_disabler.fix_debug_hashset:tooltip": "重建 Avatar 调试状态映射时清空既有调试哈希并移除重复项，避免每次构建都让列表持续增长。",
+  "label.vrcfury_disabler.fix_menu_dup_folder": "修正 .dup. 菜单文件夹解析",
+  "label.vrcfury_disabler.fix_menu_dup_folder:tooltip": "仅当 .dup. 后接非负整数时才将其视为重复文件夹语法，避免普通文件夹名导致菜单路径查找崩溃。",
+  "label.vrcfury_disabler.optimize_get_component": "优化按类型查找组件",
+  "label.vrcfury_disabler.optimize_get_component:tooltip": "在 VFGameObject 按类型查找组件时直接使用 Unity 的 GetComponent(Type)，避免每次调用都分配组件数组。",
+  "label.vrcfury_disabler.optimize_shader_property_cache": "优化着色器属性缓存",
+  "label.vrcfury_disabler.optimize_shader_property_cache:tooltip": "仅在着色器或着色器 include 资源被导入、移动或删除时清空 VRCFury 的着色器属性缓存，而不是每次导入无关资源都清空。",
+  "label.vrcfury_disabler.optimize_presave_verifier": "优化保存前验证",
+  "label.vrcfury_disabler.optimize_presave_verifier:tooltip": "在保存资源时跳过扫描 Packages/com.vrcfury.temp 下的 VRCFury 临时构建输出，同时继续验证所有用户资源。"
 }

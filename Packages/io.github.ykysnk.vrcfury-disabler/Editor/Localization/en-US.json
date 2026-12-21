@@ -88,7 +88,7 @@
   "label.vrcfury_disabler.original_contacts_fix": "Disable descriptor collider fix",
   "label.vrcfury_disabler.original_contacts_fix:tooltip": "Skip VRCFury's automatic VRCAvatarDescriptor collider transform and mirror correction.",
   "label.vrcfury_disabler.avatar_preprocess_cleanup": "Disable temp build cleanup",
-  "label.vrcfury_disabler.avatar_preprocess_cleanup:tooltip": "Skip cleaning old VRCFury build outputs and SPS shader caches before upload.",
+  "label.vrcfury_disabler.avatar_preprocess_cleanup:tooltip": "Skip cleaning old VRCFury build outputs and SPS shader caches before uploads and play mode.",
   "label.vrcfury_disabler.suppress_sdk_warnings": "Disable SDK warning suppression",
   "label.vrcfury_disabler.suppress_sdk_warnings:tooltip": "Skip VRCFury hiding VRCSDK parameter and Write Defaults validation messages.",
   "label.vrcfury_disabler.sane_unity_settings": "Disable Unity settings changes",
@@ -105,5 +105,15 @@
   "label.vrcfury_disabler.disable_animation_binding_report": "Disable animation binding report",
   "label.vrcfury_disabler.disable_animation_binding_report:tooltip": "Skip collecting animation sources and property changes, adding VRCFuryDebugInfo components, and writing the binding-change build report. This speeds up editor builds and avoids extra debug components.",
   "label.vrcfury_disabler.optimize_progress_updates": "Optimize progress updates",
-  "label.vrcfury_disabler.optimize_progress_updates:tooltip": "Throttle progress bar updates and progress log messages during avatar and world builds to reduce UI repaint overhead. Final progress is still shown."
+  "label.vrcfury_disabler.optimize_progress_updates:tooltip": "Throttle progress bar updates and progress log messages during avatar and world builds to reduce UI repaint overhead. Final progress is still shown.",
+  "label.vrcfury_disabler.fix_debug_hashset": "Fix duplicate avatar debug hashes",
+  "label.vrcfury_disabler.fix_debug_hashset:tooltip": "Clear existing debug hashes and remove duplicate entries while rebuilding the avatar debug state map, preventing the list from growing on every build.",
+  "label.vrcfury_disabler.fix_menu_dup_folder": "Fix .dup. menu folder parsing",
+  "label.vrcfury_disabler.fix_menu_dup_folder:tooltip": "Treat .dup. as duplicate-folder syntax only when followed by a non-negative integer, so literal folder names do not crash menu path lookup.",
+  "label.vrcfury_disabler.optimize_get_component": "Optimize type component lookups",
+  "label.vrcfury_disabler.optimize_get_component:tooltip": "Use Unity's direct GetComponent(Type) for VFGameObject lookups instead of allocating a component array on every call.",
+  "label.vrcfury_disabler.optimize_shader_property_cache": "Optimize shader property cache",
+  "label.vrcfury_disabler.optimize_shader_property_cache:tooltip": "Clear VRCFury's shader property cache only when shader or shader include assets are imported, moved, or deleted, instead of after every unrelated asset import.",
+  "label.vrcfury_disabler.optimize_presave_verifier": "Optimize pre-save verification",
+  "label.vrcfury_disabler.optimize_presave_verifier:tooltip": "Skip scanning VRCFury's temporary build output under Packages/com.vrcfury.temp during asset saves while still validating all user assets."
 }

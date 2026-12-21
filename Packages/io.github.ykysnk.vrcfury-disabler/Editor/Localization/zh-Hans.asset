@@ -259,7 +259,7 @@ MonoBehaviour:
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.avatar_preprocess_cleanup
     translate: "\u7981\u7528\u6e05\u7406\u4e34\u65f6\u6784\u5efa\u6587\u4ef6\u903b\u8f91"
-    tooltip: "\u8DF3\u8FC7\u5728\u4E0A\u4F20\u524D\u6E05\u7406\u65E7\u7684 VRCFury \u6784\u5EFA\u8F93\u51FA\u548C SPS \u7740\u8272\u5668\u7F13\u5B58\u3002"
+    tooltip: "\u8df3\u8fc7\u5728\u4e0a\u4f20\u524d\u4e0e\u8fdb\u5165\u64ad\u653e\u6a21\u5f0f\u524d\u6e05\u7406\u65e7 VRCFury \u6784\u5efa\u8f93\u51fa\u4e0e SPS \u7740\u8272\u5668\u7f13\u5b58\u7684\u884c\u4e3a\u3002"
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.suppress_sdk_warnings
@@ -305,6 +305,31 @@ MonoBehaviour:
   - key: label.vrcfury_disabler.optimize_progress_updates
     translate: "\u4f18\u5316\u8fdb\u5ea6\u66f4\u65b0"
     tooltip: "\u5728 Avatar \u4e0e World \u6784\u5efa\u671f\u95f4\u9650\u5236\u8fdb\u5ea6\u6761\u66f4\u65b0\u4e0e\u8fdb\u5ea6\u65e5\u5fd7\u6d88\u606f\u7684\u9891\u7387\uff0c\u4ee5\u51cf\u5c11 UI \u91cd\u7ed8\u5f00\u9500\uff1b\u6700\u7ec8\u8fdb\u5ea6\u4ecd\u4f1a\u663e\u793a\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.fix_debug_hashset
+    translate: "\u4fee\u6b63 Avatar \u8c03\u8bd5\u54c8\u5e0c\u91cd\u590d"
+    tooltip: "\u91cd\u5efa Avatar \u8c03\u8bd5\u72b6\u6001\u6620\u5c04\u65f6\u6e05\u7a7a\u65e2\u6709\u8c03\u8bd5\u54c8\u5e0c\u5e76\u79fb\u9664\u91cd\u590d\u9879\uff0c\u907f\u514d\u6bcf\u6b21\u6784\u5efa\u90fd\u8ba9\u5217\u8868\u6301\u7eed\u589e\u957f\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.fix_menu_dup_folder
+    translate: "\u4fee\u6b63 .dup. \u83dc\u5355\u6587\u4ef6\u5939\u89e3\u6790"
+    tooltip: "\u4ec5\u5f53 .dup. \u540e\u63a5\u975e\u8d1f\u6574\u6570\u65f6\u624d\u5c06\u5176\u89c6\u4e3a\u91cd\u590d\u6587\u4ef6\u5939\u8bed\u6cd5\uff0c\u907f\u514d\u666e\u901a\u6587\u4ef6\u5939\u540d\u5bfc\u81f4\u83dc\u5355\u8def\u5f84\u67e5\u627e\u5d29\u6e83\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.optimize_get_component
+    translate: "\u4f18\u5316\u6309\u7c7b\u578b\u67e5\u627e\u7ec4\u4ef6"
+    tooltip: "\u5728 VFGameObject \u6309\u7c7b\u578b\u67e5\u627e\u7ec4\u4ef6\u65f6\u76f4\u63a5\u4f7f\u7528 Unity \u7684 GetComponent(Type)\uff0c\u907f\u514d\u6bcf\u6b21\u8c03\u7528\u90fd\u5206\u914d\u7ec4\u4ef6\u6570\u7ec4\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.optimize_shader_property_cache
+    translate: "\u4f18\u5316\u7740\u8272\u5668\u5c5e\u6027\u7f13\u5b58"
+    tooltip: "\u4ec5\u5728\u7740\u8272\u5668\u6216\u7740\u8272\u5668 include \u8d44\u6e90\u88ab\u5bfc\u5165\u3001\u79fb\u52a8\u6216\u5220\u9664\u65f6\u6e05\u7a7a VRCFury \u7684\u7740\u8272\u5668\u5c5e\u6027\u7f13\u5b58\uff0c\u800c\u4e0d\u662f\u6bcf\u6b21\u5bfc\u5165\u65e0\u5173\u8d44\u6e90\u90fd\u6e05\u7a7a\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.optimize_presave_verifier
+    translate: "\u4f18\u5316\u4fdd\u5b58\u524d\u9a8c\u8bc1"
+    tooltip: "\u5728\u4fdd\u5b58\u8d44\u6e90\u65f6\u8df3\u8fc7\u626b\u63cf Packages/com.vrcfury.temp \u4e0b\u7684 VRCFury \u4e34\u65f6\u6784\u5efa\u8f93\u51fa\uff0c\u540c\u65f6\u7ee7\u7eed\u9a8c\u8bc1\u6240\u6709\u7528\u6237\u8d44\u6e90\u3002"
     useTooltip: 1
     tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: f237d07dacd8444498ca1fb438608e3b, type: 3}

@@ -76,9 +76,14 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
         internal const string IdPlaymodeSettings = "playmode_settings";
         internal const string IdKeepEditorOnlyLonger = "keep_editoronly_longer";
         internal const string IdSpsMenuMove = "sps_menu_move";
+        internal const string IdFixDebugHashSet = "fix_debug_hashset";
+        internal const string IdFixMenuDupFolder = "fix_menu_dup_folder";
         internal const string IdOptimizeControllerNameDedup = "optimize_controller_name_dedup";
         internal const string IdDisableAnimationBindingReport = "disable_animation_binding_report";
         internal const string IdOptimizeProgressUpdates = "optimize_progress_updates";
+        internal const string IdOptimizeGetComponent = "optimize_get_component";
+        internal const string IdOptimizeShaderPropertyCache = "optimize_shader_property_cache";
+        internal const string IdOptimizePreSaveVerifier = "optimize_presave_verifier";
 
         internal static readonly string[] GroupOrder =
         {
@@ -95,6 +100,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
             new(IdPrefabOverrideRevert, "label.vrcfury_disabler.prefab_override_revert", GroupAvatar),
             new(IdRemoveExtraDescriptors, "label.vrcfury_disabler.remove_extra_descriptors", GroupAvatar),
             new(IdFixInvalidAnimator, "label.vrcfury_disabler.fix_invalid_animator", GroupAvatar),
+            new(IdFixDebugHashSet, "label.vrcfury_disabler.fix_debug_hashset", GroupAvatar),
             new(IdRemoveDefaultControllers, "label.vrcfury_disabler.remove_default_controllers", GroupAvatar),
             new(IdFixHumanoidHips, "label.vrcfury_disabler.fix_humanoid_hips", GroupAvatar),
             new(IdFixInvalidLayers, "label.vrcfury_disabler.fix_invalid_layers", GroupAvatar),
@@ -122,6 +128,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
             new(IdFixParticleSystems, "label.vrcfury_disabler.fix_particle_systems", GroupAssets),
             new(IdFixAudio, "label.vrcfury_disabler.fix_audio", GroupAssets),
             new(IdFixMenuIconTextures, "label.vrcfury_disabler.fix_menu_icon_textures", GroupAssets),
+            new(IdFixMenuDupFolder, "label.vrcfury_disabler.fix_menu_dup_folder", GroupAssets),
             new(IdFixMipmapStreaming, "label.vrcfury_disabler.fix_mipmap_streaming", GroupAssets),
             new(IdAddDebugParameter, "label.vrcfury_disabler.add_debug_parameter", GroupAssets),
             new(IdHideAnnoyingGizmos, "label.vrcfury_disabler.hide_annoying_gizmos", GroupAssets),
@@ -143,6 +150,10 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
             new(IdDisableAnimationBindingReport,
                 "label.vrcfury_disabler.disable_animation_binding_report", GroupOptimize),
             new(IdOptimizeProgressUpdates, "label.vrcfury_disabler.optimize_progress_updates", GroupOptimize),
+            new(IdOptimizeGetComponent, "label.vrcfury_disabler.optimize_get_component", GroupOptimize),
+            new(IdOptimizeShaderPropertyCache, "label.vrcfury_disabler.optimize_shader_property_cache",
+                GroupOptimize),
+            new(IdOptimizePreSaveVerifier, "label.vrcfury_disabler.optimize_presave_verifier", GroupOptimize),
         };
 
         internal static bool Get(string id) => EditorPrefs.GetBool(Prefix + id, false);

@@ -13,5 +13,8 @@ Currently available:
 - Fine-grained switches for VRCFury's automatic avatar upload fixes, controller/menu rewrites,
   auto-upgrades, startup hooks, and SPS menu movement. Each switch is implemented as a Harmony
   patch and restores VRCFury's native behavior when turned off.
+- Logic fixes for duplicate avatar debug hashes and literal `.dup.` menu folder names.
 - Independent optimization switches (enabled separately, default off): faster controller name
-  deduplication, disabling animation binding debug reports, and throttled progress updates.
+  deduplication, disabling animation binding debug reports, throttled progress updates, direct
+  type component lookups, shader property cache invalidation limited to shader changes, and
+  skipping temporary VRCFury build outputs during pre-save verification.

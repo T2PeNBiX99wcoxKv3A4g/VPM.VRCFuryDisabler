@@ -88,7 +88,7 @@
   "label.vrcfury_disabler.original_contacts_fix": "ディスクリプターコライダーの自動修正を無効にする",
   "label.vrcfury_disabler.original_contacts_fix:tooltip": "VRCFury による VRCAvatarDescriptor のコライダー変形とミラー補正をスキップします。",
   "label.vrcfury_disabler.avatar_preprocess_cleanup": "一時ビルドファイルの自動削除を無効にする",
-  "label.vrcfury_disabler.avatar_preprocess_cleanup:tooltip": "アップロード前に古い VRCFury ビルド出力と SPS シェーダーキャッシュを削除する処理をスキップします。",
+  "label.vrcfury_disabler.avatar_preprocess_cleanup:tooltip": "アップロード前と再生モード開始前に古い VRCFury のビルド出力と SPS シェーダーキャッシュを整理する処理をスキップします。",
   "label.vrcfury_disabler.suppress_sdk_warnings": "SDK 警告の自動抑制を無効にする",
   "label.vrcfury_disabler.suppress_sdk_warnings:tooltip": "VRCFury が VRCSDK のパラメーターおよび Write Defaults 検証メッセージを非表示にする処理をスキップします。",
   "label.vrcfury_disabler.sane_unity_settings": "Unity 設定の自動変更を無効にする",
@@ -105,5 +105,15 @@
   "label.vrcfury_disabler.disable_animation_binding_report": "アニメーションバインディングレポートを無効にする",
   "label.vrcfury_disabler.disable_animation_binding_report:tooltip": "アニメーションソースとプロパティ変更の収集、VRCFuryDebugInfo コンポーネントの追加、バインディング変更ビルドレポートの書き出しをスキップします。エディタービルドを高速化し、不要なデバッグコンポーネントを防ぎます。",
   "label.vrcfury_disabler.optimize_progress_updates": "進捗更新を最適化",
-  "label.vrcfury_disabler.optimize_progress_updates:tooltip": "アバターおよびワールドのビルド中に進捗バーと進捗ログメッセージの更新頻度を制限し、UI 再描画の負荷を減らします。最終的な進捗は引き続き表示されます。"
+  "label.vrcfury_disabler.optimize_progress_updates:tooltip": "アバターおよびワールドのビルド中に進捗バーと進捗ログメッセージの更新頻度を制限し、UI 再描画の負荷を減らします。最終的な進捗は引き続き表示されます。",
+  "label.vrcfury_disabler.fix_debug_hashset": "アバターのデバッグハッシュ重複を修正",
+  "label.vrcfury_disabler.fix_debug_hashset:tooltip": "アバターのデバッグステートマップを再構築する際に既存のデバッグハッシュをクリアし重複項目を除去して、ビルドごとにリストが増え続けるのを防ぎます。",
+  "label.vrcfury_disabler.fix_menu_dup_folder": ".dup. を含むメニューフォルダ名の解析を修正",
+  "label.vrcfury_disabler.fix_menu_dup_folder:tooltip": ".dup. の後に 0 以上の整数が続く場合のみ重複フォルダ構文として扱い、通常のフォルダ名でメニューパス検索がクラッシュしないようにします。",
+  "label.vrcfury_disabler.optimize_get_component": "型指定コンポーネント検索を最適化",
+  "label.vrcfury_disabler.optimize_get_component:tooltip": "VFGameObject の型指定検索で毎回コンポーネント配列を確保する代わりに、Unity の GetComponent(Type) を直接使用します。",
+  "label.vrcfury_disabler.optimize_shader_property_cache": "シェーダープロパティキャッシュを最適化",
+  "label.vrcfury_disabler.optimize_shader_property_cache:tooltip": "無関係なアセットのインポートごとではなく、シェーダーやシェーダーインクルードのインポート・移動・削除時のみ VRCFury のシェーダープロパティキャッシュをクリアします。",
+  "label.vrcfury_disabler.optimize_presave_verifier": "保存前検証を最適化",
+  "label.vrcfury_disabler.optimize_presave_verifier:tooltip": "アセット保存時に Packages/com.vrcfury.temp 配下の VRCFury 一時ビルド出力のスキャンをスキップしつつ、ユーザーアセットは引き続き検証します。"
 }

@@ -260,7 +260,7 @@ MonoBehaviour:
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.avatar_preprocess_cleanup
     translate: "Disable temp build cleanup"
-    tooltip: Skip cleaning old VRCFury build outputs and SPS shader caches before upload.
+    tooltip: Skip cleaning old VRCFury build outputs and SPS shader caches before uploads and play mode.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.suppress_sdk_warnings
@@ -306,6 +306,31 @@ MonoBehaviour:
   - key: label.vrcfury_disabler.optimize_progress_updates
     translate: "Optimize progress updates"
     tooltip: Throttle progress bar updates and progress log messages during avatar and world builds to reduce UI repaint overhead. Final progress is still shown.
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.fix_debug_hashset
+    translate: "Fix duplicate avatar debug hashes"
+    tooltip: Clear existing debug hashes and remove duplicate entries while rebuilding the avatar debug state map, preventing the list from growing on every build.
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.fix_menu_dup_folder
+    translate: "Fix .dup. menu folder parsing"
+    tooltip: Treat .dup. as duplicate-folder syntax only when followed by a non-negative integer, so literal folder names do not crash menu path lookup.
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.optimize_get_component
+    translate: "Optimize type component lookups"
+    tooltip: Use Unity's direct GetComponent(Type) for VFGameObject lookups instead of allocating a component array on every call.
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.optimize_shader_property_cache
+    translate: "Optimize shader property cache"
+    tooltip: Clear VRCFury's shader property cache only when shader or shader include assets are imported, moved, or deleted, instead of after every unrelated asset import.
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.optimize_presave_verifier
+    translate: "Optimize pre-save verification"
+    tooltip: Skip scanning VRCFury's temporary build output under Packages/com.vrcfury.temp during asset saves while still validating all user assets.
     useTooltip: 1
     tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 2d99617e420d7c34cb6d21ef9d941b70, type: 3}

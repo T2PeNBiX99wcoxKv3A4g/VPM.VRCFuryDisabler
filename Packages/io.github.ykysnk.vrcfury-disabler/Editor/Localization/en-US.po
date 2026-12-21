@@ -274,7 +274,7 @@ msgid "label.vrcfury_disabler.avatar_preprocess_cleanup"
 msgstr "Disable temp build cleanup"
 
 msgid "label.vrcfury_disabler.avatar_preprocess_cleanup:tooltip"
-msgstr "Skip cleaning old VRCFury build outputs and SPS shader caches before upload."
+msgstr "Skip cleaning old VRCFury build outputs and SPS shader caches before uploads and play mode."
 
 msgid "label.vrcfury_disabler.suppress_sdk_warnings"
 msgstr "Disable SDK warning suppression"
@@ -326,3 +326,33 @@ msgstr "Optimize progress updates"
 
 msgid "label.vrcfury_disabler.optimize_progress_updates:tooltip"
 msgstr "Throttle progress bar updates and progress log messages during avatar and world builds to reduce UI repaint overhead. Final progress is still shown."
+
+msgid "label.vrcfury_disabler.fix_debug_hashset"
+msgstr "Fix duplicate avatar debug hashes"
+
+msgid "label.vrcfury_disabler.fix_debug_hashset:tooltip"
+msgstr "Clear existing debug hashes and remove duplicate entries while rebuilding the avatar debug state map, preventing the list from growing on every build."
+
+msgid "label.vrcfury_disabler.fix_menu_dup_folder"
+msgstr "Fix .dup. menu folder parsing"
+
+msgid "label.vrcfury_disabler.fix_menu_dup_folder:tooltip"
+msgstr "Treat .dup. as duplicate-folder syntax only when followed by a non-negative integer, so literal folder names do not crash menu path lookup."
+
+msgid "label.vrcfury_disabler.optimize_get_component"
+msgstr "Optimize type component lookups"
+
+msgid "label.vrcfury_disabler.optimize_get_component:tooltip"
+msgstr "Use Unity's direct GetComponent(Type) for VFGameObject lookups instead of allocating a component array on every call."
+
+msgid "label.vrcfury_disabler.optimize_shader_property_cache"
+msgstr "Optimize shader property cache"
+
+msgid "label.vrcfury_disabler.optimize_shader_property_cache:tooltip"
+msgstr "Clear VRCFury's shader property cache only when shader or shader include assets are imported, moved, or deleted, instead of after every unrelated asset import."
+
+msgid "label.vrcfury_disabler.optimize_presave_verifier"
+msgstr "Optimize pre-save verification"
+
+msgid "label.vrcfury_disabler.optimize_presave_verifier:tooltip"
+msgstr "Skip scanning VRCFury's temporary build output under Packages/com.vrcfury.temp during asset saves while still validating all user assets."
