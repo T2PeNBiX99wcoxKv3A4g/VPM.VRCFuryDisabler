@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.1](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/compare/0.2.0..0.2.1) - 2026-12-21
+
+### 🐛 Bug Fixes
+
+- Add documentation URL and bump version to 0.2.1 - ([07ba51a](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/07ba51ae7e97ef0e153b3d560805be9665458935))
+
+### Action
+
+- Update `CHANGELOG.md` - ([37ebd51](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/37ebd511cee3fb42a206a80a581434cadadcae8c))
+
+
 ## [0.2.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/compare/0.1.3..0.2.0) - 2026-12-21
 
 ### ⛰️  Features
