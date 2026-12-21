@@ -16,7 +16,6 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
     {
         private static readonly Type? VRCFuryBuilderType = ReflectionUtils.FindType("VF.Builder.VRCFuryBuilder");
         private static readonly Type? VRCFProgressWindowType = ReflectionUtils.FindType("VF.VRCFProgressWindow");
-        private static readonly Type? ApplyVrcfuryHookType = ReflectionUtils.FindType("VF.Hooks.ApplyVrcfuryHook");
         private static readonly Type EditorWindowType = typeof(EditorWindow);
 
         private static readonly MethodInfo? CreateMethod =
@@ -79,18 +78,21 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private class Run : PatchMethod<Run>
         {
-            public override MethodInfo? TargetMethod { get; } =
+            public override bool Enabled
+            {
+                get
+                {
+#if VRCF_DISABLER_AVATARS
+                    return true;
+#else
+                    return false;
+#endif
+                }
+            }
+
+            public override MethodInfo? TargetMethod =>
                 ReflectionUtils.FindMethod(VRCFuryBuilderType, nameof(Run));
             public override string TranspilerMethod => nameof(Transpiler);
-
-            protected override bool Prepare(MethodInfo? original, Harmony harmony)
-            {
-#if VRCF_DISABLER_AVATARS
-                return true;
-#else
-                return false;
-#endif
-            }
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
@@ -115,19 +117,22 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private class ApplyFuryConfigs : PatchMethod<ApplyFuryConfigs>
         {
-            public override MethodInfo? TargetMethod { get; } =
+            public override bool Enabled
+            {
+                get
+                {
+#if VRCF_DISABLER_AVATARS
+                    return true;
+#else
+                    return false;
+#endif
+                }
+            }
+
+            public override MethodInfo? TargetMethod =>
                 ReflectionUtils.FindMethod(VRCFuryBuilderType, nameof(ApplyFuryConfigs));
 
             public override string TranspilerMethod => nameof(Transpiler);
-
-            protected override bool Prepare(MethodInfo? original, Harmony harmony)
-            {
-#if VRCF_DISABLER_AVATARS
-                return true;
-#else
-                return false;
-#endif
-            }
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
@@ -147,28 +152,22 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private class Process : PatchMethod<Process>
         {
-            public override MethodInfo? TargetMethod { get; } =
-                ReflectionUtils.GetNestedMethod(ApplyVrcfuryHookType, nameof(Process));
+            public override bool Enabled
+            {
+                get
+                {
+#if VRCF_DISABLER_WORLDS
+                    return true;
+#else
+                    return false;
+#endif
+                }
+            }
+
+            public override MethodInfo? TargetMethod => ReflectionUtils.GetNestedMethod(
+                ReflectionUtils.FindType("VF.Hooks.ApplyVrcfuryHook"), nameof(Process));
 
             public override string TranspilerMethod => nameof(Transpiler);
-
-            protected override bool Prepare(MethodInfo? original, Harmony harmony)
-            {
-#if VRCF_DISABLER_WORLDS
-                return true;
-#else
-                return false;
-#endif
-            }
-
-            protected override Exception? Cleanup(Exception? exception, Harmony harmony, MethodInfo? original)
-            {
-#if VRCF_DISABLER_WORLDS
-                return exception;
-#else
-                return null;
-#endif
-            }
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
