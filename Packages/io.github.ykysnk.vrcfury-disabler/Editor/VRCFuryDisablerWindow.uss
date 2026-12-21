@@ -3,6 +3,19 @@
     padding: 10px;
 }
 
+.vrcf-disabler-header {
+    flex-direction: row;
+    align-items: center;
+    margin: 2px 0 10px 2px;
+}
+
+.vrcf-disabler-header-icon {
+    width: 20px;
+    height: 20px;
+    margin: 0 8px 0 0;
+    flex-shrink: 0;
+}
+
 .vrcf-disabler-card {
     padding: 10px;
     margin: 0 0 8px 0;
@@ -13,16 +26,10 @@
 }
 
 .vrcf-disabler-title {
-    margin: 0 0 4px 0;
-    font-size: 14px;
+    margin: 0;
+    font-size: 18px;
     -unity-font-style: bold;
     color: rgb(120, 165, 255);
-}
-
-.vrcf-disabler-description {
-    white-space: normal;
-    font-size: 11px;
-    color: rgba(180, 188, 202, 0.95);
 }
 
 .vrcf-disabler-hint {

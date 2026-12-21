@@ -3,7 +3,6 @@
   "label.language_auto": "Auto",
   "label.language_auto:tooltip": "Select the language automatically from the system language.",
   "label.vrcfury_disabler.window_title": "VRCFury Disabler",
-  "label.vrcfury_disabler.description": "Every option is disabled by default. Options only change VRCFury behavior when explicitly enabled, and are saved across projects.",
   "label.vrcfury_disabler.progress_window_rewrite": "Rewrite VRCFury progress window",
   "label.vrcfury_disabler.progress_window_rewrite:tooltip": "Suppress VRCFury's custom editor progress window during uploads and builds.",
   "label.vrcfury_disabler.progress_window_rewrite_hint": "Removes VRCFury's custom progress window during avatar and world builds. Enable this if the native window leaks or prevents uploading. Changes apply to the next build."

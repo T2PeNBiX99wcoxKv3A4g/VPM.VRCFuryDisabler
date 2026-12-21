@@ -3,7 +3,6 @@
   "label.language_auto": "自动",
   "label.language_auto:tooltip": "根据系统语言自动选择。",
   "label.vrcfury_disabler.window_title": "VRCFury Disabler",
-  "label.vrcfury_disabler.description": "所有选项默认关闭。只有明确启用后才会改变 VRCFury 的行为，设置会在项目之间保存。",
   "label.vrcfury_disabler.progress_window_rewrite": "改写 VRCFury 进度窗口",
   "label.vrcfury_disabler.progress_window_rewrite:tooltip": "在上传和构建期间隐藏 VRCFury 的自定义编辑器进度窗口。",
   "label.vrcfury_disabler.progress_window_rewrite_hint": "在 Avatar 和 World 构建期间移除 VRCFury 的自定义进度窗口。如果原窗口会泄漏或导致无法上传，请启用此选项。更改将在下一次构建时生效。"

@@ -18,9 +18,6 @@ msgstr "システムの言語に合わせて自動的に選択します。"
 msgid "label.vrcfury_disabler.window_title"
 msgstr "VRCFury Disabler"
 
-msgid "label.vrcfury_disabler.description"
-msgstr "すべてのオプションはデフォルトで無効です。明示的に有効にした場合のみ VRCFury の動作を変更し、設定はプロジェクト間で共有されます。"
-
 msgid "label.vrcfury_disabler.progress_window_rewrite"
 msgstr "VRCFury の進捗ウィンドウを書き換える"
 

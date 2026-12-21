@@ -2,8 +2,9 @@
 
 Disables hidden features you didn't ask for.
 
-Open `Tools/VRCFury Disabler` to configure the switches. Every option is disabled by default, and
-the state is shared across projects through EditorPrefs.
+Open `Tools/VRCFury Disabler` or `Edit > Preferences > VRCFury Disabler` to configure the
+switches. Every option is disabled by default, and the state is shared across projects through
+EditorPrefs.
 
 Currently available:
 

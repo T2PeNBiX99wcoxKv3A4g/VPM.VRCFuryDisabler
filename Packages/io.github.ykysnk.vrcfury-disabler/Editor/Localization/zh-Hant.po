@@ -18,9 +18,6 @@ msgstr "根據系統語言自動選擇。"
 msgid "label.vrcfury_disabler.window_title"
 msgstr "VRCFury Disabler"
 
-msgid "label.vrcfury_disabler.description"
-msgstr "所有選項預設關閉。只有明確啟用後才會改變 VRCFury 的行為，設定會跨專案保存。"
-
 msgid "label.vrcfury_disabler.progress_window_rewrite"
 msgstr "改寫 VRCFury 進度視窗"
 

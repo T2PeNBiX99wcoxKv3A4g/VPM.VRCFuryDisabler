@@ -1,5 +1,5 @@
 using io.github.ykysnk.Localization.Editor;
-using io.github.ykysnk.VRCFuryDisabler.Editor.Patches;
+using io.github.ykysnk.utils.Editor;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -11,11 +11,6 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
     /// </summary>
     internal sealed class VRCFuryDisablerWindow : EditorWindow
     {
-        private const string UxmlPath =
-            "Packages/io.github.ykysnk.vrcfury-disabler/Editor/VRCFuryDisablerWindow.uxml";
-
-        private Toggle? _progressWindowRewrite;
-
         private void OnEnable()
         {
             LocalizationHelper.For(typeof(VRCFuryDisablerWindow)).OnLocalizationChanged += UpdateTitle;
@@ -30,39 +25,26 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
         private static void ShowWindow()
         {
             var window = GetWindow<VRCFuryDisablerWindow>();
-            window.titleContent = new GUIContent("label.vrcfury_disabler.window_title".S());
+            window.titleContent = VRCFuryDisablerIcons.Content("label.vrcfury_disabler.window_title".S());
             window.minSize = new Vector2(420, 220);
         }
 
         private void CreateGUI()
         {
-            var uxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(UxmlPath);
-            if (uxml == null)
+            var tree = VRCFuryDisablerView.Create(false);
+            if (tree == null)
             {
-                rootVisualElement.Add(new Label($"Failed to load {UxmlPath}"));
+                rootVisualElement.Add(BasicEditor.CreateUxmlImportErrorUI());
                 return;
             }
 
-            var tree = uxml.CloneTree();
-            tree.style.flexGrow = 1;
-            tree.UILocalize(true);
             rootVisualElement.Add(tree);
-
             UpdateTitle(LocalizationHelper.For(typeof(VRCFuryDisablerWindow)).SelectedLanguage);
-
-            _progressWindowRewrite = tree.Q<Toggle>("progressWindowRewrite");
-            _progressWindowRewrite.SetValueWithoutNotify(
-                VRCFuryDisablerSettings.ProgressWindowRewriteEnabled);
-            _progressWindowRewrite.RegisterValueChangedCallback(evt =>
-            {
-                VRCFuryDisablerSettings.ProgressWindowRewriteEnabled = evt.newValue;
-                VRCFuryBuilderPatch.SyncWithSettings();
-            });
         }
 
         private void UpdateTitle(string _)
         {
-            titleContent = new GUIContent("label.vrcfury_disabler.window_title".S());
+            titleContent = VRCFuryDisablerIcons.Content("label.vrcfury_disabler.window_title".S());
         }
     }
 }

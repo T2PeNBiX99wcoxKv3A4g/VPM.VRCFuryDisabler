@@ -1,10 +1,9 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
     <Style src="VRCFuryDisablerWindow.uss"/>
     <ui:VisualElement class="vrcf-disabler-root">
-        <ui:VisualElement class="vrcf-disabler-card">
+        <ui:VisualElement name="header" class="vrcf-disabler-header">
+            <ui:Image name="headerIcon" class="vrcf-disabler-header-icon"/>
             <ui:Label text="label.vrcfury_disabler.window_title" class="vrcf-disabler-title"/>
-            <ui:Label text="label.vrcfury_disabler.description"
-                       class="vrcf-disabler-description"/>
         </ui:VisualElement>
 
         <ui:VisualElement class="vrcf-disabler-card">

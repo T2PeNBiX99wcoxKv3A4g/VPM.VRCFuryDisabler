@@ -18,9 +18,6 @@ msgstr "Select the language automatically from the system language."
 msgid "label.vrcfury_disabler.window_title"
 msgstr "VRCFury Disabler"
 
-msgid "label.vrcfury_disabler.description"
-msgstr "Every option is disabled by default. Options only change VRCFury behavior when explicitly enabled, and are saved across projects."
-
 msgid "label.vrcfury_disabler.progress_window_rewrite"
 msgstr "Rewrite VRCFury progress window"
 

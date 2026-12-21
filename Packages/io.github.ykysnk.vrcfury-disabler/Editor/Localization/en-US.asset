@@ -30,12 +30,6 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: label.vrcfury_disabler.description
-    translate: Every option is disabled by default. Options only change VRCFury behavior
-      when explicitly enabled, and are saved across projects.
-    tooltip: 
-    useTooltip: 0
-    tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.progress_window_rewrite
     translate: Rewrite VRCFury progress window
     tooltip: Suppress VRCFury's custom editor progress window during uploads and

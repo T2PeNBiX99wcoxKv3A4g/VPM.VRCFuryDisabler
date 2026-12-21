@@ -30,12 +30,6 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: label.vrcfury_disabler.description
-    translate: "\u6240\u6709\u9009\u9879\u9ED8\u8BA4\u5173\u95ED\u3002\u53EA\u6709\u660E\u786E\u542F\u7528\u540E\u624D\u4F1A\u6539\u53D8
-      VRCFury \u7684\u884C\u4E3A\uFF0C\u8BBE\u7F6E\u4F1A\u5728\u9879\u76EE\u4E4B\u95F4\u4FDD\u5B58\u3002"
-    tooltip: 
-    useTooltip: 0
-    tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.progress_window_rewrite
     translate: "\u6539\u5199 VRCFury \u8FDB\u5EA6\u7A97\u53E3"
     tooltip: "\u5728\u4E0A\u4F20\u548C\u6784\u5EFA\u671F\u95F4\u9690\u85CF VRCFury

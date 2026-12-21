@@ -18,9 +18,6 @@ msgstr "根据系统语言自动选择。"
 msgid "label.vrcfury_disabler.window_title"
 msgstr "VRCFury Disabler"
 
-msgid "label.vrcfury_disabler.description"
-msgstr "所有选项默认关闭。只有明确启用后才会改变 VRCFury 的行为，设置会在项目之间保存。"
-
 msgid "label.vrcfury_disabler.progress_window_rewrite"
 msgstr "改写 VRCFury 进度窗口"
 
