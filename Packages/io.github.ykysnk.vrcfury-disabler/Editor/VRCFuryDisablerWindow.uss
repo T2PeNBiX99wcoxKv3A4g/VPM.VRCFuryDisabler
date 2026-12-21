@@ -1,19 +1,21 @@
 .vrcf-disabler-root {
     flex-grow: 1;
-    padding: 10px;
+    padding: 12px 12px 10px 12px;
 }
 
 .vrcf-disabler-header {
     flex-direction: row;
     align-items: center;
-    margin: 2px 0 10px 2px;
+    margin: 0 0 12px 0;
+    padding: 2px 2px 8px 2px;
 }
 
 .vrcf-disabler-header-icon {
-    width: 20px;
-    height: 20px;
-    margin: 0 8px 0 0;
+    width: 24px;
+    height: 24px;
+    margin: 0 10px 0 0;
     flex-shrink: 0;
+    align-self: center;
 }
 
 .vrcf-disabler-scroll {
@@ -26,7 +28,7 @@
 }
 
 .vrcf-disabler-card {
-    padding: 10px;
+    padding: 12px;
     margin: 0 0 8px 0;
     background-color: rgba(128, 128, 128, 0.07);
     border-width: 1px;
@@ -35,17 +37,21 @@
 }
 
 .vrcf-disabler-group-title {
-    margin: 0 0 6px 0;
+    margin: 0 0 8px 0;
     font-size: 12px;
     -unity-font-style: bold;
     color: rgb(120, 165, 255);
+}
+
+.vrcf-disabler-toggle-item {
+    margin: 4px 0 8px 0;
 }
 
 .vrcf-disabler-toggle.unity-base-field {
     flex-direction: row-reverse;
     justify-content: flex-end;
     align-items: center;
-    margin: 2px 0;
+    margin: 0;
 }
 
 .vrcf-disabler-toggle .unity-base-field__label {
@@ -61,10 +67,20 @@
     margin: 0;
 }
 
+.vrcf-disabler-toggle-description {
+    margin: 1px 0 0 19px;
+    font-size: 11px;
+    color: rgba(170, 170, 170, 0.9);
+    white-space: normal;
+}
+
 .vrcf-disabler-title {
     margin: 0;
-    font-size: 18px;
+    padding: 0;
+    min-height: 24px;
+    font-size: 20px;
     -unity-font-style: bold;
+    -unity-text-align: middle-left;
     color: rgb(120, 165, 255);
 }
 

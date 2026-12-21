@@ -22,7 +22,7 @@ msgid "label.vrcfury_disabler.progress_window_rewrite"
 msgstr "VRCFury の進捗ウィンドウを無効にする"
 
 msgid "label.vrcfury_disabler.progress_window_rewrite:tooltip"
-msgstr "アップロードおよびビルド時に VRCFury 独自のエディター進捗ウィンドウを抑制します。"
+msgstr "VRCFury は通常、アバターとワールドのビルド中に独自の進捗ウィンドウを開きます。有効にすると、そのウィンドウを表示せず、進捗を Unity 標準の進捗バーとログに表示します。"
 
 msgid "label.vrcfury_disabler.progress_window_rewrite_hint"
 msgstr "アバターおよびワールドのビルド時に VRCFury の独自進捗ウィンドウを削除します。元のウィンドウがリークする場合やアップロードの障害になる場合は有効にしてください。変更は次回のビルドから適用されます。"
@@ -46,259 +46,259 @@ msgid "label.vrcfury_disabler.gesture_fx_layer_move"
 msgstr "Gesture/FX レイヤー移動を無効にする"
 
 msgid "label.vrcfury_disabler.gesture_fx_layer_move:tooltip"
-msgstr "Gesture と FX コントローラー間でレイヤーを移動またはコピーする VRCFury の自動 Gesture/FX 競合修正をスキップします。"
+msgstr "VRCFury は通常、Gesture と FX コントローラー間の競合を解決するため、レイヤーを移動またはコピーします。有効にすると、この自動レイヤー移動をスキップし、コントローラーを作成時の状態のままにします。"
 
 msgid "label.vrcfury_disabler.mask_base_fix"
 msgstr "マスクとベースレイヤーの自動修正を無効にする"
 
 msgid "label.vrcfury_disabler.mask_base_fix:tooltip"
-msgstr "コントローラーに対する VRCFury の自動マスク整理とベースレイヤー挿入をスキップします。"
+msgstr "VRCFury は通常、コントローラーのマスクを整理し、ベースレイヤーとマスク設定を自動で挿入します。有効にすると、このマスクとベースレイヤーの自動修正をスキップします。"
 
 msgid "label.vrcfury_disabler.animation_safe_rename"
 msgstr "オブジェクト名の自動変更を無効にする"
 
 msgid "label.vrcfury_disabler.animation_safe_rename:tooltip"
-msgstr "スラッシュや重複した名前を持つオブジェクトを VRCFury が自動的に改名する処理をスキップします。"
+msgstr "VRCFury は通常、スラッシュや重複した名前を持つオブジェクトをアニメーションパスが安全になるよう自動改名します。有効にすると、自動改名をスキップして元のオブジェクト名を維持します。"
 
 msgid "label.vrcfury_disabler.prefab_override_revert"
 msgstr "Prefab オーバーライドの自動復元を無効にする"
 
 msgid "label.vrcfury_disabler.prefab_override_revert:tooltip"
-msgstr "アバタービルドやプレイモード前に VRCFury コンポーネントのプロパティ上書きを VRCFury が元に戻す処理をスキップします。"
+msgstr "VRCFury は通常、アバタービルドと再生モードの前に VRCFury コンポーネントのプロパティ上書きを元に戻します。有効にすると、そのプレハブ上書きを変更しません。"
 
 msgid "label.vrcfury_disabler.remove_extra_descriptors"
 msgstr "追加 Avatar ディスクリプタの削除を無効にする"
 
 msgid "label.vrcfury_disabler.remove_extra_descriptors:tooltip"
-msgstr "アバターから余分な VRCAvatarDescriptor コンポーネントを削除する処理をスキップします。"
+msgstr "VRCFury は通常、アバターから余分な VRCAvatarDescriptor コンポーネントを削除し、1 つだけにします。有効にすると、余分なディスクリプターを残します。"
 
 msgid "label.vrcfury_disabler.fix_invalid_animator"
 msgstr "Animator の自動追加・修正を無効にする"
 
 msgid "label.vrcfury_disabler.fix_invalid_animator:tooltip"
-msgstr "アバターの Animator が欠落または無効な場合に Animator または汎用アバターを追加する処理をスキップします。"
+msgstr "VRCFury は通常、アバターの Animator が不足または無効な場合に Animator や汎用アバター設定を追加します。有効にすると、この自動修正をスキップします。"
 
 msgid "label.vrcfury_disabler.remove_default_controllers"
 msgstr "デフォルト Additive の削除を無効にする"
 
 msgid "label.vrcfury_disabler.remove_default_controllers:tooltip"
-msgstr "アバターからデフォルトの Additive コントローラーを削除する処理をスキップします。"
+msgstr "VRCFury は通常、アバターからデフォルトの Additive コントローラーを削除します。有効にすると、デフォルトの Additive コントローラーを残します。"
 
 msgid "label.vrcfury_disabler.fix_humanoid_hips"
 msgstr "Humanoid Hips の自動修正を無効にする"
 
 msgid "label.vrcfury_disabler.fix_humanoid_hips:tooltip"
-msgstr "修正済みの腰マッピングで Animator アバターを自動的に置き換える処理をスキップします。"
+msgstr "VRCFury は通常、Humanoid の Hips 対応を修正したアバターで Animator の Avatar を置き換えます。有効にすると、Hips 対応を自動変更しません。"
 
 msgid "label.vrcfury_disabler.fix_invalid_layers"
 msgstr "無効なレイヤー配列の修正を無効にする"
 
 msgid "label.vrcfury_disabler.fix_invalid_layers:tooltip"
-msgstr "アバターディスクリプタ上の null のアニメーションレイヤー配列や重複した FX レイヤーを修正する処理をスキップします。"
+msgstr "VRCFury は通常、アバターディスクリプターの null アニメーションレイヤー配列や重複した FX レイヤーを修正します。有効にすると、これらのレイヤー修正をスキップします。"
 
 msgid "label.vrcfury_disabler.fill_unset_playable_layers"
 msgstr "未設定の Playable Layer の自動補完を無効にする"
 
 msgid "label.vrcfury_disabler.fill_unset_playable_layers:tooltip"
-msgstr "None に設定されたカスタムプレイアブルレイヤー用のコントローラーを作成する処理をスキップします。"
+msgstr "VRCFury は通常、None に設定されたカスタム Playable Layer 用のコントローラーを作成します。有効にすると、未設定の Playable Layer を None のままにします。"
 
 msgid "label.vrcfury_disabler.cleanup_empty_layers"
 msgstr "空のアニメーションの自動整理を無効にする"
 
 msgid "label.vrcfury_disabler.cleanup_empty_layers:tooltip"
-msgstr "無効なアニメーションバインディング、空のレイヤー、空のサブアニメーターを削除する処理をスキップします。"
+msgstr "VRCFury は通常、無効なアニメーションバインディング、空のレイヤー、空のサブアニメーターを削除します。有効にすると、空のアニメーションの整理をスキップします。"
 
 msgid "label.vrcfury_disabler.fix_write_defaults"
 msgstr "Write Defaults の自動修正を無効にする"
 
 msgid "label.vrcfury_disabler.fix_write_defaults:tooltip"
-msgstr "VRCFury による Write Defaults の自動検出と確認をスキップし、未管理レイヤーの Write Defaults を変更しません。"
+msgstr "VRCFury は通常、Write Defaults の混在を検出して修正を促し、選択した戦略をレイヤーに適用します。有効にすると、自動検出・確認・修正をスキップしますが、明示的な FixWriteDefaults や MMD 互換設定は引き続き適用されます。"
 
 msgid "label.vrcfury_disabler.fix_bad_controller_params"
 msgstr "コントローラーパラメーターの修正を無効にする"
 
 msgid "label.vrcfury_disabler.fix_bad_controller_params:tooltip"
-msgstr "無効なコントローラーパラメーターの型や参照をアップグレードまたは削除する処理をスキップします。"
+msgstr "VRCFury は通常、無効なコントローラーパラメーターの型や参照をアップグレードまたは削除します。有効にすると、これらのパラメーター修正をスキップします。"
 
 msgid "label.vrcfury_disabler.unique_controller_names"
 msgstr "重複したコントローラー名の自動リネームを無効にする"
 
 msgid "label.vrcfury_disabler.unique_controller_names:tooltip"
-msgstr "コントローラー間で重複するレイヤー名やステート名を改名する処理をスキップします。"
+msgstr "VRCFury は通常、コントローラー内の重複したレイヤー名と兄弟ステート名を一意に改名します。有効にすると、重複名を変更せずに残します。"
 
 msgid "label.vrcfury_disabler.unsync_aap_parameters"
 msgstr "AAP パラメーターの非同期化を無効にする"
 
 msgid "label.vrcfury_disabler.unsync_aap_parameters:tooltip"
-msgstr "FX ブレンドツリーでアニメーションされるパラメーターのネットワーク同期を自動的に解除する処理をスキップします。"
+msgstr "VRCFury は通常、FX ブレンドツリーでアニメーションされるパラメーターのネットワーク同期を自動で無効にします。有効にすると、そのパラメーターの元の同期設定を維持します。"
 
 msgid "label.vrcfury_disabler.unsync_vrc_globals"
 msgstr "VRChat グローバルパラメーターの非同期化を無効にする"
 
 msgid "label.vrcfury_disabler.unsync_vrc_globals:tooltip"
-msgstr "エクスプレッションパラメーター内の VRChat 組み込みグローバルパラメーターの同期を自動的に解除する処理をスキップします。"
+msgstr "VRCFury は通常、表現パラメーター内の VRChat 組み込みグローバルパラメーターを非同期化します。有効にすると、その同期設定を変更しません。"
 
 msgid "label.vrcfury_disabler.local_synced_drivers"
 msgstr "同期パラメータードライバーのローカル化分割を無効にする"
 
 msgid "label.vrcfury_disabler.local_synced_drivers:tooltip"
-msgstr "VRCFury レイヤー上の同期パラメータードライバーをローカル専用ドライバーに分割する処理をスキップします。"
+msgstr "VRCFury は通常、VRCFury レイヤー上の同期パラメータードライバーをローカル専用ドライバーに分割します。有効にすると、分割せず同期状態のままにします。"
 
 msgid "label.vrcfury_disabler.flatten_trees"
 msgstr "アニメーションツリーのフラット化を無効にする"
 
 msgid "label.vrcfury_disabler.flatten_trees:tooltip"
-msgstr "定数チェックの折りたたみやブレンドツリーの子とクリップの統合をスキップします。"
+msgstr "VRCFury は通常、最適化時に定数チェックを畳み込み、ブレンドツリーの子ノードとクリップを統合します。有効にすると、アニメーションツリーのフラット化をスキップします。"
 
 msgid "label.vrcfury_disabler.layer_to_tree"
 msgstr "Layer to Tree 最適化を無効にする"
 
 msgid "label.vrcfury_disabler.layer_to_tree:tooltip"
-msgstr "管理対象の FX レイヤーに対する自動 Layer to Tree 最適化をスキップします。"
+msgstr "VRCFury は通常、管理対象の FX レイヤーに対して Layer to Tree 最適化を実行します。有効にすると、Layer to Tree 最適化をスキップします。"
 
 msgid "label.vrcfury_disabler.fix_partially_weighted_aaps"
 msgstr "部分ウェイト AAP の保護を無効にする"
 
 msgid "label.vrcfury_disabler.fix_partially_weighted_aaps:tooltip"
-msgstr "ブレンドツリーに重みゼロの AAP 保護クリップを追加する処理をスキップします。"
+msgstr "VRCFury は通常、ブレンドツリーにウエイト 0 の AAP 保護クリップを追加します。有効にすると、その追加クリップを生成しません。"
 
 msgid "label.vrcfury_disabler.fix_tree_length"
 msgstr "ブレンドツリー長さの自動修正を無効にする"
 
 msgid "label.vrcfury_disabler.fix_tree_length:tooltip"
-msgstr "長さ調整クリップや極端なタイムスケールでブレンドツリーをラップする処理をスキップします。"
+msgstr "VRCFury は通常、長さを修正するクリップと極端なタイムスケールでブレンドツリーをラップします。有効にすると、このブレンドツリー長さ修正をスキップします。"
 
 msgid "label.vrcfury_disabler.fix_empty_motion"
 msgstr "空のモーションの自動補完を無効にする"
 
 msgid "label.vrcfury_disabler.fix_empty_motion:tooltip"
-msgstr "Write Defaults オフの空の FX ステートに noop クリップを挿入する処理をスキップします。"
+msgstr "VRCFury は通常、Write Defaults がオフの空の FX ステートに noop クリップを挿入します。有効にすると、空のモーションの自動補完をスキップします。"
 
 msgid "label.vrcfury_disabler.separate_descriptor_blendshapes"
 msgstr "ディスクリプター BlendShape の分離を無効にする"
 
 msgid "label.vrcfury_disabler.separate_descriptor_blendshapes:tooltip"
-msgstr "アニメーションされるディスクリプタシェイプ用にメッシュを複製し VF_Animated_* ブレンドシェイプを作成する処理をスキップします。"
+msgstr "VRCFury は通常、アバターディスクリプター経由でアニメーションされる BlendShape 用にメッシュを複製し VF_Animated_* を作成します。有効にすると、この BlendShape 分離処理をスキップします。"
 
 msgid "label.vrcfury_disabler.fix_animated_physbones"
 msgstr "PhysBone の isAnimated 自動設定を無効にする"
 
 msgid "label.vrcfury_disabler.fix_animated_physbones:tooltip"
-msgstr "ヒューマノイドボーンまたはアバタールートをルートとする PhysBone に isAnimated を設定する処理をスキップします。"
+msgstr "VRCFury は通常、人型ボーンまたはアバタールートに配置された PhysBone の isAnimated を有効にします。有効にすると、PhysBone の isAnimated を変更しません。"
 
 msgid "label.vrcfury_disabler.fix_particle_systems"
 msgstr "パーティクルシステムの自動修正を無効にする"
 
 msgid "label.vrcfury_disabler.fix_particle_systems:tooltip"
-msgstr "ParticleSystem の停止アクションの変更や TrailRenderer の自動破棄の無効化をスキップします。"
+msgstr "VRCFury は通常、VRChat との互換性のために ParticleSystem の停止動作を変更し、TrailRenderer の自動破棄を無効にします。有効にすると、これらのパーティクル修正をスキップします。"
 
 msgid "label.vrcfury_disabler.fix_audio"
 msgstr "アバターオーディオの自動修正を無効にする"
 
 msgid "label.vrcfury_disabler.fix_audio:tooltip"
-msgstr "バックグラウンド読み込み用にオーディオクリップを複製し、モバイルで未対応のオーディオを削除する処理をスキップします。"
+msgstr "VRCFury は通常、バックグラウンド読み込み用にオーディオクリップを複製し、モバイルで未対応のオーディオを削除します。有効にすると、これらのオーディオ修正をスキップします。"
 
 msgid "label.vrcfury_disabler.action_conflict_resolver"
 msgstr "Action 競合リゾルバーを無効にする"
 
 msgid "label.vrcfury_disabler.action_conflict_resolver:tooltip"
-msgstr "Action PlayableLayerControl ビヘイビアをレイヤーごとのコントロールに書き換える処理をスキップします。"
+msgstr "VRCFury は通常、競合を避けるため Action PlayableLayerControl ビヘイビアをレイヤーごとのコントロールに書き換えます。有効にすると、この Action 競合リゾルバーをスキップします。"
 
 msgid "label.vrcfury_disabler.tracking_conflict_resolver"
 msgstr "トラッキング競合リゾルバーを無効にする"
 
 msgid "label.vrcfury_disabler.tracking_conflict_resolver:tooltip"
-msgstr "TrackingControl ビヘイビアを生成されたトラッキングレイヤーに統合する処理をスキップします。"
+msgstr "VRCFury は通常、TrackingControl ビヘイビアを生成されたトラッキングレイヤーに統合します。有効にすると、このトラッキング競合リゾルバーをスキップします。"
 
 msgid "label.vrcfury_disabler.finalize_menu"
 msgstr "メニューの自動並べ替えと整理を無効にする"
 
 msgid "label.vrcfury_disabler.finalize_menu:tooltip"
-msgstr "アバターメニュー内の並べ替え、分割、無効なコントロールやパラメーターの整理をスキップします。"
+msgstr "VRCFury は通常、アバターメニューの項目を並べ替え、分割し、無効なコントロールやパラメーターを整理します。有効にすると、このメニュー並べ替えと整理をスキップします。"
 
 msgid "label.vrcfury_disabler.fix_menu_icon_textures"
 msgstr "メニューアイコンの自動最適化を無効にする"
 
 msgid "label.vrcfury_disabler.fix_menu_icon_textures:tooltip"
-msgstr "無効なメニューアイコンのテクスチャのリサイズ、圧縮、複製、削除をスキップします。"
+msgstr "VRCFury は通常、VRChat の制限を満たすためメニューアイコンをリサイズ・圧縮・複製し、無効なアイコンを削除します。有効にすると、このメニューアイコン最適化をスキップします。"
 
 msgid "label.vrcfury_disabler.fix_mipmap_streaming"
 msgstr "ミップマップストリーミングの自動修正を無効にする"
 
 msgid "label.vrcfury_disabler.fix_mipmap_streaming:tooltip"
-msgstr "アバター全体でミップマップストリーミングを有効にするためにテクスチャとマテリアルを複製する処理をスキップします。"
+msgstr "VRCFury は通常、アバター全体で Mipmap Streaming を有効にするためテクスチャとマテリアルを複製します。有効にすると、この Mipmap Streaming 修正をスキップします。"
 
 msgid "label.vrcfury_disabler.add_debug_parameter"
 msgstr "デバッグパラメーターの自動追加を無効にする"
 
 msgid "label.vrcfury_disabler.add_debug_parameter:tooltip"
-msgstr "VRCFury の非同期 VF デバッグパラメーターをエクスプレッションパラメーターに追加する処理をスキップします。"
+msgstr "VRCFury は通常、非同期の VF デバッグパラメーターを表現パラメーターに追加します。有効にすると、デバッグパラメーターを追加しません。"
 
 msgid "label.vrcfury_disabler.hide_annoying_gizmos"
 msgstr "追加ギズモの自動非表示を無効にする"
 
 msgid "label.vrcfury_disabler.hide_annoying_gizmos:tooltip"
-msgstr "新しく追加されたコンタクト、ライト、PhysBone に VRCFuryHideGizmoUnlessSelected を追加する処理をスキップします。"
+msgstr "VRCFury は通常、新しく追加したコンタクト・ライト・PhysBone に VRCFuryHideGizmoUnlessSelected を追加します。有効にすると、自分で非表示にしない限り追加ギズモは表示されたままになります。"
 
 msgid "label.vrcfury_disabler.parameter_compressor"
 msgstr "パラメーターコンプレッサーを無効にする"
 
 msgid "label.vrcfury_disabler.parameter_compressor:tooltip"
-msgstr "VRCFury の自動パラメーター圧縮、デスクトップ同期データ、モバイルパラメーター調整をスキップします。"
+msgstr "VRCFury は通常、パラメーターを自動圧縮し、デスクトップ同期データを保存し、モバイル向けパラメーターを揃えます。有効にすると、パラメーター圧縮をスキップしますが、デバッグコピーとビルドレポートは引き続き実行されます。"
 
 msgid "label.vrcfury_disabler.upgrade_to_vrc_constraints"
 msgstr "VRCConstraints への自動変換を無効にする"
 
 msgid "label.vrcfury_disabler.upgrade_to_vrc_constraints:tooltip"
-msgstr "Unity の制約を VRCConstraints に自動変換する VRCFury の処理をスキップします。"
+msgstr "VRCFury は通常、対応する Unity の制約を VRCConstraints に自動変換します。有効にすると、Unity の制約をそのまま残します。"
 
 msgid "label.vrcfury_disabler.auto_upgrade_sps"
 msgstr "SPS 触覚の自動アップグレードを無効にする"
 
 msgid "label.vrcfury_disabler.auto_upgrade_sps:tooltip"
-msgstr "VRCFury による自動 DPS/SPS アップグレードと旧ソケットライトの削除をスキップします。"
+msgstr "VRCFury は通常、旧 DPS/SPS 触覚コンポーネントを自動アップグレードし、旧ソケットライトを削除します。有効にすると、この SPS 自動アップグレードをスキップします。"
 
 msgid "label.vrcfury_disabler.bounding_box_fix"
 msgstr "バウンディングボックスの自動修正を無効にする"
 
 msgid "label.vrcfury_disabler.bounding_box_fix:tooltip"
-msgstr "VRCFury による SkinnedMeshRenderer のバウンディングボックス自動調整をスキップします。"
+msgstr "VRCFury は通常、SkinnedMeshRenderer のバウンディングボックスを自動調整します。有効にすると、バウンディングボックスを変更しません。"
 
 msgid "label.vrcfury_disabler.original_contacts_fix"
 msgstr "ディスクリプターコライダーの自動修正を無効にする"
 
 msgid "label.vrcfury_disabler.original_contacts_fix:tooltip"
-msgstr "VRCFury による VRCAvatarDescriptor のコライダー変形とミラー補正をスキップします。"
+msgstr "VRCFury は通常、VRCAvatarDescriptor のコライダー変換とミラー設定を修正します。有効にすると、このディスクリプターコライダー修正をスキップします。"
 
 msgid "label.vrcfury_disabler.avatar_preprocess_cleanup"
 msgstr "一時ビルドファイルの自動削除を無効にする"
 
 msgid "label.vrcfury_disabler.avatar_preprocess_cleanup:tooltip"
-msgstr "アップロード前と再生モード開始前に古い VRCFury のビルド出力と SPS シェーダーキャッシュを整理する処理をスキップします。"
+msgstr "VRCFury は通常、アップロード前と再生モード開始前に古い VRCFury ビルド出力と SPS シェーダーキャッシュを整理します。有効にすると、一時ビルドの整理をスキップしますが、デバッグコピーとビルドレポートは引き続き実行されます。"
 
 msgid "label.vrcfury_disabler.suppress_sdk_warnings"
 msgstr "SDK 警告の自動抑制を無効にする"
 
 msgid "label.vrcfury_disabler.suppress_sdk_warnings:tooltip"
-msgstr "VRCFury が VRCSDK のパラメーターおよび Write Defaults 検証メッセージを非表示にする処理をスキップします。"
+msgstr "VRCFury は通常、VRCFury を使用するアバターで VRCSDK のパラメーターおよび Write Defaults 検証メッセージを非表示にします。有効にすると、その警告抑制をスキップし、SDK のメッセージを表示します。"
 
 msgid "label.vrcfury_disabler.sane_unity_settings"
 msgstr "Unity 設定の自動変更を無効にする"
 
 msgid "label.vrcfury_disabler.sane_unity_settings:tooltip"
-msgstr "エディター起動時に VRCFury がコンソールの一時停止、プレイ中のスクリプトコンパイル、メッシュ最適化設定を変更する処理をスキップします（スクリプトリロードが必要）。"
+msgstr "VRCFury は通常、エディター起動時にコンソール一時停止、再生中のスクリプトコンパイル、メッシュ最適化の設定を変更します。有効にすると、これらの起動時設定変更をスキップします（スクリプトリロードが必要）。"
 
 msgid "label.vrcfury_disabler.playmode_settings"
 msgstr "プレイモード設定の自動変更を無効にする"
 
 msgid "label.vrcfury_disabler.playmode_settings:tooltip"
-msgstr "VRCFury が再生モード用にドメインとシーンのリロードを自動的に無効化する処理をスキップします（スクリプトリロードが必要）。"
+msgstr "VRCFury は通常、再生モード用にドメインリロードとシーンリロードを自動で無効にします。有効にすると、再生モード設定を変更しません（スクリプトリロードが必要）。"
 
 msgid "label.vrcfury_disabler.keep_editoronly_longer"
 msgstr "EditorOnly 削除の遅延を無効にする"
 
 msgid "label.vrcfury_disabler.keep_editoronly_longer:tooltip"
-msgstr "VRCFury が SDK の EditorOnly 削除コールバックを独自の遅延パスに置き換える処理をスキップします（スクリプトリロードが必要）。"
+msgstr "VRCFury は通常、SDK の EditorOnly 削除コールバックを独自の遅延処理に置き換えます。有効にすると、SDK のコールバックを変更せずに残します（スクリプトリロードが必要）。"
 
 msgid "label.vrcfury_disabler.group.optimize"
 msgstr "最適化"
@@ -307,52 +307,52 @@ msgid "label.vrcfury_disabler.sps_menu_move"
 msgstr "SPS メニュー移動を無効にする"
 
 msgid "label.vrcfury_disabler.sps_menu_move:tooltip"
-msgstr "VRCFury がルートの Holes・Sockets・SPS メニューを SPS メニューへ移動し、アイコンを置き換え、SPS レガシーモードのトグルを追加する処理をスキップします。"
+msgstr "VRCFury は通常、ビルドごとにルートの Holes・Sockets・SPS メニューを SPS メニューへ移動し、アイコンを上書きし、SPS レガシーモードのトグルを追加します。有効にすると、この SPS メニュー移動処理をスキップします。"
 
 msgid "label.vrcfury_disabler.optimize_controller_name_dedup"
 msgstr "コントローラー名の重複排除を最適化"
 
 msgid "label.vrcfury_disabler.optimize_controller_name_dedup:tooltip"
-msgstr "レイヤー名とステート名を一意にする処理でハッシュセットを使用し、重複名の多い大規模なコントローラーのビルドを高速化します。生成される名前は変わりません。"
+msgstr "VRCFury は通常、レイヤー名とステート名を一意にする際に増え続けるリストを線形検索するため、重複が多いコントローラーでは O(n²) になります。有効にすると、ハッシュセットを逐次維持して高速化します。生成される名前は変わりません。"
 
 msgid "label.vrcfury_disabler.disable_animation_binding_report"
 msgstr "アニメーションバインディングレポートを無効にする"
 
 msgid "label.vrcfury_disabler.disable_animation_binding_report:tooltip"
-msgstr "アニメーションソースとプロパティ変更の収集、VRCFuryDebugInfo コンポーネントの追加、バインディング変更ビルドレポートの書き出しをスキップします。エディタービルドを高速化し、不要なデバッグコンポーネントを防ぎます。"
+msgstr "VRCFury は通常、エディタービルド中にアニメーションソースとプロパティ変更を収集し、VRCFuryDebugInfo コンポーネントを追加し、バインディング変更レポートを書き出します。有効にすると、そのレポート処理をスキップしてビルドを高速化し、不要なデバッグコンポーネントを避けます。"
 
 msgid "label.vrcfury_disabler.optimize_progress_updates"
 msgstr "進捗更新を最適化"
 
 msgid "label.vrcfury_disabler.optimize_progress_updates:tooltip"
-msgstr "アバターおよびワールドのビルド中に進捗バーと進捗ログメッセージの更新頻度を制限し、UI 再描画の負荷を減らします。最終的な進捗は引き続き表示されます。"
+msgstr "VRCFury は通常、ビルドアクションごとに進捗 UI を更新してログを書き出すため、多くの再描画とログ出力が発生します。有効にすると、最終進捗は表示しつつ、進捗 UI とログの更新頻度を制限します。"
 
 msgid "label.vrcfury_disabler.fix_debug_hashset"
 msgstr "アバターのデバッグハッシュ重複を修正"
 
 msgid "label.vrcfury_disabler.fix_debug_hashset:tooltip"
-msgstr "アバターのデバッグステートマップを再構築する際に既存のデバッグハッシュをクリアし重複項目を除去して、ビルドごとにリストが増え続けるのを防ぎます。"
+msgstr "VRCFury は通常、既存の項目を消去せずにアニメーションデバッグハッシュを追加し続けるため、ビルドのたびに重複が増えます。有効にすると、デバッグステートマップの再構築時に既存ハッシュを消去し重複項目を除去します。"
 
 msgid "label.vrcfury_disabler.fix_menu_dup_folder"
 msgstr ".dup. を含むメニューフォルダ名の解析を修正"
 
 msgid "label.vrcfury_disabler.fix_menu_dup_folder:tooltip"
-msgstr ".dup. の後に 0 以上の整数が続く場合のみ重複フォルダ構文として扱い、通常のフォルダ名でメニューパス検索がクラッシュしないようにします。"
+msgstr "VRCFury は通常、.dup. を含むメニューフォルダーを重複インデックスとして解析するため、通常の名前や負の番号でクラッシュします。有効にすると、.dup. の後に 0 以上の整数が続く場合のみ重複構文として扱います。"
 
 msgid "label.vrcfury_disabler.optimize_get_component"
 msgstr "型指定コンポーネント検索を最適化"
 
 msgid "label.vrcfury_disabler.optimize_get_component:tooltip"
-msgstr "VFGameObject の型指定検索で毎回コンポーネント配列を確保する代わりに、Unity の GetComponent(Type) を直接使用します。"
+msgstr "VRCFury は通常、VFGameObject.GetComponent(Type) の呼び出しごとにコンポーネント配列を確保します。有効にすると Unity の GetComponent(Type) を直接使用して一時配列を避けます。結果は変わりません。"
 
 msgid "label.vrcfury_disabler.optimize_shader_property_cache"
 msgstr "シェーダープロパティキャッシュを最適化"
 
 msgid "label.vrcfury_disabler.optimize_shader_property_cache:tooltip"
-msgstr "無関係なアセットのインポートごとではなく、シェーダーやシェーダーインクルードのインポート・移動・削除時のみ VRCFury のシェーダープロパティキャッシュをクリアします。"
+msgstr "VRCFury は通常、何らかのアセットがインポートされるたびにシェーダープロパティキャッシュ全体を消去します。有効にすると、シェーダーまたはシェーダーインクルードのインポート・移動・削除時のみキャッシュを消去します。"
 
 msgid "label.vrcfury_disabler.optimize_presave_verifier"
 msgstr "保存前検証を最適化"
 
 msgid "label.vrcfury_disabler.optimize_presave_verifier:tooltip"
-msgstr "アセット保存時に Packages/com.vrcfury.temp 配下の VRCFury 一時ビルド出力のスキャンをスキップしつつ、ユーザーアセットは引き続き検証します。"
+msgstr "VRCFury は通常、保存されるすべてのアセット（Packages/com.vrcfury.temp 配下の一時ビルド出力を含む）を壊れた VRCFury コンポーネントがないかスキャンします。有効にすると、保存前検証で一時ビルド出力をスキップしつつ、ユーザーアセットは引き続き検証します。"

@@ -22,7 +22,7 @@ msgid "label.vrcfury_disabler.progress_window_rewrite"
 msgstr "Disable VRCFury progress window"
 
 msgid "label.vrcfury_disabler.progress_window_rewrite:tooltip"
-msgstr "Suppress VRCFury's custom editor progress window during uploads and builds."
+msgstr "Native VRCFury opens its own custom progress window during avatar and world builds. When enabled, that window is suppressed and progress updates are sent to Unity's native progress bar and log instead."
 
 msgid "label.vrcfury_disabler.progress_window_rewrite_hint"
 msgstr "Removes VRCFury's custom progress window during avatar and world builds. Enable this if the native window leaks or prevents uploading. Changes apply to the next build."
@@ -46,259 +46,259 @@ msgid "label.vrcfury_disabler.gesture_fx_layer_move"
 msgstr "Disable Gesture/FX layer moving"
 
 msgid "label.vrcfury_disabler.gesture_fx_layer_move:tooltip"
-msgstr "Skip VRCFury's automatic Gesture/FX conflict fix that moves or copies layers between Gesture and FX controllers."
+msgstr "Native VRCFury resolves Gesture/FX conflicts by moving or copying layers between the Gesture and FX controllers. When enabled, that automatic layer move is skipped and the controllers are left as authored."
 
 msgid "label.vrcfury_disabler.mask_base_fix"
 msgstr "Disable mask and base layer auto-fix"
 
 msgid "label.vrcfury_disabler.mask_base_fix:tooltip"
-msgstr "Skip VRCFury's automatic mask cleanup and base-layer insertion on controllers."
+msgstr "Native VRCFury cleans controller masks and inserts its base layer and mask settings automatically. When enabled, that mask and base-layer auto-fix is skipped."
 
 msgid "label.vrcfury_disabler.animation_safe_rename"
 msgstr "Disable automatic object renaming"
 
 msgid "label.vrcfury_disabler.animation_safe_rename:tooltip"
-msgstr "Skip VRCFury's automatic renaming of objects with slashes or duplicate names."
+msgstr "Native VRCFury renames objects with slashes or duplicate names so animation paths remain safe. When enabled, automatic renaming is skipped and the original object names are preserved."
 
 msgid "label.vrcfury_disabler.prefab_override_revert"
 msgstr "Disable prefab override reverting"
 
 msgid "label.vrcfury_disabler.prefab_override_revert:tooltip"
-msgstr "Skip VRCFury reverting property overrides on VRCFury components before avatar builds and play mode."
+msgstr "Native VRCFury reverts property overrides on VRCFury components before avatar builds and play mode. When enabled, those prefab overrides are left untouched."
 
 msgid "label.vrcfury_disabler.remove_extra_descriptors"
 msgstr "Disable extra avatar removal"
 
 msgid "label.vrcfury_disabler.remove_extra_descriptors:tooltip"
-msgstr "Skip deleting extra VRCAvatarDescriptor components from the avatar."
+msgstr "Native VRCFury deletes extra VRCAvatarDescriptor components from the avatar so only one remains. When enabled, extra descriptors are kept."
 
 msgid "label.vrcfury_disabler.fix_invalid_animator"
 msgstr "Disable Animator auto-fix"
 
 msgid "label.vrcfury_disabler.fix_invalid_animator:tooltip"
-msgstr "Skip adding an Animator or generic avatar when the avatar's Animator is missing or invalid."
+msgstr "Native VRCFury adds an Animator or a generic avatar setup when the avatar's Animator is missing or invalid. When enabled, that automatic repair is skipped."
 
 msgid "label.vrcfury_disabler.remove_default_controllers"
 msgstr "Disable default Additive removal"
 
 msgid "label.vrcfury_disabler.remove_default_controllers:tooltip"
-msgstr "Skip removing the default Additive controller from the avatar."
+msgstr "Native VRCFury removes the default Additive controller from the avatar. When enabled, the default Additive controller is kept."
 
 msgid "label.vrcfury_disabler.fix_humanoid_hips"
 msgstr "Disable humanoid hips fix"
 
 msgid "label.vrcfury_disabler.fix_humanoid_hips:tooltip"
-msgstr "Skip automatically replacing the Animator avatar with a corrected hips mapping."
+msgstr "Native VRCFury replaces the Animator avatar with a corrected humanoid hips mapping. When enabled, the hips mapping is not changed automatically."
 
 msgid "label.vrcfury_disabler.fix_invalid_layers"
 msgstr "Disable invalid layer array fix"
 
 msgid "label.vrcfury_disabler.fix_invalid_layers:tooltip"
-msgstr "Skip fixing null animation layer arrays and duplicate FX layers on the avatar descriptor."
+msgstr "Native VRCFury fixes null animation layer arrays and duplicate FX layers on the avatar descriptor. When enabled, those descriptor layer repairs are skipped."
 
 msgid "label.vrcfury_disabler.fill_unset_playable_layers"
 msgstr "Disable unset playable layer filling"
 
 msgid "label.vrcfury_disabler.fill_unset_playable_layers:tooltip"
-msgstr "Skip creating controllers for custom playable layers that are set to None."
+msgstr "Native VRCFury creates controllers for custom playable layers that are set to None. When enabled, unset playable layers are left as None."
 
 msgid "label.vrcfury_disabler.cleanup_empty_layers"
 msgstr "Disable empty animation cleanup"
 
 msgid "label.vrcfury_disabler.cleanup_empty_layers:tooltip"
-msgstr "Skip removing invalid animation bindings, empty layers, and empty sub-animators."
+msgstr "Native VRCFury removes invalid animation bindings, empty layers, and empty sub-animators. When enabled, empty animation cleanup is skipped."
 
 msgid "label.vrcfury_disabler.fix_write_defaults"
 msgstr "Disable Write Defaults repair"
 
 msgid "label.vrcfury_disabler.fix_write_defaults:tooltip"
-msgstr "Skip VRCFury's automatic Write Defaults detection and prompt, and never change unmanaged layers' Write Defaults."
+msgstr "Native VRCFury detects mixed Write Defaults, prompts to repair them, and applies the chosen strategy to layers. When enabled, the automatic detection, prompt, and repair are skipped; explicit FixWriteDefaults or MMD compatibility settings still apply."
 
 msgid "label.vrcfury_disabler.fix_bad_controller_params"
 msgstr "Disable controller parameter fix"
 
 msgid "label.vrcfury_disabler.fix_bad_controller_params:tooltip"
-msgstr "Skip upgrading or removing invalid controller parameter types and references."
+msgstr "Native VRCFury upgrades or removes invalid controller parameter types and references. When enabled, those controller parameter repairs are skipped."
 
 msgid "label.vrcfury_disabler.unique_controller_names"
 msgstr "Disable duplicate controller renaming"
 
 msgid "label.vrcfury_disabler.unique_controller_names:tooltip"
-msgstr "Skip renaming duplicate layer and state names across controllers."
+msgstr "Native VRCFury renames duplicate layer and sibling state names across controllers. When enabled, duplicate names are left unchanged."
 
 msgid "label.vrcfury_disabler.unsync_aap_parameters"
 msgstr "Disable AAP parameter unsyncing"
 
 msgid "label.vrcfury_disabler.unsync_aap_parameters:tooltip"
-msgstr "Skip automatically disabling network sync on parameters animated by FX blend trees."
+msgstr "Native VRCFury automatically disables network sync on parameters animated by FX blend trees. When enabled, those parameters keep their original sync setting."
 
 msgid "label.vrcfury_disabler.unsync_vrc_globals"
 msgstr "Disable VRChat global unsyncing"
 
 msgid "label.vrcfury_disabler.unsync_vrc_globals:tooltip"
-msgstr "Skip automatically unsyncing VRChat built-in global parameters in expression parameters."
+msgstr "Native VRCFury automatically unsyncs VRChat built-in global parameters in expression parameters. When enabled, their sync setting is left unchanged."
 
 msgid "label.vrcfury_disabler.local_synced_drivers"
 msgstr "Disable local-only driver splitting"
 
 msgid "label.vrcfury_disabler.local_synced_drivers:tooltip"
-msgstr "Skip splitting synced parameter drivers into local-only drivers on VRCFury layers."
+msgstr "Native VRCFury splits synced parameter drivers into local-only drivers on VRCFury layers. When enabled, those drivers are not split and remain synced."
 
 msgid "label.vrcfury_disabler.flatten_trees"
 msgstr "Disable animation tree flattening"
 
 msgid "label.vrcfury_disabler.flatten_trees:tooltip"
-msgstr "Skip folding constant checks and merging blend tree children and clips."
+msgstr "Native VRCFury folds constant checks and merges blend tree children and clips during optimization. When enabled, animation tree flattening is skipped."
 
 msgid "label.vrcfury_disabler.layer_to_tree"
 msgstr "Disable Layer to Tree optimizing"
 
 msgid "label.vrcfury_disabler.layer_to_tree:tooltip"
-msgstr "Skip the automatic Layer to Tree optimizer for managed FX layers."
+msgstr "Native VRCFury runs its Layer to Tree optimizer on managed FX layers. When enabled, Layer to Tree optimization is skipped."
 
 msgid "label.vrcfury_disabler.fix_partially_weighted_aaps"
 msgstr "Disable weighted AAP protection"
 
 msgid "label.vrcfury_disabler.fix_partially_weighted_aaps:tooltip"
-msgstr "Skip adding zero-weight AAP protection clips to blend trees."
+msgstr "Native VRCFury adds zero-weight AAP protection clips to blend trees. When enabled, those extra protection clips are not added."
 
 msgid "label.vrcfury_disabler.fix_tree_length"
 msgstr "Disable blend tree length fix"
 
 msgid "label.vrcfury_disabler.fix_tree_length:tooltip"
-msgstr "Skip wrapping blend trees with length-fixing clips and extreme time scales."
+msgstr "Native VRCFury wraps blend trees with length-fixing clips and extreme time scales. When enabled, blend tree length correction is skipped."
 
 msgid "label.vrcfury_disabler.fix_empty_motion"
 msgstr "Disable empty motion filling"
 
 msgid "label.vrcfury_disabler.fix_empty_motion:tooltip"
-msgstr "Skip inserting a noop clip into empty FX states with Write Defaults off."
+msgstr "Native VRCFury inserts a noop clip into empty FX states when Write Defaults is off. When enabled, empty motion filling is skipped."
 
 msgid "label.vrcfury_disabler.separate_descriptor_blendshapes"
 msgstr "Disable descriptor blendshape separation"
 
 msgid "label.vrcfury_disabler.separate_descriptor_blendshapes:tooltip"
-msgstr "Skip cloning meshes and creating VF_Animated_* blendshapes for animated descriptor shapes."
+msgstr "Native VRCFury clones meshes and creates VF_Animated_* blendshapes for blendshapes animated through the avatar descriptor. When enabled, descriptor blendshape separation is skipped."
 
 msgid "label.vrcfury_disabler.fix_animated_physbones"
 msgstr "Disable PhysBone animation enabling"
 
 msgid "label.vrcfury_disabler.fix_animated_physbones:tooltip"
-msgstr "Skip setting isAnimated on PhysBones rooted on humanoid bones or the avatar root."
+msgstr "Native VRCFury sets isAnimated on PhysBones rooted on humanoid bones or the avatar root. When enabled, PhysBone isAnimated is left unchanged."
 
 msgid "label.vrcfury_disabler.fix_particle_systems"
 msgstr "Disable particle system fix"
 
 msgid "label.vrcfury_disabler.fix_particle_systems:tooltip"
-msgstr "Skip changing ParticleSystem stop actions and disabling TrailRenderer autodestruct."
+msgstr "Native VRCFury adjusts ParticleSystem stop actions and disables TrailRenderer autodestruct for VRChat compatibility. When enabled, those particle fixes are skipped."
 
 msgid "label.vrcfury_disabler.fix_audio"
 msgstr "Disable avatar audio fix"
 
 msgid "label.vrcfury_disabler.fix_audio:tooltip"
-msgstr "Skip cloning audio clips for background loading and removing unsupported audio on mobile."
+msgstr "Native VRCFury clones audio clips for background loading and removes unsupported audio on mobile. When enabled, those audio fixes are skipped."
 
 msgid "label.vrcfury_disabler.action_conflict_resolver"
 msgstr "Disable Action conflict resolver"
 
 msgid "label.vrcfury_disabler.action_conflict_resolver:tooltip"
-msgstr "Skip rewriting Action PlayableLayerControl behaviours into per-layer controls."
+msgstr "Native VRCFury rewrites Action PlayableLayerControl behaviours into per-layer controls to avoid conflicts. When enabled, that Action conflict resolver is skipped."
 
 msgid "label.vrcfury_disabler.tracking_conflict_resolver"
 msgstr "Disable tracking conflict resolver"
 
 msgid "label.vrcfury_disabler.tracking_conflict_resolver:tooltip"
-msgstr "Skip merging TrackingControl behaviours into a generated tracking layer."
+msgstr "Native VRCFury merges TrackingControl behaviours into a generated tracking layer. When enabled, that tracking conflict resolver is skipped."
 
 msgid "label.vrcfury_disabler.finalize_menu"
 msgstr "Disable menu sorting and cleanup"
 
 msgid "label.vrcfury_disabler.finalize_menu:tooltip"
-msgstr "Skip sorting, splitting, and cleaning invalid controls or parameters in the avatar menu."
+msgstr "Native VRCFury sorts, splits, and cleans invalid controls or parameters in the avatar menu. When enabled, menu sorting and cleanup are skipped."
 
 msgid "label.vrcfury_disabler.fix_menu_icon_textures"
 msgstr "Disable menu icon optimization"
 
 msgid "label.vrcfury_disabler.fix_menu_icon_textures:tooltip"
-msgstr "Skip resizing, compressing, cloning, or removing invalid menu icon textures."
+msgstr "Native VRCFury resizes, compresses, clones, or removes invalid menu icon textures to satisfy VRChat limits. When enabled, menu icon optimization is skipped."
 
 msgid "label.vrcfury_disabler.fix_mipmap_streaming"
 msgstr "Disable mipmap streaming fix"
 
 msgid "label.vrcfury_disabler.fix_mipmap_streaming:tooltip"
-msgstr "Skip cloning textures and materials to enable mipmap streaming across the avatar."
+msgstr "Native VRCFury clones textures and materials to enable mipmap streaming across the avatar. When enabled, that mipmap streaming fix is skipped."
 
 msgid "label.vrcfury_disabler.add_debug_parameter"
 msgstr "Disable debug parameter adding"
 
 msgid "label.vrcfury_disabler.add_debug_parameter:tooltip"
-msgstr "Skip adding VRCFury's unsynced VF debug parameters to expression parameters."
+msgstr "Native VRCFury adds unsynced VF debug parameters to expression parameters. When enabled, debug parameters are not added."
 
 msgid "label.vrcfury_disabler.hide_annoying_gizmos"
 msgstr "Disable added gizmo hiding"
 
 msgid "label.vrcfury_disabler.hide_annoying_gizmos:tooltip"
-msgstr "Skip adding VRCFuryHideGizmoUnlessSelected to newly added contacts, lights, and PhysBones."
+msgstr "Native VRCFury adds VRCFuryHideGizmoUnlessSelected to newly added contacts, lights, and PhysBones. When enabled, added gizmos remain visible unless you hide them yourself."
 
 msgid "label.vrcfury_disabler.parameter_compressor"
 msgstr "Disable parameter compressor"
 
 msgid "label.vrcfury_disabler.parameter_compressor:tooltip"
-msgstr "Skip VRCFury's automatic parameter compression, desktop sync data, and mobile parameter alignment."
+msgstr "Native VRCFury automatically compresses parameters, saves desktop sync data, and aligns mobile parameters. When enabled, parameter compression is skipped while debug copies and build reports still run."
 
 msgid "label.vrcfury_disabler.upgrade_to_vrc_constraints"
 msgstr "Disable VRCConstraint upgrade"
 
 msgid "label.vrcfury_disabler.upgrade_to_vrc_constraints:tooltip"
-msgstr "Skip VRCFury's automatic conversion of Unity constraints to VRCConstraints."
+msgstr "Native VRCFury automatically converts supported Unity constraints to VRCConstraints. When enabled, Unity constraints are left as-is."
 
 msgid "label.vrcfury_disabler.auto_upgrade_sps"
 msgstr "Disable SPS haptics upgrade"
 
 msgid "label.vrcfury_disabler.auto_upgrade_sps:tooltip"
-msgstr "Skip VRCFury's automatic DPS/SPS upgrade and legacy socket light removal."
+msgstr "Native VRCFury automatically upgrades legacy DPS/SPS haptics components and removes legacy socket lights. When enabled, the SPS auto-upgrade is skipped."
 
 msgid "label.vrcfury_disabler.bounding_box_fix"
 msgstr "Disable bounding box fix"
 
 msgid "label.vrcfury_disabler.bounding_box_fix:tooltip"
-msgstr "Skip VRCFury's automatic SkinnedMeshRenderer bounding box adjustment."
+msgstr "Native VRCFury automatically adjusts SkinnedMeshRenderer bounding boxes. When enabled, bounding boxes are left unchanged."
 
 msgid "label.vrcfury_disabler.original_contacts_fix"
 msgstr "Disable descriptor collider fix"
 
 msgid "label.vrcfury_disabler.original_contacts_fix:tooltip"
-msgstr "Skip VRCFury's automatic VRCAvatarDescriptor collider transform and mirror correction."
+msgstr "Native VRCFury corrects VRCAvatarDescriptor collider transforms and mirror settings. When enabled, that descriptor collider fix is skipped."
 
 msgid "label.vrcfury_disabler.avatar_preprocess_cleanup"
 msgstr "Disable temp build cleanup"
 
 msgid "label.vrcfury_disabler.avatar_preprocess_cleanup:tooltip"
-msgstr "Skip cleaning old VRCFury build outputs and SPS shader caches before uploads and play mode."
+msgstr "Native VRCFury cleans old VRCFury build outputs and SPS shader caches before uploads and play mode. When enabled, temp build cleanup is skipped while debug copies and build reports still run."
 
 msgid "label.vrcfury_disabler.suppress_sdk_warnings"
 msgstr "Disable SDK warning suppression"
 
 msgid "label.vrcfury_disabler.suppress_sdk_warnings:tooltip"
-msgstr "Skip VRCFury hiding VRCSDK parameter and Write Defaults validation messages."
+msgstr "Native VRCFury hides VRCSDK parameter and Write Defaults validation messages for avatars using VRCFury. When enabled, those warning suppressions are skipped and the SDK messages are shown."
 
 msgid "label.vrcfury_disabler.sane_unity_settings"
 msgstr "Disable Unity settings changes"
 
 msgid "label.vrcfury_disabler.sane_unity_settings:tooltip"
-msgstr "Skip VRCFury changing console pause, script compilation during play, and mesh optimization settings on editor startup (requires script reload)."
+msgstr "Native VRCFury changes console pause, script compilation during play, and mesh optimization settings when the editor starts. When enabled, those startup setting changes are skipped (requires script reload)."
 
 msgid "label.vrcfury_disabler.playmode_settings"
 msgstr "Disable play mode setting changes"
 
 msgid "label.vrcfury_disabler.playmode_settings:tooltip"
-msgstr "Skip VRCFury automatically disabling domain and scene reload for play mode (requires script reload)."
+msgstr "Native VRCFury automatically disables domain and scene reload for play mode. When enabled, play mode settings are left unchanged (requires script reload)."
 
 msgid "label.vrcfury_disabler.keep_editoronly_longer"
 msgstr "Disable EditorOnly removal deferral"
 
 msgid "label.vrcfury_disabler.keep_editoronly_longer:tooltip"
-msgstr "Skip VRCFury replacing the SDK's EditorOnly removal callback with its own deferred pass (requires script reload)."
+msgstr "Native VRCFury replaces the SDK's EditorOnly removal callback with its own deferred pass. When enabled, the SDK callback is kept unchanged (requires script reload)."
 
 msgid "label.vrcfury_disabler.group.optimize"
 msgstr "Optimization"
@@ -307,52 +307,52 @@ msgid "label.vrcfury_disabler.sps_menu_move"
 msgstr "Disable SPS menu moving"
 
 msgid "label.vrcfury_disabler.sps_menu_move:tooltip"
-msgstr "Skip VRCFury moving root Holes, Sockets, and SPS menus into the SPS menu, overwriting its icon, and adding the SPS legacy-mode toggle."
+msgstr "Native VRCFury moves root Holes, Sockets, and SPS menus into the SPS menu, overwrites its icon, and adds the SPS legacy-mode toggle on every build. When enabled, that SPS menu moving logic is skipped."
 
 msgid "label.vrcfury_disabler.optimize_controller_name_dedup"
 msgstr "Optimize controller name deduplication"
 
 msgid "label.vrcfury_disabler.optimize_controller_name_dedup:tooltip"
-msgstr "Use a hash set when making layer and state names unique, reducing build time on large controllers with many duplicate names. Output names are unchanged."
+msgstr "Native VRCFury scans a growing list linearly when making layer and state names unique, which is O(n²) on controllers with many duplicates. When enabled, it maintains a hash set incrementally for faster deduplication; output names are unchanged."
 
 msgid "label.vrcfury_disabler.disable_animation_binding_report"
 msgstr "Disable animation binding report"
 
 msgid "label.vrcfury_disabler.disable_animation_binding_report:tooltip"
-msgstr "Skip collecting animation sources and property changes, adding VRCFuryDebugInfo components, and writing the binding-change build report. This speeds up editor builds and avoids extra debug components."
+msgstr "Native VRCFury collects animation sources and property changes, adds VRCFuryDebugInfo components, and writes a binding-change build report during editor builds. When enabled, that reporting is skipped to speed up builds and avoid extra debug components."
 
 msgid "label.vrcfury_disabler.optimize_progress_updates"
 msgstr "Optimize progress updates"
 
 msgid "label.vrcfury_disabler.optimize_progress_updates:tooltip"
-msgstr "Throttle progress bar updates and progress log messages during avatar and world builds to reduce UI repaint overhead. Final progress is still shown."
+msgstr "Native VRCFury updates its progress UI and writes progress logs for every build action, causing many repaints and log entries. When enabled, progress UI updates and progress logs are throttled while final progress is still shown."
 
 msgid "label.vrcfury_disabler.fix_debug_hashset"
 msgstr "Fix duplicate avatar debug hashes"
 
 msgid "label.vrcfury_disabler.fix_debug_hashset:tooltip"
-msgstr "Clear existing debug hashes and remove duplicate entries while rebuilding the avatar debug state map, preventing the list from growing on every build."
+msgstr "Native VRCFury appends animation debug hashes without clearing existing entries, so duplicates grow on repeated builds. When enabled, existing hashes are cleared and duplicate entries are removed while rebuilding the debug state map."
 
 msgid "label.vrcfury_disabler.fix_menu_dup_folder"
 msgstr "Fix .dup. menu folder parsing"
 
 msgid "label.vrcfury_disabler.fix_menu_dup_folder:tooltip"
-msgstr "Treat .dup. as duplicate-folder syntax only when followed by a non-negative integer, so literal folder names do not crash menu path lookup."
+msgstr "Native VRCFury parses any menu folder containing .dup. as a duplicate index, which crashes on literal names or negative suffixes. When enabled, .dup. is treated as syntax only when followed by a non-negative integer."
 
 msgid "label.vrcfury_disabler.optimize_get_component"
 msgstr "Optimize type component lookups"
 
 msgid "label.vrcfury_disabler.optimize_get_component:tooltip"
-msgstr "Use Unity's direct GetComponent(Type) for VFGameObject lookups instead of allocating a component array on every call."
+msgstr "Native VRCFury allocates a component array for every VFGameObject.GetComponent(Type) call. When enabled, it uses Unity's direct GetComponent(Type) lookup and avoids temporary arrays; results are unchanged."
 
 msgid "label.vrcfury_disabler.optimize_shader_property_cache"
 msgstr "Optimize shader property cache"
 
 msgid "label.vrcfury_disabler.optimize_shader_property_cache:tooltip"
-msgstr "Clear VRCFury's shader property cache only when shader or shader include assets are imported, moved, or deleted, instead of after every unrelated asset import."
+msgstr "Native VRCFury clears its entire shader property cache on every asset import. When enabled, the cache is cleared only when shader or shader-include assets are imported, moved, or deleted."
 
 msgid "label.vrcfury_disabler.optimize_presave_verifier"
 msgstr "Optimize pre-save verification"
 
 msgid "label.vrcfury_disabler.optimize_presave_verifier:tooltip"
-msgstr "Skip scanning VRCFury's temporary build output under Packages/com.vrcfury.temp during asset saves while still validating all user assets."
+msgstr "Native VRCFury scans every asset being saved for broken VRCFury components, including temporary build outputs under Packages/com.vrcfury.temp. When enabled, those temporary build outputs are skipped during pre-save verification while user assets are still checked."

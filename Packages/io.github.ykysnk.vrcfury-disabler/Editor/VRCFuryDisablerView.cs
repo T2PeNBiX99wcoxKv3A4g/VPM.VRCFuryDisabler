@@ -68,6 +68,9 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
                     if (definition.GroupKey != groupKey) continue;
 
                     var id = definition.Id;
+                    var item = new VisualElement();
+                    item.AddToClassList("vrcf-disabler-toggle-item");
+
                     var toggle = new Toggle { label = definition.LabelKey };
                     toggle.AddToClassList("vrcf-disabler-toggle");
                     toggle.SetValueWithoutNotify(VRCFuryDisablerSettings.Get(id));
@@ -76,7 +79,13 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
                         VRCFuryDisablerSettings.Set(id, evt.newValue);
                         VRCFuryBuilderPatch.SyncWithSettings();
                     });
-                    card.Add(toggle);
+
+                    var description = new Label(definition.LabelKey + ":tooltip");
+                    description.AddToClassList("vrcf-disabler-toggle-description");
+
+                    item.Add(toggle);
+                    item.Add(description);
+                    card.Add(item);
                     addedAny = true;
                 }
 
