@@ -1,0 +1,25 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en-US\n"
+
+msgid "label.language"
+msgstr "Language"
+
+msgid "label.vrcfury_disabler.window_title"
+msgstr "VRCFury Disabler"
+
+msgid "label.vrcfury_disabler.description"
+msgstr "Every option is disabled by default. Options only change VRCFury behavior when explicitly enabled, and are saved across projects."
+
+msgid "label.vrcfury_disabler.progress_window_rewrite"
+msgstr "Rewrite VRCFury progress window"
+
+msgid "label.vrcfury_disabler.progress_window_rewrite:tooltip"
+msgstr "Suppress VRCFury's custom editor progress window during uploads and builds."
+
+msgid "label.vrcfury_disabler.progress_window_rewrite_hint"
+msgstr "Removes VRCFury's custom progress window during avatar and world builds. Enable this if the native window leaks or prevents uploading. Changes apply to the next build."

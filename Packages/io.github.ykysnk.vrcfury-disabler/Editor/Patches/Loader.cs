@@ -2,8 +2,6 @@ using HarmonyLib;
 using io.github.ykysnk.utils.Editor.Patches;
 using io.github.ykysnk.VRCFuryDisabler.Editor.Patches;
 
-[assembly: ExportsPatchLoader(typeof(Loader))]
-
 namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
     internal class Loader : PatchLoader<Loader>

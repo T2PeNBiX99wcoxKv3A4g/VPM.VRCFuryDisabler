@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6d4aceda1b14230b2aad2be71d6691b, type: 3}
+  m_Name: en-US
+  m_EditorClassIdentifier: 
+  localizationID: io.github.ykysnk.vrcfury-disabler
+  displayName: English
+  translates:
+  - key: label.language
+    translate: Language
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.window_title
+    translate: VRCFury Disabler
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.description
+    translate: Every option is disabled by default. Options only change VRCFury behavior
+      when explicitly enabled, and are saved across projects.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.progress_window_rewrite
+    translate: Rewrite VRCFury progress window
+    tooltip: Suppress VRCFury's custom editor progress window during uploads and
+      builds.
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.progress_window_rewrite_hint
+    translate: Removes VRCFury's custom progress window during avatar and world builds.
+      Enable this if the native window leaks or prevents uploading. Changes apply
+      to the next build.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  jsonFile: {fileID: 4900000, guid: 2d99617e420d7c34cb6d21ef9d941b70, type: 3}
+  poFile: {fileID: 9010515335742159986, guid: 03d96fe6a3f15e24984e705cd79cea97, type: 3}

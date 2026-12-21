@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6d4aceda1b14230b2aad2be71d6691b, type: 3}
+  m_Name: ja-JP
+  m_EditorClassIdentifier: 
+  localizationID: io.github.ykysnk.vrcfury-disabler
+  displayName: "\u65E5\u672C\u8A9E"
+  translates:
+  - key: label.language
+    translate: "\u8A00\u8A9E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.window_title
+    translate: VRCFury Disabler
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.description
+    translate: "\u3059\u3079\u3066\u306E\u30AA\u30D7\u30B7\u30E7\u30F3\u306F\u30C7\u30D5\u30A9\u30EB\u30C8\u3067\u7121\u52B9\u3067\u3059\u3002\u660E\u793A\u7684\u306B\u6709\u52B9\u306B\u3057\u305F\u5834\u5408\u306E\u307F
+      VRCFury \u306E\u52D5\u4F5C\u3092\u5909\u66F4\u3057\u3001\u8A2D\u5B9A\u306F\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u9593\u3067\u5171\u6709\u3055\u308C\u307E\u3059\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.progress_window_rewrite
+    translate: "VRCFury \u306E\u9032\u6357\u30A6\u30A3\u30F3\u30C9\u30A6\u3092\u66F8\u304D\u63DB\u3048\u308B"
+    tooltip: "\u30A2\u30C3\u30D7\u30ED\u30FC\u30C9\u304A\u3088\u3073\u30D3\u30EB\u30C9\u6642\u306B
+      VRCFury \u72EC\u81EA\u306E\u30A8\u30C7\u30A3\u30BF\u30FC\u9032\u6357\u30A6\u30A3\u30F3\u30C9\u30A6\u3092\u6291\u5236\u3057\u307E\u3059\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.progress_window_rewrite_hint
+    translate: "\u30A2\u30D0\u30BF\u30FC\u304A\u3088\u3073\u30EF\u30FC\u30EB\u30C9\u306E\u30D3\u30EB\u30C9\u6642\u306B
+      VRCFury \u306E\u72EC\u81EA\u9032\u6357\u30A6\u30A3\u30F3\u30C9\u30A6\u3092\u524A\u9664\u3057\u307E\u3059\u3002\u5143\u306E\u30A6\u30A3\u30F3\u30C9\u30A6\u304C\u30EA\u30FC\u30AF\u3059\u308B\u5834\u5408\u3084\u30A2\u30C3\u30D7\u30ED\u30FC\u30C9\u306E\u969C\u5BB3\u306B\u306A\u308B\u5834\u5408\u306F\u6709\u52B9\u306B\u3057\u3066\u304F\u3060\u3055\u3044\u3002\u5909\u66F4\u306F\u6B21\u56DE\u306E\u30D3\u30EB\u30C9\u304B\u3089\u9069\u7528\u3055\u308C\u307E\u3059\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  jsonFile: {fileID: 4900000, guid: f7ef59c30ecc34d4b981fa056c89d734, type: 3}
+  poFile: {fileID: 9010515335742159986, guid: 95e55d7889d36a445af70d45d9f9a642, type: 3}

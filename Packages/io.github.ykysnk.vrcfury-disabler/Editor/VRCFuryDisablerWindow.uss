@@ -31,3 +31,7 @@
     font-size: 10px;
     color: rgba(150, 158, 172, 0.95);
 }
+
+.vrcf-disabler-root .language-picker {
+    margin-top: 8px;
+}

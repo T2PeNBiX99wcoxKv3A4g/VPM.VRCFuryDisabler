@@ -1,0 +1,25 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja-JP\n"
+
+msgid "label.language"
+msgstr "言語"
+
+msgid "label.vrcfury_disabler.window_title"
+msgstr "VRCFury Disabler"
+
+msgid "label.vrcfury_disabler.description"
+msgstr "すべてのオプションはデフォルトで無効です。明示的に有効にした場合のみ VRCFury の動作を変更し、設定はプロジェクト間で共有されます。"
+
+msgid "label.vrcfury_disabler.progress_window_rewrite"
+msgstr "VRCFury の進捗ウィンドウを書き換える"
+
+msgid "label.vrcfury_disabler.progress_window_rewrite:tooltip"
+msgstr "アップロードおよびビルド時に VRCFury 独自のエディター進捗ウィンドウを抑制します。"
+
+msgid "label.vrcfury_disabler.progress_window_rewrite_hint"
+msgstr "アバターおよびワールドのビルド時に VRCFury の独自進捗ウィンドウを削除します。元のウィンドウがリークする場合やアップロードの障害になる場合は有効にしてください。変更は次回のビルドから適用されます。"

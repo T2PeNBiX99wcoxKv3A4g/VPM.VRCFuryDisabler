@@ -8,6 +8,7 @@
   "gitDependencies": {},
   "vpmDependencies": {
     "io.github.ykysnk.utils": ">=1.6.0",
+    "io.github.ykysnk.localization": ">=1.1.0",
     "com.vrcfury.vrcfury": ">=1.1384.0"
   },
   "author": {

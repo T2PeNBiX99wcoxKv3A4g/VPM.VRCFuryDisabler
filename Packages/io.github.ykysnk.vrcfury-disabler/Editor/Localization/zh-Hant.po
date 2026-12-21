@@ -1,0 +1,25 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh-Hant\n"
+
+msgid "label.language"
+msgstr "語言"
+
+msgid "label.vrcfury_disabler.window_title"
+msgstr "VRCFury Disabler"
+
+msgid "label.vrcfury_disabler.description"
+msgstr "所有選項預設關閉。只有明確啟用後才會改變 VRCFury 的行為，設定會跨專案保存。"
+
+msgid "label.vrcfury_disabler.progress_window_rewrite"
+msgstr "改寫 VRCFury 進度視窗"
+
+msgid "label.vrcfury_disabler.progress_window_rewrite:tooltip"
+msgstr "在上傳與建置期間隱藏 VRCFury 的自訂編輯器進度視窗。"
+
+msgid "label.vrcfury_disabler.progress_window_rewrite_hint"
+msgstr "在 Avatar 與 World 建置期間移除 VRCFury 的自訂進度視窗。如果原生視窗會洩漏或導致無法上傳，請啟用此選項。變更會在下一次建置時生效。"

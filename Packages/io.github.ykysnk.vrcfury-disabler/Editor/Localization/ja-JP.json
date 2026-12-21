@@ -1,0 +1,8 @@
+{
+  "label.language": "言語",
+  "label.vrcfury_disabler.window_title": "VRCFury Disabler",
+  "label.vrcfury_disabler.description": "すべてのオプションはデフォルトで無効です。明示的に有効にした場合のみ VRCFury の動作を変更し、設定はプロジェクト間で共有されます。",
+  "label.vrcfury_disabler.progress_window_rewrite": "VRCFury の進捗ウィンドウを書き換える",
+  "label.vrcfury_disabler.progress_window_rewrite:tooltip": "アップロードおよびビルド時に VRCFury 独自のエディター進捗ウィンドウを抑制します。",
+  "label.vrcfury_disabler.progress_window_rewrite_hint": "アバターおよびワールドのビルド時に VRCFury の独自進捗ウィンドウを削除します。元のウィンドウがリークする場合やアップロードの障害になる場合は有効にしてください。変更は次回のビルドから適用されます。"
+}

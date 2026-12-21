@@ -2,15 +2,15 @@
     <Style src="VRCFuryDisablerWindow.uss"/>
     <ui:VisualElement class="vrcf-disabler-root">
         <ui:VisualElement class="vrcf-disabler-card">
-            <ui:Label text="VRCFury Disabler" class="vrcf-disabler-title"/>
-            <ui:Label text="Every option is disabled by default. Options only change VRCFury behavior when explicitly enabled, and are saved across projects."
+            <ui:Label text="label.vrcfury_disabler.window_title" class="vrcf-disabler-title"/>
+            <ui:Label text="label.vrcfury_disabler.description"
                        class="vrcf-disabler-description"/>
         </ui:VisualElement>
 
         <ui:VisualElement class="vrcf-disabler-card">
-            <ui:Toggle name="progressWindowRewrite" label="Rewrite VRCFury progress window"
-                       tooltip="Suppress VRCFury's custom editor progress window during uploads and builds."/>
-            <ui:Label text="Removes VRCFury's custom progress window during avatar and world builds. Enable this if the native window leaks or prevents uploading. Changes apply to the next build."
+            <ui:Toggle name="progressWindowRewrite"
+                       label="label.vrcfury_disabler.progress_window_rewrite"/>
+            <ui:Label text="label.vrcfury_disabler.progress_window_rewrite_hint"
                        class="vrcf-disabler-hint"/>
         </ui:VisualElement>
     </ui:VisualElement>
