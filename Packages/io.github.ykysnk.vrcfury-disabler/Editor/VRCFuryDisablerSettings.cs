@@ -93,7 +93,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
 
         internal static readonly string[] GroupOrder =
         {
-            GroupWindow, GroupAvatar, GroupControllers, GroupAssets, GroupHooks, GroupOptimize
+            GroupWindow, GroupOptimize, GroupAvatar, GroupControllers, GroupAssets, GroupHooks
         };
 
         internal static readonly VRCFuryDisablerToggle[] Toggles =
