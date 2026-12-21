@@ -14,16 +14,21 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
 {
     internal class VRCFuryBuilderPatch : Patch<VRCFuryBuilderPatch>
     {
-        private static readonly Type VRCFuryBuilderType = AccessTools.TypeByName("VF.Builder.VRCFuryBuilder");
-        private static readonly Type VRCFProgressWindowType = AccessTools.TypeByName("VF.VRCFProgressWindow");
-        private static readonly Type ApplyVrcfuryHookType = AccessTools.TypeByName("VF.Hooks.ApplyVrcfuryHook");
+        private static readonly Type? VRCFuryBuilderType = ReflectionUtils.FindType("VF.Builder.VRCFuryBuilder");
+        private static readonly Type? VRCFProgressWindowType = ReflectionUtils.FindType("VF.VRCFProgressWindow");
+        private static readonly Type? ApplyVrcfuryHookType = ReflectionUtils.FindType("VF.Hooks.ApplyVrcfuryHook");
         private static readonly Type EditorWindowType = typeof(EditorWindow);
 
-        private static readonly MethodInfo CreateMethod = AccessTools.Method(VRCFProgressWindowType, "Create");
-        private static readonly MethodInfo ProgressMethod = AccessTools.Method(VRCFProgressWindowType, "Progress");
-        private static readonly MethodInfo ProgressReplaceMethod = AccessTools.Method(ThisType, nameof(ProgressReplace));
-        private static readonly MethodInfo CloseMethod = AccessTools.Method(EditorWindowType, nameof(EditorWindow.Close));
-        private static readonly MethodInfo CloseReplaceMethod = AccessTools.Method(ThisType, nameof(CloseReplace));
+        private static readonly MethodInfo? CreateMethod =
+            ReflectionUtils.FindMethod(VRCFProgressWindowType, "Create");
+        private static readonly MethodInfo? ProgressMethod =
+            ReflectionUtils.FindMethod(VRCFProgressWindowType, "Progress");
+        private static readonly MethodInfo? ProgressReplaceMethod =
+            ReflectionUtils.FindMethod(ThisType, nameof(ProgressReplace));
+        private static readonly MethodInfo? CloseMethod =
+            ReflectionUtils.FindMethod(EditorWindowType, nameof(EditorWindow.Close));
+        private static readonly MethodInfo? CloseReplaceMethod =
+            ReflectionUtils.FindMethod(ThisType, nameof(CloseReplace));
 
         private static Harmony? _harmony;
 
@@ -74,7 +79,8 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private class Run : PatchMethod<Run>
         {
-            public override MethodInfo TargetMethod { get; } = AccessTools.Method(VRCFuryBuilderType, nameof(Run));
+            public override MethodInfo? TargetMethod { get; } =
+                ReflectionUtils.FindMethod(VRCFuryBuilderType, nameof(Run));
             public override string TranspilerMethod => nameof(Transpiler);
 
             protected override bool Prepare(MethodInfo? original, Harmony harmony)
@@ -109,8 +115,8 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private class ApplyFuryConfigs : PatchMethod<ApplyFuryConfigs>
         {
-            public override MethodInfo TargetMethod { get; } =
-                AccessTools.Method(VRCFuryBuilderType, nameof(ApplyFuryConfigs));
+            public override MethodInfo? TargetMethod { get; } =
+                ReflectionUtils.FindMethod(VRCFuryBuilderType, nameof(ApplyFuryConfigs));
 
             public override string TranspilerMethod => nameof(Transpiler);
 
