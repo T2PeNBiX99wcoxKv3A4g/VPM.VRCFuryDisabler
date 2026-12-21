@@ -76,6 +76,10 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         private static void ProgressReplace(object _, float current, string info)
         {
             var progressValue = Mathf.Clamp01(current);
+            if (VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdOptimizeProgressUpdates)
+                && ProgressThrottle.ShouldSkip(ProgressThrottle.RewriteProgressOwner, progressValue))
+                return;
+
             var percent = Math.Round(progressValue * 100);
             Utils.Log("VRCFury", $"Progress ({percent}%): {info}");
             EditorUtility.DisplayProgressBar($"VRCFury Building... {percent}%", info, progressValue);

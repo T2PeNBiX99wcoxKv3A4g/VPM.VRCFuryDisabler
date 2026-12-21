@@ -96,5 +96,14 @@
   "label.vrcfury_disabler.playmode_settings": "プレイモード設定の自動変更を無効にする",
   "label.vrcfury_disabler.playmode_settings:tooltip": "VRCFury が再生モード用にドメインとシーンのリロードを自動的に無効化する処理をスキップします（スクリプトリロードが必要）。",
   "label.vrcfury_disabler.keep_editoronly_longer": "EditorOnly 削除の遅延を無効にする",
-  "label.vrcfury_disabler.keep_editoronly_longer:tooltip": "VRCFury が SDK の EditorOnly 削除コールバックを独自の遅延パスに置き換える処理をスキップします（スクリプトリロードが必要）。"
+  "label.vrcfury_disabler.keep_editoronly_longer:tooltip": "VRCFury が SDK の EditorOnly 削除コールバックを独自の遅延パスに置き換える処理をスキップします（スクリプトリロードが必要）。",
+  "label.vrcfury_disabler.group.optimize": "最適化",
+  "label.vrcfury_disabler.sps_menu_move": "SPS メニュー移動を無効にする",
+  "label.vrcfury_disabler.sps_menu_move:tooltip": "VRCFury がルートの Holes・Sockets・SPS メニューを SPS メニューへ移動し、アイコンを置き換え、SPS レガシーモードのトグルを追加する処理をスキップします。",
+  "label.vrcfury_disabler.optimize_controller_name_dedup": "コントローラー名の重複排除を最適化",
+  "label.vrcfury_disabler.optimize_controller_name_dedup:tooltip": "レイヤー名とステート名を一意にする処理でハッシュセットを使用し、重複名の多い大規模なコントローラーのビルドを高速化します。生成される名前は変わりません。",
+  "label.vrcfury_disabler.disable_animation_binding_report": "アニメーションバインディングレポートを無効にする",
+  "label.vrcfury_disabler.disable_animation_binding_report:tooltip": "アニメーションソースとプロパティ変更の収集、VRCFuryDebugInfo コンポーネントの追加、バインディング変更ビルドレポートの書き出しをスキップします。エディタービルドを高速化し、不要なデバッグコンポーネントを防ぎます。",
+  "label.vrcfury_disabler.optimize_progress_updates": "進捗更新を最適化",
+  "label.vrcfury_disabler.optimize_progress_updates:tooltip": "アバターおよびワールドのビルド中に進捗バーと進捗ログメッセージの更新頻度を制限し、UI 再描画の負荷を減らします。最終的な進捗は引き続き表示されます。"
 }

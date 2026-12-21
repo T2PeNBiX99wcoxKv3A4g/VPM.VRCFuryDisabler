@@ -29,6 +29,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
         internal const string GroupControllers = "controllers";
         internal const string GroupAssets = "assets";
         internal const string GroupHooks = "hooks";
+        internal const string GroupOptimize = "optimize";
 
         internal const string IdProgressWindowRewrite = "progress-window-rewrite";
         internal const string IdGestureFxLayerMove = "gesture_fx_layer_move";
@@ -74,10 +75,14 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
         internal const string IdSaneUnitySettings = "sane_unity_settings";
         internal const string IdPlaymodeSettings = "playmode_settings";
         internal const string IdKeepEditorOnlyLonger = "keep_editoronly_longer";
+        internal const string IdSpsMenuMove = "sps_menu_move";
+        internal const string IdOptimizeControllerNameDedup = "optimize_controller_name_dedup";
+        internal const string IdDisableAnimationBindingReport = "disable_animation_binding_report";
+        internal const string IdOptimizeProgressUpdates = "optimize_progress_updates";
 
         internal static readonly string[] GroupOrder =
         {
-            GroupWindow, GroupAvatar, GroupControllers, GroupAssets, GroupHooks
+            GroupWindow, GroupAvatar, GroupControllers, GroupAssets, GroupHooks, GroupOptimize
         };
 
         internal static readonly VRCFuryDisablerToggle[] Toggles =
@@ -120,6 +125,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
             new(IdFixMipmapStreaming, "label.vrcfury_disabler.fix_mipmap_streaming", GroupAssets),
             new(IdAddDebugParameter, "label.vrcfury_disabler.add_debug_parameter", GroupAssets),
             new(IdHideAnnoyingGizmos, "label.vrcfury_disabler.hide_annoying_gizmos", GroupAssets),
+            new(IdSpsMenuMove, "label.vrcfury_disabler.sps_menu_move", GroupAssets),
 
             new(IdParameterCompressor, "label.vrcfury_disabler.parameter_compressor", GroupHooks),
             new(IdUpgradeToVrcConstraints, "label.vrcfury_disabler.upgrade_to_vrc_constraints", GroupHooks),
@@ -131,6 +137,12 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
             new(IdSaneUnitySettings, "label.vrcfury_disabler.sane_unity_settings", GroupHooks),
             new(IdPlaymodeSettings, "label.vrcfury_disabler.playmode_settings", GroupHooks),
             new(IdKeepEditorOnlyLonger, "label.vrcfury_disabler.keep_editoronly_longer", GroupHooks),
+
+            new(IdOptimizeControllerNameDedup,
+                "label.vrcfury_disabler.optimize_controller_name_dedup", GroupOptimize),
+            new(IdDisableAnimationBindingReport,
+                "label.vrcfury_disabler.disable_animation_binding_report", GroupOptimize),
+            new(IdOptimizeProgressUpdates, "label.vrcfury_disabler.optimize_progress_updates", GroupOptimize),
         };
 
         internal static bool Get(string id) => EditorPrefs.GetBool(Prefix + id, false);

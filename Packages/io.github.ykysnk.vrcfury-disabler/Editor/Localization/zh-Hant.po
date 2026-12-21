@@ -300,3 +300,29 @@ msgstr "禁用延後移除 EditorOnly 邏輯"
 msgid "label.vrcfury_disabler.keep_editoronly_longer:tooltip"
 msgstr "略過 VRCFury 將 SDK 的 EditorOnly 移除回呼替換為其自身的延遲處理（需要重新載入腳本）。"
 
+msgid "label.vrcfury_disabler.group.optimize"
+msgstr "最佳化"
+
+msgid "label.vrcfury_disabler.sps_menu_move"
+msgstr "禁用 SPS 選單搬移邏輯"
+
+msgid "label.vrcfury_disabler.sps_menu_move:tooltip"
+msgstr "略過 VRCFury 將根目錄的 Holes、Sockets 與 SPS 選單搬移到 SPS 選單、替換其圖示以及新增 SPS 舊版模式開關的行為。"
+
+msgid "label.vrcfury_disabler.optimize_controller_name_dedup"
+msgstr "最佳化控制器名稱去重"
+
+msgid "label.vrcfury_disabler.optimize_controller_name_dedup:tooltip"
+msgstr "在產生唯一圖層與狀態名稱時使用雜湊集合，加快包含大量重複名稱的大型控制器建置速度；產生的名稱維持不變。"
+
+msgid "label.vrcfury_disabler.disable_animation_binding_report"
+msgstr "禁用動畫綁定報告"
+
+msgid "label.vrcfury_disabler.disable_animation_binding_report:tooltip"
+msgstr "略過收集動畫來源與屬性變更、新增 VRCFuryDebugInfo 元件以及寫入綁定變更建置報告；可加快編輯器建置並避免多餘的除錯元件。"
+
+msgid "label.vrcfury_disabler.optimize_progress_updates"
+msgstr "最佳化進度更新"
+
+msgid "label.vrcfury_disabler.optimize_progress_updates:tooltip"
+msgstr "在 Avatar 與 World 建置期間限制進度條更新與進度日誌訊息的頻率，以減少 UI 重繪開銷；最終進度仍會顯示。"

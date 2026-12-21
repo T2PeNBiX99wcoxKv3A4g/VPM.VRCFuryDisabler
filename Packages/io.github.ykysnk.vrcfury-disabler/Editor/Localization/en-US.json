@@ -96,5 +96,14 @@
   "label.vrcfury_disabler.playmode_settings": "Disable play mode setting changes",
   "label.vrcfury_disabler.playmode_settings:tooltip": "Skip VRCFury automatically disabling domain and scene reload for play mode (requires script reload).",
   "label.vrcfury_disabler.keep_editoronly_longer": "Disable EditorOnly removal deferral",
-  "label.vrcfury_disabler.keep_editoronly_longer:tooltip": "Skip VRCFury replacing the SDK's EditorOnly removal callback with its own deferred pass (requires script reload)."
+  "label.vrcfury_disabler.keep_editoronly_longer:tooltip": "Skip VRCFury replacing the SDK's EditorOnly removal callback with its own deferred pass (requires script reload).",
+  "label.vrcfury_disabler.group.optimize": "Optimization",
+  "label.vrcfury_disabler.sps_menu_move": "Disable SPS menu moving",
+  "label.vrcfury_disabler.sps_menu_move:tooltip": "Skip VRCFury moving root Holes, Sockets, and SPS menus into the SPS menu, overwriting its icon, and adding the SPS legacy-mode toggle.",
+  "label.vrcfury_disabler.optimize_controller_name_dedup": "Optimize controller name deduplication",
+  "label.vrcfury_disabler.optimize_controller_name_dedup:tooltip": "Use a hash set when making layer and state names unique, reducing build time on large controllers with many duplicate names. Output names are unchanged.",
+  "label.vrcfury_disabler.disable_animation_binding_report": "Disable animation binding report",
+  "label.vrcfury_disabler.disable_animation_binding_report:tooltip": "Skip collecting animation sources and property changes, adding VRCFuryDebugInfo components, and writing the binding-change build report. This speeds up editor builds and avoids extra debug components.",
+  "label.vrcfury_disabler.optimize_progress_updates": "Optimize progress updates",
+  "label.vrcfury_disabler.optimize_progress_updates:tooltip": "Throttle progress bar updates and progress log messages during avatar and world builds to reduce UI repaint overhead. Final progress is still shown."
 }

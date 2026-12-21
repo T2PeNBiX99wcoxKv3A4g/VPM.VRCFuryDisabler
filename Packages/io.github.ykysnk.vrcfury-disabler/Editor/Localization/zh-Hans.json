@@ -96,5 +96,14 @@
   "label.vrcfury_disabler.playmode_settings": "禁用变更播放模式设置逻辑",
   "label.vrcfury_disabler.playmode_settings:tooltip": "跳过 VRCFury 为播放模式自动禁用域重载和场景重载（需要重新加载脚本）。",
   "label.vrcfury_disabler.keep_editoronly_longer": "禁用延后移除 EditorOnly 逻辑",
-  "label.vrcfury_disabler.keep_editoronly_longer:tooltip": "跳过 VRCFury 将 SDK 的 EditorOnly 移除回调替换为其自身的延迟处理（需要重新加载脚本）。"
+  "label.vrcfury_disabler.keep_editoronly_longer:tooltip": "跳过 VRCFury 将 SDK 的 EditorOnly 移除回调替换为其自身的延迟处理（需要重新加载脚本）。",
+  "label.vrcfury_disabler.group.optimize": "优化",
+  "label.vrcfury_disabler.sps_menu_move": "禁用 SPS 菜单移动逻辑",
+  "label.vrcfury_disabler.sps_menu_move:tooltip": "跳过 VRCFury 将根目录的 Holes、Sockets 与 SPS 菜单移动到 SPS 菜单、替换其图标以及添加 SPS 旧版模式开关的行为。",
+  "label.vrcfury_disabler.optimize_controller_name_dedup": "优化控制器名称去重",
+  "label.vrcfury_disabler.optimize_controller_name_dedup:tooltip": "在生成唯一图层与状态名称时使用哈希集合，加快包含大量重复名称的大型控制器构建速度；生成的名称保持不变。",
+  "label.vrcfury_disabler.disable_animation_binding_report": "禁用动画绑定报告",
+  "label.vrcfury_disabler.disable_animation_binding_report:tooltip": "跳过收集动画来源与属性变更、添加 VRCFuryDebugInfo 组件以及写入绑定变更加速构建报告；可加快编辑器构建并避免多余的调试组件。",
+  "label.vrcfury_disabler.optimize_progress_updates": "优化进度更新",
+  "label.vrcfury_disabler.optimize_progress_updates:tooltip": "在 Avatar 与 World 构建期间限制进度条更新与进度日志消息的频率，以减少 UI 重绘开销；最终进度仍会显示。"
 }

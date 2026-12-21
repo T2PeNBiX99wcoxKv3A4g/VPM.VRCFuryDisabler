@@ -282,5 +282,30 @@ MonoBehaviour:
     tooltip: "\u8DF3\u8FC7 VRCFury \u5C06 SDK \u7684 EditorOnly \u79FB\u9664\u56DE\u8C03\u66FF\u6362\u4E3A\u5176\u81EA\u8EAB\u7684\u5EF6\u8FDF\u5904\u7406\uFF08\u9700\u8981\u91CD\u65B0\u52A0\u8F7D\u811A\u672C\uFF09\u3002"
     useTooltip: 1
     tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.group.optimize
+    translate: "\u4f18\u5316"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.sps_menu_move
+    translate: "\u7981\u7528 SPS \u83dc\u5355\u79fb\u52a8\u903b\u8f91"
+    tooltip: "\u8df3\u8fc7 VRCFury \u5c06\u6839\u76ee\u5f55\u7684 Holes\u3001Sockets \u4e0e SPS \u83dc\u5355\u79fb\u52a8\u5230 SPS \u83dc\u5355\u3001\u66ff\u6362\u5176\u56fe\u6807\u4ee5\u53ca\u6dfb\u52a0 SPS \u65e7\u7248\u6a21\u5f0f\u5f00\u5173\u7684\u884c\u4e3a\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.optimize_controller_name_dedup
+    translate: "\u4f18\u5316\u63a7\u5236\u5668\u540d\u79f0\u53bb\u91cd"
+    tooltip: "\u5728\u751f\u6210\u552f\u4e00\u56fe\u5c42\u4e0e\u72b6\u6001\u540d\u79f0\u65f6\u4f7f\u7528\u54c8\u5e0c\u96c6\u5408\uff0c\u52a0\u5feb\u5305\u542b\u5927\u91cf\u91cd\u590d\u540d\u79f0\u7684\u5927\u578b\u63a7\u5236\u5668\u6784\u5efa\u901f\u5ea6\uff1b\u751f\u6210\u7684\u540d\u79f0\u4fdd\u6301\u4e0d\u53d8\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.disable_animation_binding_report
+    translate: "\u7981\u7528\u52a8\u753b\u7ed1\u5b9a\u62a5\u544a"
+    tooltip: "\u8df3\u8fc7\u6536\u96c6\u52a8\u753b\u6765\u6e90\u4e0e\u5c5e\u6027\u53d8\u66f4\u3001\u6dfb\u52a0 VRCFuryDebugInfo \u7ec4\u4ef6\u4ee5\u53ca\u5199\u5165\u7ed1\u5b9a\u53d8\u66f4\u52a0\u901f\u6784\u5efa\u62a5\u544a\uff1b\u53ef\u52a0\u5feb\u7f16\u8f91\u5668\u6784\u5efa\u5e76\u907f\u514d\u591a\u4f59\u7684\u8c03\u8bd5\u7ec4\u4ef6\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.optimize_progress_updates
+    translate: "\u4f18\u5316\u8fdb\u5ea6\u66f4\u65b0"
+    tooltip: "\u5728 Avatar \u4e0e World \u6784\u5efa\u671f\u95f4\u9650\u5236\u8fdb\u5ea6\u6761\u66f4\u65b0\u4e0e\u8fdb\u5ea6\u65e5\u5fd7\u6d88\u606f\u7684\u9891\u7387\uff0c\u4ee5\u51cf\u5c11 UI \u91cd\u7ed8\u5f00\u9500\uff1b\u6700\u7ec8\u8fdb\u5ea6\u4ecd\u4f1a\u663e\u793a\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: f237d07dacd8444498ca1fb438608e3b, type: 3}
   poFile: {fileID: 9010515335742159986, guid: 0ec1801627e020f438e73cee98cbdde2, type: 3}

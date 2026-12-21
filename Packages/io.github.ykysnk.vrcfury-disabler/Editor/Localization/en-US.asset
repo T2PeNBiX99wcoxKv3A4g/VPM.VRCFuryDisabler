@@ -283,5 +283,30 @@ MonoBehaviour:
     tooltip: Skip VRCFury replacing the SDK's EditorOnly removal callback with its own deferred pass (requires script reload).
     useTooltip: 1
     tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.group.optimize
+    translate: "Optimization"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.sps_menu_move
+    translate: "Disable SPS menu moving"
+    tooltip: Skip VRCFury moving root Holes, Sockets, and SPS menus into the SPS menu, overwriting its icon, and adding the SPS legacy-mode toggle.
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.optimize_controller_name_dedup
+    translate: "Optimize controller name deduplication"
+    tooltip: Use a hash set when making layer and state names unique, reducing build time on large controllers with many duplicate names. Output names are unchanged.
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.disable_animation_binding_report
+    translate: "Disable animation binding report"
+    tooltip: Skip collecting animation sources and property changes, adding VRCFuryDebugInfo components, and writing the binding-change build report. This speeds up editor builds and avoids extra debug components.
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.optimize_progress_updates
+    translate: "Optimize progress updates"
+    tooltip: Throttle progress bar updates and progress log messages during avatar and world builds to reduce UI repaint overhead. Final progress is still shown.
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 2d99617e420d7c34cb6d21ef9d941b70, type: 3}
   poFile: {fileID: 9010515335742159986, guid: 03d96fe6a3f15e24984e705cd79cea97, type: 3}

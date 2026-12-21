@@ -300,3 +300,29 @@ msgstr "EditorOnly 削除の遅延を無効にする"
 msgid "label.vrcfury_disabler.keep_editoronly_longer:tooltip"
 msgstr "VRCFury が SDK の EditorOnly 削除コールバックを独自の遅延パスに置き換える処理をスキップします（スクリプトリロードが必要）。"
 
+msgid "label.vrcfury_disabler.group.optimize"
+msgstr "最適化"
+
+msgid "label.vrcfury_disabler.sps_menu_move"
+msgstr "SPS メニュー移動を無効にする"
+
+msgid "label.vrcfury_disabler.sps_menu_move:tooltip"
+msgstr "VRCFury がルートの Holes・Sockets・SPS メニューを SPS メニューへ移動し、アイコンを置き換え、SPS レガシーモードのトグルを追加する処理をスキップします。"
+
+msgid "label.vrcfury_disabler.optimize_controller_name_dedup"
+msgstr "コントローラー名の重複排除を最適化"
+
+msgid "label.vrcfury_disabler.optimize_controller_name_dedup:tooltip"
+msgstr "レイヤー名とステート名を一意にする処理でハッシュセットを使用し、重複名の多い大規模なコントローラーのビルドを高速化します。生成される名前は変わりません。"
+
+msgid "label.vrcfury_disabler.disable_animation_binding_report"
+msgstr "アニメーションバインディングレポートを無効にする"
+
+msgid "label.vrcfury_disabler.disable_animation_binding_report:tooltip"
+msgstr "アニメーションソースとプロパティ変更の収集、VRCFuryDebugInfo コンポーネントの追加、バインディング変更ビルドレポートの書き出しをスキップします。エディタービルドを高速化し、不要なデバッグコンポーネントを防ぎます。"
+
+msgid "label.vrcfury_disabler.optimize_progress_updates"
+msgstr "進捗更新を最適化"
+
+msgid "label.vrcfury_disabler.optimize_progress_updates:tooltip"
+msgstr "アバターおよびワールドのビルド中に進捗バーと進捗ログメッセージの更新頻度を制限し、UI 再描画の負荷を減らします。最終的な進捗は引き続き表示されます。"

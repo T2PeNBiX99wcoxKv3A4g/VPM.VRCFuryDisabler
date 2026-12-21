@@ -300,3 +300,29 @@ msgstr "Disable EditorOnly removal deferral"
 msgid "label.vrcfury_disabler.keep_editoronly_longer:tooltip"
 msgstr "Skip VRCFury replacing the SDK's EditorOnly removal callback with its own deferred pass (requires script reload)."
 
+msgid "label.vrcfury_disabler.group.optimize"
+msgstr "Optimization"
+
+msgid "label.vrcfury_disabler.sps_menu_move"
+msgstr "Disable SPS menu moving"
+
+msgid "label.vrcfury_disabler.sps_menu_move:tooltip"
+msgstr "Skip VRCFury moving root Holes, Sockets, and SPS menus into the SPS menu, overwriting its icon, and adding the SPS legacy-mode toggle."
+
+msgid "label.vrcfury_disabler.optimize_controller_name_dedup"
+msgstr "Optimize controller name deduplication"
+
+msgid "label.vrcfury_disabler.optimize_controller_name_dedup:tooltip"
+msgstr "Use a hash set when making layer and state names unique, reducing build time on large controllers with many duplicate names. Output names are unchanged."
+
+msgid "label.vrcfury_disabler.disable_animation_binding_report"
+msgstr "Disable animation binding report"
+
+msgid "label.vrcfury_disabler.disable_animation_binding_report:tooltip"
+msgstr "Skip collecting animation sources and property changes, adding VRCFuryDebugInfo components, and writing the binding-change build report. This speeds up editor builds and avoids extra debug components."
+
+msgid "label.vrcfury_disabler.optimize_progress_updates"
+msgstr "Optimize progress updates"
+
+msgid "label.vrcfury_disabler.optimize_progress_updates:tooltip"
+msgstr "Throttle progress bar updates and progress log messages during avatar and world builds to reduce UI repaint overhead. Final progress is still shown."

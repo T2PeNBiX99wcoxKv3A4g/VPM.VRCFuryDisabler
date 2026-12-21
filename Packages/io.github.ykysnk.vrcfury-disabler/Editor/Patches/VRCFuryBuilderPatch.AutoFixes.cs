@@ -354,6 +354,16 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         }
 
         [UsedImplicitly]
+        private class SkipSpsMenuMove : PatchMethod<SkipSpsMenuMove>
+        {
+            public override bool Enabled => VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdSpsMenuMove);
+
+            public override MethodInfo? TargetMethod => SkipTarget.Resolve("VF.Service.SpsOptionsService", "MoveMenus");
+
+            public override MethodInfo? TargetPrefix => SkipTarget.Prefix;
+        }
+
+        [UsedImplicitly]
         private class SkipParameterCompressor : PatchMethod<SkipParameterCompressor>
         {
             public override bool Enabled => VRCFuryDisablerSettings.Get(VRCFuryDisablerSettings.IdParameterCompressor);
