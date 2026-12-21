@@ -20,6 +20,11 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.language_auto
+    translate: Auto
+    tooltip: Select the language automatically from the system language.
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.window_title
     translate: VRCFury Disabler
     tooltip: 

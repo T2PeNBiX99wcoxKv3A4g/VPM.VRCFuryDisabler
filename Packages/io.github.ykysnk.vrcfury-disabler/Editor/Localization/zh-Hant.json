@@ -1,5 +1,7 @@
 {
   "label.language": "語言",
+  "label.language_auto": "自動",
+  "label.language_auto:tooltip": "根據系統語言自動選擇。",
   "label.vrcfury_disabler.window_title": "VRCFury Disabler",
   "label.vrcfury_disabler.description": "所有選項預設關閉。只有明確啟用後才會改變 VRCFury 的行為，設定會跨專案保存。",
   "label.vrcfury_disabler.progress_window_rewrite": "改寫 VRCFury 進度視窗",

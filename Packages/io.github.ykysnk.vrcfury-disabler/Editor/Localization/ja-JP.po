@@ -9,6 +9,12 @@ msgstr ""
 msgid "label.language"
 msgstr "言語"
 
+msgid "label.language_auto"
+msgstr "自動"
+
+msgid "label.language_auto:tooltip"
+msgstr "システムの言語に合わせて自動的に選択します。"
+
 msgid "label.vrcfury_disabler.window_title"
 msgstr "VRCFury Disabler"
 

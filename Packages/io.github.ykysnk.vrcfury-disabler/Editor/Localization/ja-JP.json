@@ -1,5 +1,7 @@
 {
   "label.language": "言語",
+  "label.language_auto": "自動",
+  "label.language_auto:tooltip": "システムの言語に合わせて自動的に選択します。",
   "label.vrcfury_disabler.window_title": "VRCFury Disabler",
   "label.vrcfury_disabler.description": "すべてのオプションはデフォルトで無効です。明示的に有効にした場合のみ VRCFury の動作を変更し、設定はプロジェクト間で共有されます。",
   "label.vrcfury_disabler.progress_window_rewrite": "VRCFury の進捗ウィンドウを書き換える",

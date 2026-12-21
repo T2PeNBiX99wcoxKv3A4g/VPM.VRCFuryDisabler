@@ -1,5 +1,7 @@
 {
   "label.language": "Language",
+  "label.language_auto": "Auto",
+  "label.language_auto:tooltip": "Select the language automatically from the system language.",
   "label.vrcfury_disabler.window_title": "VRCFury Disabler",
   "label.vrcfury_disabler.description": "Every option is disabled by default. Options only change VRCFury behavior when explicitly enabled, and are saved across projects.",
   "label.vrcfury_disabler.progress_window_rewrite": "Rewrite VRCFury progress window",

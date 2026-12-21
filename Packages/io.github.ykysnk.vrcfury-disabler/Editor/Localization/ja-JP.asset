@@ -20,6 +20,11 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.language_auto
+    translate: "\u81EA\u52D5"
+    tooltip: "\u30B7\u30B9\u30C6\u30E0\u306E\u8A00\u8A9E\u306B\u5408\u308F\u305B\u3066\u81EA\u52D5\u7684\u306B\u9078\u629E\u3057\u307E\u3059\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.window_title
     translate: VRCFury Disabler
     tooltip: 
