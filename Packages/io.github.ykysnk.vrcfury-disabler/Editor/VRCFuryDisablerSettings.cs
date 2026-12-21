@@ -27,6 +27,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
         private const string Prefix = "io.github.ykysnk.vrcfury-disabler.";
 
         internal const string GroupWindow = "window";
+        internal const string GroupFixes = "fixes";
         internal const string GroupAvatar = "avatar";
         internal const string GroupControllers = "controllers";
         internal const string GroupAssets = "assets";
@@ -79,6 +80,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
         internal const string IdPlaymodeSettings = "playmode_settings";
         internal const string IdKeepEditorOnlyLonger = "keep_editoronly_longer";
         internal const string IdSpsMenuMove = "sps_menu_move";
+        internal const string IdSpsMenuMoveOnlyWhenUsed = "sps_menu_move_only_when_used";
         internal const string IdFixDebugHashSet = "fix_debug_hashset";
         internal const string IdFixMenuDupFolder = "fix_menu_dup_folder";
         internal const string IdOptimizeControllerNameDedup = "optimize_controller_name_dedup";
@@ -94,20 +96,20 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
 
         internal static readonly string[] GroupOrder =
         {
-            GroupWindow, GroupOptimize, GroupAvatar, GroupControllers, GroupAssets, GroupHooks
+            GroupWindow, GroupOptimize, GroupFixes, GroupAvatar, GroupControllers, GroupAssets, GroupHooks
         };
 
         internal static readonly VRCFuryDisablerToggle[] Toggles =
         {
             new(IdProgressWindowRewrite, "label.vrcfury_disabler.progress_window_rewrite", GroupWindow),
             new(IdGestureFxLayerMove, "label.vrcfury_disabler.gesture_fx_layer_move", GroupAvatar),
-            new(IdFixGestureParameterLayers, "label.vrcfury_disabler.fix_gesture_parameter_layers", GroupAvatar),
+            new(IdFixGestureParameterLayers, "label.vrcfury_disabler.fix_gesture_parameter_layers", GroupFixes),
             new(IdMaskBaseFix, "label.vrcfury_disabler.mask_base_fix", GroupAvatar),
             new(IdAnimationSafeRename, "label.vrcfury_disabler.animation_safe_rename", GroupAvatar),
             new(IdPrefabOverrideRevert, "label.vrcfury_disabler.prefab_override_revert", GroupAvatar),
             new(IdRemoveExtraDescriptors, "label.vrcfury_disabler.remove_extra_descriptors", GroupAvatar),
             new(IdFixInvalidAnimator, "label.vrcfury_disabler.fix_invalid_animator", GroupAvatar),
-            new(IdFixDebugHashSet, "label.vrcfury_disabler.fix_debug_hashset", GroupAvatar),
+            new(IdFixDebugHashSet, "label.vrcfury_disabler.fix_debug_hashset", GroupFixes),
             new(IdRemoveDefaultControllers, "label.vrcfury_disabler.remove_default_controllers", GroupAvatar),
             new(IdFixHumanoidHips, "label.vrcfury_disabler.fix_humanoid_hips", GroupAvatar),
             new(IdFixInvalidLayers, "label.vrcfury_disabler.fix_invalid_layers", GroupAvatar),
@@ -133,11 +135,12 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
             new(IdFixParticleSystems, "label.vrcfury_disabler.fix_particle_systems", GroupAssets),
             new(IdFixAudio, "label.vrcfury_disabler.fix_audio", GroupAssets),
             new(IdFixMenuIconTextures, "label.vrcfury_disabler.fix_menu_icon_textures", GroupAssets),
-            new(IdFixMenuDupFolder, "label.vrcfury_disabler.fix_menu_dup_folder", GroupAssets),
+            new(IdFixMenuDupFolder, "label.vrcfury_disabler.fix_menu_dup_folder", GroupFixes),
             new(IdFixMipmapStreaming, "label.vrcfury_disabler.fix_mipmap_streaming", GroupAssets),
             new(IdAddDebugParameter, "label.vrcfury_disabler.add_debug_parameter", GroupAssets),
             new(IdHideAnnoyingGizmos, "label.vrcfury_disabler.hide_annoying_gizmos", GroupAssets),
             new(IdSpsMenuMove, "label.vrcfury_disabler.sps_menu_move", GroupAssets),
+            new(IdSpsMenuMoveOnlyWhenUsed, "label.vrcfury_disabler.sps_menu_move_only_when_used", GroupFixes),
             new(IdParameterCompressor, "label.vrcfury_disabler.parameter_compressor", GroupHooks),
             new(IdUpgradeToVrcConstraints, "label.vrcfury_disabler.upgrade_to_vrc_constraints", GroupHooks),
             new(IdAutoUpgradeSps, "label.vrcfury_disabler.auto_upgrade_sps", GroupHooks),

@@ -309,11 +309,20 @@ msgstr "通常：VRCFury は VRCSDK の EditorOnly オブジェクト削除コ�
 msgid "label.vrcfury_disabler.group.optimize"
 msgstr "最適化"
 
+msgid "label.vrcfury_disabler.group.fixes"
+msgstr "修正"
+
 msgid "label.vrcfury_disabler.sps_menu_move"
 msgstr "SPS メニュー移動を無効にする"
 
 msgid "label.vrcfury_disabler.sps_menu_move:tooltip"
 msgstr "通常：VRCFury はアバタービルドのたびに、SPS を使っていなくてもルートの Holes・Sockets・SPS メニューを SPS メニューへ移動し、アイコンを独自アイコンで上書きし、レガシー触覚がある場合は SPS Legacy Mode トグルを追加します。\n有効時：その SPS メニュー移動とアイコン上書きをすべてスキップします。\n影響：Holes／Sockets／SPS フォルダーとアイコンはそのまま残り、無関係な Holes／Sockets フォルダーも安全ですが、SPS を使っている場合に生成された Holes／Sockets がルートに残り、Legacy Mode トグルも自動追加されなくなります。"
+
+msgid "label.vrcfury_disabler.sps_menu_move_only_when_used"
+msgstr "SPS 使用時のみ SPS メニューを移動"
+
+msgid "label.vrcfury_disabler.sps_menu_move_only_when_used:tooltip"
+msgstr "ネイティブ：SpsOptionsService.MoveMenus はすべてのアバタービルドで実行され、VRCFury の SPS プラグ・ソケット・SPS Options コンポーネントがないアバターでも、ルートの Holes・Sockets・SPS メニューを SPS メニューへ移動し、SPS アイコンを上書きします。\nチェック時：VRCFuryHapticPlug・VRCFuryHapticSocket・SPS Options フィーチャーがない場合はメニュー移動とアイコン設定をスキップし、SPS を使用するビルドでは従来どおり移動と Legacy Mode を処理します。\n影響：SPS を使わないアバターでは無関係な Holes・Sockets・SPS メニューやアイコンを触りません。SPS コンポーネントがあるアバターは従来どおりメニューが生成・移動されます。"
 
 msgid "label.vrcfury_disabler.optimize_controller_name_dedup"
 msgstr "コントローラー名の重複排除を最適化"

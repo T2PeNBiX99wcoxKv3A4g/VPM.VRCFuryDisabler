@@ -292,9 +292,19 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.group.fixes
+    translate: "Fixes"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.sps_menu_move
     translate: "Disable SPS menu moving"
     tooltip: "Native: on every VRCFury avatar build, VRCFury moves root Holes, Sockets, and SPS menus into the SPS menu, overwrites the SPS menu icon with its own icon, and adds an SPS Legacy Mode toggle if legacy haptics are present, even if you never used SPS.\nChecked: all of that SPS menu moving and icon overwriting is skipped.\nImpact: your Holes/Sockets/SPS folders and icon stay untouched and unrelated folders named Holes/Sockets are safe, but if you use SPS its generated Holes/Sockets menus may stay at the root and the Legacy Mode toggle will not be added automatically."
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.vrcfury_disabler.sps_menu_move_only_when_used
+    translate: "Only move SPS menus when SPS is used"
+    tooltip: "Native: SpsOptionsService.MoveMenus runs on every avatar build and moves root Holes, Sockets, and SPS menus into the SPS menu and overwrites the SPS icon even when the avatar has no VRCFury SPS plugs, sockets, or SPS Options component.\nChecked: menu moving and icon setup are skipped when the avatar has no VRCFuryHapticPlug, VRCFuryHapticSocket, or SPS Options feature; builds that actually use SPS keep the normal menu moving and Legacy Mode behavior.\nImpact: avatars without SPS leave unrelated Holes/Sockets/SPS menus and icons untouched; avatars with SPS components still get their menu generated and moved normally."
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.vrcfury_disabler.optimize_controller_name_dedup

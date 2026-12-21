@@ -309,11 +309,20 @@ msgstr "默认：VRCFury 会把 VRCSDK 的 EditorOnly 物件移除回调替换�
 msgid "label.vrcfury_disabler.group.optimize"
 msgstr "优化"
 
+msgid "label.vrcfury_disabler.group.fixes"
+msgstr "修正"
+
 msgid "label.vrcfury_disabler.sps_menu_move"
 msgstr "禁用 SPS 菜单移动逻辑"
 
 msgid "label.vrcfury_disabler.sps_menu_move:tooltip"
 msgstr "默认：VRCFury 会在每次 Avatar 构建时，即使你完全没使用 SPS，也会把根目录的 Holes、Sockets、SPS 选单移动到 SPS 选单、用自己的图标覆盖其图示，并在存在旧版触觉时加入 SPS Legacy Mode 开关。\n勾选后：这一整套 SPS 选单移动与图标覆盖都会跳过。\n影响：你的 Holes／Sockets／SPS 资料夹与图示都会保持原样，无关的 Holes／Sockets 资料夹也不会被搬走；但如果你有使用 SPS，它产生的 Holes／Sockets 选单可能留在根目录，Legacy Mode 开关也不会自动加入。"
+
+msgid "label.vrcfury_disabler.sps_menu_move_only_when_used"
+msgstr "仅在使用 SPS 时移动 SPS 菜单"
+
+msgid "label.vrcfury_disabler.sps_menu_move_only_when_used:tooltip"
+msgstr "默认：SpsOptionsService.MoveMenus 会在每次构建 Avatar 时运行；即使 Avatar 没有 VRCFury SPS Plug、Socket 或 SPS Options 组件，也会把根目录的 Holes、Sockets、SPS 菜单移到 SPS 菜单并覆写 SPS 图标。\n勾选后：只有 Avatar 上没有 VRCFuryHapticPlug、VRCFuryHapticSocket 或 SPS Options 功能时才跳过菜单移动与图标设置；实际使用 SPS 的构建仍保留正常的菜单移动与 Legacy Mode 行为。\n影响：未使用 SPS 的 Avatar 不会被动到无关的 Holes/Sockets/SPS 菜单和图标；包含 SPS 组件的 Avatar 仍会照常生成并移动菜单。"
 
 msgid "label.vrcfury_disabler.optimize_controller_name_dedup"
 msgstr "优化控制器名称去重"

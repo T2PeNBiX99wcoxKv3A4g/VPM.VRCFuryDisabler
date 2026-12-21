@@ -13,8 +13,9 @@ Currently available:
 - Fine-grained switches for VRCFury's automatic avatar upload fixes, controller/menu rewrites,
   auto-upgrades, startup hooks, and SPS menu movement. Each switch is implemented as a Harmony
   patch and restores VRCFury's native behavior when turned off.
-- Logic fixes for duplicate avatar debug hashes, literal `.dup.` menu folder names, and
-  Gesture layers that depend on parameters declared in the Gesture controller.
+- Logic fixes for duplicate avatar debug hashes, literal `.dup.` menu folder names, Gesture
+  layers that depend on parameters declared in the Gesture controller, and moving SPS menus
+  only on avatars that actually use SPS.
 - Independent optimization switches (enabled separately, default off): faster controller name
   deduplication, disabling animation binding debug reports, throttled progress updates, direct
   type component lookups, shader property cache invalidation limited to shader changes, skipping
