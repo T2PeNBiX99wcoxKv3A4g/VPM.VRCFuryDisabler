@@ -1,5 +1,72 @@
 # Changelog
 
+## [0.2.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/compare/0.1.3..0.2.0) - 2026-12-21
+
+### ⛰️  Features
+
+- Add top disclaimer notice to UI - ([287c40d](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/287c40d29bd528e4e2557cbe994e682499185d80))
+- Redesign disabler icon as an off toggle - ([2bd5cbd](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/2bd5cbdec54817d1d063cce110adef2a4aa5e37f))
+- Add category select-all buttons and reload banner - ([3828f44](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/3828f442b2b7fe90ba9fe49cf71ed2d1d051de6b))
+- Split hook toggles into per-hook switches - ([2c730df](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/2c730dff58aa47588aa0cd7ab146477b1e9da7f4))
+- Add grouped hook toggles and reload hints - ([7408969](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/7408969b4c2b5411f16cfd61ffa18ede2ea6cd81))
+- Add SPS menu move guard and fixes category - ([06045cb](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/06045cb747cae1bf614fd155895ed8d61da1b271))
+- Preserve Gesture layers using Gesture parameters - ([c52ad5b](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/c52ad5b490af8cd4db63ad384b8523d33a2827d3))
+- Add more optimization toggles and inline language picker - ([e89dd53](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/e89dd53ba44a4b29f6b9ada484c9fc3e73d64a89))
+- Add additional logic fixes and optimization toggles - ([9d8dad3](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/9d8dad3e3d0c7109ef4763e2da461606063eb328))
+- Add SPS menu and build optimization switches - ([870de9b](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/870de9bbd0ee8dd602da8b93f4c4e225df026fac))
+- Add fine-grained VRCFury disabler toggles - ([0990a25](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/0990a2538b07430650590f005d979d219c166b9c))
+- Add Preferences page and icon for VRCFury Disabler - ([599688e](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/599688e1a571b3415355dfe48a6462ffddb673d1))
+- Localize settings window with Localization package - ([d6d35dc](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/d6d35dcb9affb6b04fef371e89ee10c67449bfc9))
+- Add settings window with progress window rewrite toggle - ([c8cffc8](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/c8cffc828346c9a971d7a68e536a256ab8289cf8))
+
+### 🐛 Bug Fixes
+
+- Show separate select-all and deselect-all buttons - ([a15f125](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/a15f125acb9e5dc8b17f05600969e081fa719c74))
+- Sync toggle states across settings views - ([2efddd2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/2efddd2c79186da84a6598d97a0a8fb47ad01d4f))
+- Refine settings header and add toggle descriptions - ([bbcdbed](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/bbcdbed3dfb090d32ffc8501db212d6f6c9e9ca3))
+- Harden disabler patches and progress rewrite - ([e83a178](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/e83a1786fb4c935dd53a6c5f5fe63a33a32cdb53))
+- Clarify disabler toggle labels and checkbox layout - ([03ceeb4](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/03ceeb43b3bfec7ef351792b72490da4b77a8be6))
+- Use 16px title icon for VRCFury Disabler window - ([4671e0e](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/4671e0e7699b0973366f6c63d4f875ad4dd722f9))
+- Skip disabled VRCFury patches before resolving targets - ([5dc9d0e](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/5dc9d0e96fde66812bb4634a51cead1a67b46f17))
+- Add language picker auto translation - ([7f11c32](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/7f11c322ab90e45603c71af8a8175edc6fb2b1ed))
+
+### 🚜 Refactor
+
+- Group patches by target class - ([d73cf32](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/d73cf32790f4d4874c930ffb5dc9f042d764b3bd))
+- Split patches into individual files - ([9db7202](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/9db7202523009e8ec0c5a43dde700f4c04fccfed))
+- Load patch groups from loader - ([f4635d6](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/f4635d6b1f761788c361bff698f78bb023b262c0))
+- Simplify AnyEnabled using LINQ in VRCFuryDisablerSettings - ([01861f2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/01861f23f765fa50615036a4d38bcf8aa9012bc9))
+- Tidy VRCFury patch logic and progress updates - ([09eaaa4](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/09eaaa4096c46e785c053c8e9720325e8e65bdeb))
+- Use utils reflection helpers in VRCFury patch - ([8a08dc8](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/8a08dc8e923ce710343454530792841488f4bd14))
+
+### 📚 Documentation
+
+- Expand toggle descriptions with native behavior and impact - ([99289f5](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/99289f55561253fbac0542e2eb78c6e92123c416))
+
+### 🎨 Styling
+
+- Move optimization group below progress window - ([186bf30](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/186bf30121b1152f6afd6a0df066e9f032dbb9b2))
+- Annotate implicit patch methods and nullable parameters - ([95d63b5](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/95d63b5f707143d34ef609f96b6e16b45a4294d8))
+- Split toggle descriptions into colored lines - ([240d847](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/240d847e4fc7c630508881ab3978dbb306944ca7))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump version to 0.2.0 - ([c0dec30](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/c0dec30fff857d81b06dfb5b14253e214bddd07a))
+- Update resolved dependency versions - ([8830c6f](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/8830c6faeae954ba908e290ea2def92ec7c737f3))
+- Sync VPM manifest versions - ([2d8189d](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/2d8189dd0b6eb877891d14fa5713f7c4a4a7e065))
+- Sync VPM manifest and editor build settings - ([43a88f3](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/43a88f3cc0a12a76e9f69ff660442ca66f8cb317))
+- Install Unity MCP via OpenUPM - ([151c89e](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/151c89e8a28076f68a5c89b78a0f6b3ea81138b8))
+- Drop the local Website copy, the listing is built from VPM-WebSite - ([5e5322c](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/5e5322cd4410fa4f24649942a407c60092372646))
+- Use the shared Release-Workflows release and listing workflows - ([13ed69f](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/13ed69f190cdb2fdff9a39965fc4e16305219bc9))
+
+### Action
+
+- Update `CHANGELOG.md` - ([19232c0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/19232c07d85693b3a243b42a4463588d261153bf))
+
+## New Contributors ❤️
+
+* @opencode-agent[bot] made their first contribution
+
 ## [0.1.3](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/compare/0.1.2..0.1.3) - 2026-07-25
 
 ### 🚜 Refactor
