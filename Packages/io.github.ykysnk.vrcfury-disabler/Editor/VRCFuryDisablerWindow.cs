@@ -11,19 +11,14 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
     /// </summary>
     internal sealed class VRCFuryDisablerWindow : EditorWindow
     {
-        private LocalizationHelper? _localization;
-
-        private LocalizationHelper Localization =>
-            _localization ??= LocalizationHelper.For(typeof(VRCFuryDisablerWindow));
-
         private void OnEnable()
         {
-            Localization.OnLocalizationChanged += UpdateTitle;
+            LocalizationHelper.For(typeof(VRCFuryDisablerWindow)).OnLocalizationChanged += UpdateTitle;
         }
 
         private void OnDisable()
         {
-            Localization.OnLocalizationChanged -= UpdateTitle;
+            LocalizationHelper.For(typeof(VRCFuryDisablerWindow)).OnLocalizationChanged -= UpdateTitle;
         }
 
         [MenuItem("Tools/VRCFury Disabler", false, 1300)]
@@ -44,7 +39,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
             }
 
             rootVisualElement.Add(tree);
-            UpdateTitle(Localization.SelectedLanguage);
+            UpdateTitle(LocalizationHelper.For(typeof(VRCFuryDisablerWindow)).SelectedLanguage);
         }
 
         private void UpdateTitle(string _)
