@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using io.github.ykysnk.Localization.Editor;
 using io.github.ykysnk.VRCFuryDisabler.Editor.Patches;
 using UnityEditor;
@@ -80,8 +81,9 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
                         VRCFuryBuilderPatch.SyncWithSettings();
                     });
 
-                    var description = new Label(definition.LabelKey + ":tooltip");
+                    var description = new VisualElement();
                     description.AddToClassList("vrcf-disabler-toggle-description");
+                    BuildDescription(description, definition.LabelKey + ":tooltip");
 
                     item.Add(toggle);
                     item.Add(description);
@@ -91,6 +93,36 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor
 
                 if (addedAny) cards.Add(card);
             }
+        }
+
+        private static void BuildDescription(VisualElement container, string textKey)
+        {
+            var lines = new List<Label>();
+            var registration = UpdateHelper.Bind(textKey, (text, _) =>
+            {
+                var parts = string.IsNullOrEmpty(text) ? new[] { "" } : text.Split('\n');
+                while (lines.Count > parts.Length)
+                {
+                    var last = lines[lines.Count - 1];
+                    container.Remove(last);
+                    lines.RemoveAt(lines.Count - 1);
+                }
+                while (lines.Count < parts.Length)
+                {
+                    var label = new Label();
+                    lines.Add(label);
+                    container.Add(label);
+                }
+                for (var i = 0; i < parts.Length; i++)
+                {
+                    var label = lines[i];
+                    label.text = parts[i];
+                    var isImpact = parts.Length >= 2 && i == parts.Length - 1;
+                    label.EnableInClassList("vrcf-disabler-toggle-description-line", !isImpact);
+                    label.EnableInClassList("vrcf-disabler-toggle-impact", isImpact);
+                }
+            }, container);
+            container.RegisterCallback<DetachFromPanelEvent>(_ => registration.Dispose());
         }
     }
 }
