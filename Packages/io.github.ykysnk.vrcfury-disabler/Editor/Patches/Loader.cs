@@ -1,6 +1,4 @@
-using System;
 using HarmonyLib;
-using io.github.ykysnk.utils;
 using io.github.ykysnk.utils.Editor.Patches;
 
 namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
@@ -19,41 +17,17 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         public override void Load(Harmony harmony)
         {
             _active = this;
-            Reload();
+            RunAll();
         }
 
         public override void Unload(Harmony harmony)
         {
-            _active = null;
+            if (ReferenceEquals(_active, this)) _active = null;
         }
 
         internal static void SyncWithSettings()
         {
-            _active?.Reload();
-        }
-
-        private void Reload()
-        {
-            var harmony = ThisHarmony;
-            if (harmony == null) return;
-
-            try
-            {
-                harmony.UnpatchAll(harmony.Id);
-                RunAll();
-            }
-            catch (Exception e)
-            {
-                try
-                {
-                    harmony.UnpatchAll(harmony.Id);
-                }
-                catch
-                {
-                    // Keep the original error visible; a failed cleanup will be retried on the next sync.
-                }
-                Utils.LogError(nameof(Loader), $"Failed to update patches: {e.Message}\n{e.StackTrace}");
-            }
+            _active?.Sync();
         }
 
         private void RunAll()
