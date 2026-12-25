@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/compare/0.2.1..0.2.2) - 2026-12-25
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump package version to 0.2.2 - ([52f27b1](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/52f27b13b8b56184a134fb01d00c45113395dc21))
+- Require utils 1.16 and use patch sync - ([3af23d3](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/3af23d352181522f5b81d001d4a1781d24db1e36))
+- Add MIT license files - ([782cc69](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/782cc69bc96cd0a40a6010d269b4235af8396f88))
+
+### Action
+
+- Update `CHANGELOG.md` - ([eea94d7](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/eea94d79b289e3ab8bfe7f575e9c5c9f8377e33e))
+
+
 ## [0.2.1](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/compare/0.2.0..0.2.1) - 2026-12-21
 
 ### 🐛 Bug Fixes
