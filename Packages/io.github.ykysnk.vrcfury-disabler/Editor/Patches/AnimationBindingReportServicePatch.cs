@@ -14,7 +14,8 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         private static readonly System.Type? TargetType =
             ReflectionUtils.FindType("VF.Service.AnimationBindingReportService");
 
-        private static readonly MethodInfo? AddAnimationSourcesMethod =
+        private static readonly MethodInfo? AnimationSourcesMethod =
+            ReflectionUtils.FindMethod(TargetType, "CollectAnimationSources") ??
             ReflectionUtils.FindMethod(TargetType, "AddAnimationSources");
 
         private static readonly MethodInfo? AddChangeMethod =
@@ -34,7 +35,7 @@ namespace io.github.ykysnk.VRCFuryDisabler.Editor.Patches
         [UsedImplicitly]
         private sealed class SkipAnimationSources : PatchMethod<SkipAnimationSources>
         {
-            public override MethodInfo? TargetMethod => AddAnimationSourcesMethod;
+            public override MethodInfo? TargetMethod => AnimationSourcesMethod;
 
             [UsedImplicitly]
             private static bool Prefix() => false;
