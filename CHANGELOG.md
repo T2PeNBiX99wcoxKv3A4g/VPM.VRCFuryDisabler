@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.2.3](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/compare/0.2.2..0.2.3) - 2026-12-30
+
+### 🐛 Bug Fixes
+
+- Follow renamed AnimationBindingReportService source method - ([00a6d21](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/00a6d21c4253c1cf6f3eeef6223fe7a0b354afd0))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump package version to 0.2.3 - ([fc91a9b](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/fc91a9ba33bace9b6a7e6b2d764c286c60ede352))
+- Update project manifests - ([ecf7550](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/ecf755059b425d7f4e2edb29a360e1fd129b94ae))
+- Update project manifests - ([4b1f302](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/4b1f30202b34247fe054e18874f9c2829bc65c02))
+
+### Action
+
+- Update `CHANGELOG.md` - ([d7b4e87](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/commit/d7b4e8751b468415ec63d7f3e089722038267e5a))
+
+
 ## [0.2.2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.VRCFuryDisabler/compare/0.2.1..0.2.2) - 2026-12-25
 
 ### ⚙️ Miscellaneous Tasks
