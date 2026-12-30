@@ -2,6 +2,8 @@
 
 Disables hidden features you didn't ask for.
 
+[Documentation](https://t2penbix99wcoxkv3a4g.github.io/VPM-Docs/en-US/vrcfury-disabler/Overview.html)
+
 Open `Tools/VRCFury Disabler` or `Edit > Preferences > VRCFury Disabler` to configure the
 switches. Every option is disabled by default, and the state is shared across projects through
 EditorPrefs.
@@ -33,6 +35,18 @@ Currently available:
   temporary VRCFury build outputs during pre-save verification, faster menu path splitting,
   single-buffer generated asset filename sanitization, cached gizmo selection updates, and
   direct blendshape name collection.
+
+## Documentation
+
+The documentation site covers installation, the interface and every switch:
+
+- [Overview](https://t2penbix99wcoxkv3a4g.github.io/VPM-Docs/en-US/vrcfury-disabler/Overview.html) - what the package contains and the full switch list
+- [Installation](https://t2penbix99wcoxkv3a4g.github.io/VPM-Docs/en-US/vrcfury-disabler/Installation.html) - the VPM listing, requirements and settings storage
+- [Interface](https://t2penbix99wcoxkv3a4g.github.io/VPM-Docs/en-US/vrcfury-disabler/Interface.html) - the window, Preferences page, cards and toggle rows
+- [Reloading](https://t2penbix99wcoxkv3a4g.github.io/VPM-Docs/en-US/vrcfury-disabler/Reloading.html) - the reload banner and which switches need a script reload
+- [Progress Window Rewrite](https://t2penbix99wcoxkv3a4g.github.io/VPM-Docs/en-US/vrcfury-disabler/Progress-Window-Rewrite.html) - replaces VRCFury's custom build progress window
+
+The site is available in English, Japanese, Simplified Chinese and Traditional Chinese; the links above open the English text and the language picker in the corner switches the rest.
 
 ## License
 
