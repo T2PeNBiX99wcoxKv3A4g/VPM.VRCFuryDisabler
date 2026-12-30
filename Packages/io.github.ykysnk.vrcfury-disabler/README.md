@@ -8,8 +8,9 @@ Open `Tools/VRCFury Disabler` or `Edit > Preferences > VRCFury Disabler` to conf
 switches. Every option is disabled by default, and the state is shared across projects through
 EditorPrefs.
 
-> **Warning:** If you use any VRCFury Disabler feature, do not report issues to the official
-> VRCFury maintainers; disable all features before reporting.
+> **Disclaimer:** If you use and enable any feature of VRCFury Disabler, do not report issues
+> to the official VRCFury maintainers. Disable all features before reporting. Every feature can
+> be turned off.
 
 Currently available:
 
