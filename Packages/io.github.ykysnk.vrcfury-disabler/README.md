@@ -32,3 +32,16 @@ Currently available:
   temporary VRCFury build outputs during pre-save verification, faster menu path splitting,
   single-buffer generated asset filename sanitization, cached gizmo selection updates, and
   direct blendshape name collection.
+
+## License
+
+- The package code in this repository is MIT licensed; see `LICENSE`.
+- VRCFury is a separate project by Senky and is not included in or redistributed with this
+  package. It is used through a VPM dependency and installed by the user from its official
+  channels.
+- This package is an unofficial modification of VRCFury and is intended for personal,
+  non-commercial use only. VRCFury's Commercial License does not permit modifying or patching
+  VRCFury, or distributing or directing users to patches intended to modify it; commercial use
+  requires permission from Senky under that license.
+- The complete VRCFury copyright and license notice is reproduced in
+  [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
